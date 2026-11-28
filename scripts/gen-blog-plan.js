@@ -18,7 +18,7 @@ const WRITTEN = {
        imageAlt: "L'Opéra de Sydney et le Harbour Bridge, symboles du PVT Australie (Working Holiday Visa 417)" },
   3: { slug: 'pvt-nouvelle-zelande', contentVersion: 2, image: '/images/blog/pvt-nouvelle-zelande-lac-tekapo.webp', imageWidth: 1280, imageHeight: 712,
        imageAlt: 'Le lac Tekapo au crépuscule sur l\'île du Sud, paysage typique d\'un PVT Nouvelle-Zélande' },
-  4: { slug: 'pvt-japon', contentVersion: 2, image: '/images/blog/pvt-japon-fushimi-inari.webp', imageWidth: 1024, imageHeight: 707,
+  4: { slug: 'pvt-japon', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Japon 2027 : conditions, rendez-vous, fonds et dossier', description: 'Rendez-vous 2027, 4 950 € de fonds, lettre de motivation, projet de séjour : je vous guide pas à pas pour obtenir votre PVT Japon du premier coup.', image: '/images/blog/pvt-japon-fushimi-inari.webp', imageWidth: 1024, imageHeight: 707,
        imageAlt: 'Allée de torii rouges du sanctuaire Fushimi Inari à Kyoto, incontournable pendant un PVT Japon' },
   8: { slug: 'budget-pvt-australie', contentVersion: 2, image: '/images/blog/budget-pvt-australie-melbourne.webp', imageWidth: 1280, imageHeight: 602,
        imageAlt: 'Le centre-ville de Melbourne et le Princes Bridge de nuit : estimer son budget PVT Australie selon la ville' },
