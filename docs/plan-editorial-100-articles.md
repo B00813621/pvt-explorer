@@ -10,7 +10,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 2 | ✅ rédigé | visa | australie | pvt australie | PVT Australie 2027 : le guide complet pour obtenir votre visa |
 | 3 | ✅ rédigé | visa | nouvelle-zélande | pvt nouvelle zélande | PVT Nouvelle-Zélande 2027 : conditions, prix, travail, extension |
 | 4 | ✅ rédigé | visa | japon | pvt japon | PVT Japon 2027 : conditions, rendez-vous, fonds et dossier |
-| 5 | ✅ rédigé | visa | corée-du-sud | pvt corée du sud | PVT Corée du Sud : demande, documents et conseils pour réussir |
+| 5 | ✅ rédigé | visa | corée-du-sud | pvt corée du sud | PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail |
 | 6 | Comparatif | visa | tous | quel pays pour un pvt | Quel pays choisir pour son PVT ? Comparatif des 15 destinations |
 | 7 | Comparatif | assurance | tous | meilleure assurance pvt | Meilleure assurance PVT 2027 : comparatif Chapka, Globe PVT, AVI, April |
 | 8 | ✅ rédigé | budget | australie | budget pvt australie | Budget PVT Australie : combien d'argent prévoir pour partir ? |

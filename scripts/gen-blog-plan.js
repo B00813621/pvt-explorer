@@ -32,7 +32,7 @@ const WRITTEN = {
        imageAlt: 'Vendanges dans un vignoble australien, un travail éligible aux 88 jours de specified work du PVT' },
   102: { slug: 'tfn-australie-tax-file-number', image: '/images/blog/tfn-australie-perth-elizabeth-quay.webp', imageWidth: 1280, imageHeight: 922,
        imageAlt: 'Le pont d\'Elizabeth Quay à Perth : demander son TFN en arrivant en Australie' },
-  5: { slug: 'pvt-coree-du-sud', contentVersion: 2, image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
+  5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };
 
