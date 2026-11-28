@@ -8,7 +8,7 @@ const WIKI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
 
 // Articles rédigés : rang du plan -> surcharge (slug court, titre, image, alt...)
 const WRITTEN = {
-  1: { slug: 'pvt-canada-2027', image: WIKI + '2/22/Kondiaronk_Belvedere%2C_Montreal_city%2C_Canada.jpg/1280px-Kondiaronk_Belvedere%2C_Montreal_city%2C_Canada.jpg',
+  1: { slug: 'pvt-canada-2027', contentVersion: 2, image: '/images/blog/pvt-canada-montreal-kondiaronk.webp', imageWidth: 1280, imageHeight: 862,
        imageAlt: 'Vue sur les gratte-ciel de Montréal depuis le belvédère Kondiaronk du mont Royal, destination phare du PVT Canada' },
   // contentVersion : à incrémenter quand le texte d'un article déjà importé est réécrit,
   // pour que l'admin propose de remplacer l'ancienne version.
@@ -16,9 +16,9 @@ const WRITTEN = {
        description: 'Conditions, prix (840 AUD), délai de 3 mois, budget, 88 jours et règles 2027 : je vous guide pas à pas pour obtenir votre PVT Australie (visa 417).',
        image: '/images/blog/pvt-australie-sydney-opera.webp', imageWidth: 1280, imageHeight: 720,
        imageAlt: "L'Opéra de Sydney et le Harbour Bridge, symboles du PVT Australie (Working Holiday Visa 417)" },
-  3: { slug: 'pvt-nouvelle-zelande', image: WIKI + '0/0f/Evening_at_Lake_Tekapo._NZ.jpg/1280px-Evening_at_Lake_Tekapo._NZ.jpg',
+  3: { slug: 'pvt-nouvelle-zelande', contentVersion: 2, image: '/images/blog/pvt-nouvelle-zelande-lac-tekapo.webp', imageWidth: 1280, imageHeight: 712,
        imageAlt: 'Le lac Tekapo au crépuscule sur l\'île du Sud, paysage typique d\'un PVT Nouvelle-Zélande' },
-  4: { slug: 'pvt-japon', image: WIKI + '8/8e/Fushimi_Inari-taisha%2C_Kyoto%2C_20240818_1343_4411.jpg/1280px-Fushimi_Inari-taisha%2C_Kyoto%2C_20240818_1343_4411.jpg',
+  4: { slug: 'pvt-japon', contentVersion: 2, image: '/images/blog/pvt-japon-fushimi-inari.webp', imageWidth: 1024, imageHeight: 707,
        imageAlt: 'Allée de torii rouges du sanctuaire Fushimi Inari à Kyoto, incontournable pendant un PVT Japon' },
   8: { slug: 'budget-pvt-australie', contentVersion: 2, image: '/images/blog/budget-pvt-australie-melbourne.webp', imageWidth: 1280, imageHeight: 602,
        imageAlt: 'Le centre-ville de Melbourne et le Princes Bridge de nuit : estimer son budget PVT Australie selon la ville' },
@@ -32,7 +32,7 @@ const WRITTEN = {
        imageAlt: 'Vendanges dans un vignoble australien, un travail éligible aux 88 jours de specified work du PVT' },
   102: { slug: 'tfn-australie-tax-file-number', image: '/images/blog/tfn-australie-perth-elizabeth-quay.webp', imageWidth: 1280, imageHeight: 922,
        imageAlt: 'Le pont d\'Elizabeth Quay à Perth : demander son TFN en arrivant en Australie' },
-  5: { slug: 'pvt-coree-du-sud', image: WIKI + '8/86/Gyeongbok_Palace_%EA%B2%BD%EB%B3%B5%EA%B6%81_%283119193250%29.jpg/1280px-Gyeongbok_Palace_%EA%B2%BD%EB%B3%B5%EA%B6%81_%283119193250%29.jpg',
+  5: { slug: 'pvt-coree-du-sud', contentVersion: 2, image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };
 

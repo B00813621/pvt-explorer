@@ -412,7 +412,7 @@ function renderBlogPost(post, host = 'pvt-explorer.fr', opts = {}) {
   return `<!doctype html>
 <html lang="fr">
 <head>
-${headCommon({ title: `${title} | PVT Explorer`, desc, url: postUrl })}
+${headCommon({ title: titleRaw.length + 15 <= 62 ? `${title} | PVT Explorer` : title, desc, url: postUrl })}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PVT Explorer">
 <meta property="og:locale" content="fr_FR">
@@ -524,7 +524,7 @@ function renderBlogIndex(posts, host = 'pvt-explorer.fr', opts = {}) {
     ]
   }];
 
-  const pageTitle = 'Guides PVT : visa, budget, assurance et travail, pays par pays | PVT Explorer';
+  const pageTitle = 'Guides PVT : visa, budget, assurance, travail | PVT Explorer';
   const pageDesc = 'Tous mes guides pour préparer votre PVT : conditions du visa, budget, assurance, recherche d\'emploi et démarches sur place, en Australie, au Canada, au Japon et ailleurs.';
 
   return `<!doctype html>
@@ -615,7 +615,7 @@ function renderActualitesIndex(actus, host = 'pvt-explorer.fr', opts = {}) {
       { '@type': 'ListItem', position: 2, name: 'Actualités', item: url }
     ]
   }];
-  const pageTitle = 'Actualités PVT par pays : tirages, quotas et prix des visas | PVT Explorer';
+  const pageTitle = 'Actualités PVT : tirages, quotas, prix des visas | PVT Explorer';
   const pageDesc = 'Les changements qui comptent pour votre PVT, pays par pays : ouverture des tirages, quotas, prix des visas. Chaque actualité est datée.';
 
   return `<!doctype html>
