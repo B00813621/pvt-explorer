@@ -6,7 +6,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 
 | # | Type / état | Catégorie | Pays | Mot-clé principal | Titre (H1 / balise title) |
 |---|---|---|---|---|---|
-| 1 | ✅ rédigé | visa | canada | pvt canada 2027 | PVT Canada 2027 : inscription, quotas, tirages et calendrier complet |
+| 1 | ✅ rédigé | visa | canada | pvt canada 2027 | PVT Canada 2027 : ouverture, quotas, frais et inscription |
 | 2 | ✅ rédigé | visa | australie | pvt australie | PVT Australie 2027 : le guide complet pour obtenir votre visa |
 | 3 | ✅ rédigé | visa | nouvelle-zélande | pvt nouvelle zélande | PVT Nouvelle-Zélande : conditions, ouverture et demande pas à pas |
 | 4 | ✅ rédigé | visa | japon | pvt japon | PVT Japon : dossier, lettre de motivation et délais (guide 2027) |

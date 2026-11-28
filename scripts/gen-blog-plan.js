@@ -8,7 +8,7 @@ const WIKI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
 
 // Articles rédigés : rang du plan -> surcharge (slug court, titre, image, alt...)
 const WRITTEN = {
-  1: { slug: 'pvt-canada-2027', contentVersion: 2, image: '/images/blog/pvt-canada-montreal-kondiaronk.webp', imageWidth: 1280, imageHeight: 862,
+  1: { slug: 'pvt-canada-2027', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Canada 2027 : ouverture, quotas, frais et inscription', description: 'Ouverture, quotas, frais officiels (372,75 $ CA), inscription et délais : je vous prépare pas à pas au tirage au sort du PVT Canada 2027.', image: '/images/blog/pvt-canada-montreal-kondiaronk.webp', imageWidth: 1280, imageHeight: 862,
        imageAlt: 'Vue sur les gratte-ciel de Montréal depuis le belvédère Kondiaronk du mont Royal, destination phare du PVT Canada' },
   // contentVersion : à incrémenter quand le texte d'un article déjà importé est réécrit,
   // pour que l'admin propose de remplacer l'ancienne version.
