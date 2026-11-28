@@ -16,7 +16,7 @@ const WRITTEN = {
        description: 'Conditions, prix (840 AUD), délai de 3 mois, budget, 88 jours et règles 2027 : je vous guide pas à pas pour obtenir votre PVT Australie (visa 417).',
        image: '/images/blog/pvt-australie-sydney-opera.webp', imageWidth: 1280, imageHeight: 720,
        imageAlt: "L'Opéra de Sydney et le Harbour Bridge, symboles du PVT Australie (Working Holiday Visa 417)" },
-  3: { slug: 'pvt-nouvelle-zelande', contentVersion: 2, image: '/images/blog/pvt-nouvelle-zelande-lac-tekapo.webp', imageWidth: 1280, imageHeight: 712,
+  3: { slug: 'pvt-nouvelle-zelande', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Nouvelle-Zélande 2027 : conditions, prix, travail, extension', description: '770 NZD, 4 200 NZD de fonds, travail salarié depuis avril 2026, extension de 3 mois : je vous guide pas à pas pour obtenir votre PVT Nouvelle-Zélande.', image: '/images/blog/pvt-nouvelle-zelande-lac-tekapo.webp', imageWidth: 1280, imageHeight: 712,
        imageAlt: 'Le lac Tekapo au crépuscule sur l\'île du Sud, paysage typique d\'un PVT Nouvelle-Zélande' },
   4: { slug: 'pvt-japon', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Japon 2027 : conditions, rendez-vous, fonds et dossier', description: 'Rendez-vous 2027, 4 950 € de fonds, lettre de motivation, projet de séjour : je vous guide pas à pas pour obtenir votre PVT Japon du premier coup.', image: '/images/blog/pvt-japon-fushimi-inari.webp', imageWidth: 1024, imageHeight: 707,
        imageAlt: 'Allée de torii rouges du sanctuaire Fushimi Inari à Kyoto, incontournable pendant un PVT Japon' },
