@@ -48,6 +48,8 @@ const WRITTEN = {
        imageAlt: 'Les tours du quartier financier de Toronto, où chercher un emploi en PVT Canada' },
   19: { slug: 'trouver-un-logement-a-montreal-en-pvt-quartiers-prix-et-astuces', contentVersion: 1, updatedAt: '2026-12-01', title: 'Logement à Montréal en PVT : quartiers, prix et astuces', description: '3½ à environ 1 611 $, pas de dépôt de garantie, quartiers, colocation, bail, 1er juillet : je vous enseigne comment trouver un logement à Montréal en PVT.', image: '/images/blog/logement-montreal-pvt-saint-denis.webp', imageWidth: 1024, imageHeight: 768,
        imageAlt: 'Triplex avec escaliers extérieurs rue Saint-Denis à Montréal, logement typique pour un PVT' },
+  47: { slug: 'montreal-vancouver-ou-toronto-ou-s-installer-en-pvt', contentVersion: 1, updatedAt: '2026-12-01', title: 'Montréal, Vancouver ou Toronto : où s\'installer en PVT ?', description: 'Loyers, salaires 2026, langue, climat, emploi : je compare Montréal, Toronto et Vancouver chiffres à l\'appui pour choisir où vous installer en PVT Canada.', image: '/images/blog/villes-canada-pvt-stanley-park.webp', imageWidth: 1024, imageHeight: 682,
+       imageAlt: 'Cyclistes dans le parc Stanley à Vancouver, ville comparée à Montréal et Toronto pour un PVT' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };
