@@ -60,6 +60,8 @@ const WRITTEN = {
        imageAlt: 'Le Vieux-Port de Montréal en été, pour estimer le coût de la vie en PVT' },
   46: { slug: 'road-trip-dans-l-ouest-canadien-rocheuses-banff-et-jasper', contentVersion: 1, updatedAt: '2026-12-01', title: 'Road trip dans l\'Ouest canadien : Rocheuses, Banff, Jasper', description: 'Itinéraire de 10 à 14 jours, promenade des Glaciers, parcs nationaux, campings, faune, meilleure saison : je vous guide pour un road trip dans les Rocheuses.', image: '/images/blog/road-trip-ouest-canadien-icefields.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'Route bordée de forêts menant vers des sommets enneigés dans les Rocheuses canadiennes' },
+  90: { slug: 'les-15-incontournables-a-voir-au-canada-pendant-son-pvt', contentVersion: 1, updatedAt: '2026-12-01', title: 'Les 15 incontournables à voir au Canada pendant son PVT', description: 'Rocheuses, Vancouver, Vieux-Québec, Gaspésie, Niagara, Yukon : je vous présente les 15 incontournables du Canada à voir pendant votre PVT, saison par saison.', image: '/images/blog/incontournables-canada-niagara.webp', imageWidth: 1024, imageHeight: 681,
+       imageAlt: 'Les chutes du Niagara vues du côté canadien, parmi les incontournables du Canada' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };

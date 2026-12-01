@@ -95,7 +95,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 87 | Top / Les essentiels | vie-pratique | tous | applis pvt | Les 15 applications indispensables en PVT |
 | 88 | Top / Les essentiels | activités | australie | incontournables australie | Les 15 incontournables à voir en Australie pendant son PVT |
 | 89 | Top / Les essentiels | activités | nouvelle-zélande | incontournables nouvelle zélande | Les 15 incontournables à voir en Nouvelle-Zélande |
-| 90 | Top / Les essentiels | activités | canada | incontournables canada | Les 15 incontournables à voir au Canada pendant son PVT |
+| 90 | ✅ rédigé | activités | canada | incontournables canada | Les 15 incontournables à voir au Canada pendant son PVT |
 | 91 | Guide complet | vie-pratique | corée-du-sud | vivre à séoul pvt | Vivre à Séoul en PVT : logement, job et budget |
 | 92 | Guide complet | budget | nouvelle-zélande | budget pvt nouvelle zélande | Budget PVT Nouvelle-Zélande : combien prévoir ? |
 | 93 | Guide complet | visa | nouvelle-zélande | prolonger pvt nouvelle zélande | Prolonger son PVT Nouvelle-Zélande : l'extension de 3 mois |
