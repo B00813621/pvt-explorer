@@ -26,7 +26,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 18 | Guide complet | hébergement | australie | logement australie pvt | Se loger en Australie en PVT : auberges, colocations et house-sitting |
 | 19 | Guide complet | hébergement | canada | logement montréal pvt | Trouver un logement à Montréal en PVT : quartiers, prix et astuces |
 | 20 | Comparatif | budget | tous | meilleure banque pvt | Meilleure banque pour un PVT : Wise vs Revolut vs N26 |
-| 21 | Guide complet | assurance | canada | assurance pvt canada | Assurance PVT Canada : obligatoire ? Ce que l'agent vérifie |
+| 21 | ✅ rédigé | assurance | canada | assurance pvt canada | Assurance PVT Canada : obligatoire ? Ce que l'agent vérifie |
 | 22 | Checklist | vie-pratique | tous | valise pvt | Que mettre dans sa valise PVT : la liste complète (kit de départ) |
 | 23 | Comparatif | activités | tous | meilleur sac à dos voyage | Meilleurs sacs à dos de voyage pour un PVT : comparatif 2027 |
 | 24 | Guide complet | vie-pratique | australie | acheter van australie pvt | Acheter un van ou une voiture en Australie : le guide complet PVT |
