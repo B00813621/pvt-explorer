@@ -32,6 +32,7 @@ for VERCEL_OUT in "/vercel/output" "$PWD/.vercel/output"; do
     { "src": "/(.*)", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" }, "continue": true },
     { "src": "/fonts/(.*)", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
     { "src": "/images/(.*)", "headers": { "Cache-Control": "public, max-age=604800" }, "continue": true },
+    { "src": "/api/(.*)", "headers": { "X-Robots-Tag": "noindex" }, "continue": true },
     { "src": "/go/(?<slug>[^/]*)", "dest": "/api/go?slug=$slug" },
     { "src": "/admin$", "dest": "/admin.html" },
     { "src": "/a-propos/?$", "dest": "/a-propos.html" },
