@@ -26,6 +26,9 @@ function blob() {
   return _vercelBlob;
 }
 
+// Dernière version lue avec succès, par fichier : sert de secours si le stockage refuse une lecture
+const blobMemo = new Map();
+
 async function blobGet(pathname) {
   const tk = blobToken();
   if (!tk) return null;
@@ -37,18 +40,31 @@ async function blobGet(pathname) {
     // cache=0 : lecture directe depuis le stockage d'origine (comme get(..., { useCache: false })
     // du SDK). Sans ça, le CDN de Vercel Blob peut servir l'ancienne version jusqu'à ~1 min
     // après un enregistrement, et l'admin risque de réécrire des données périmées.
-    const url = new URL(matches[0].url);
-    url.searchParams.set('cache', '0');
-    const r = await fetch(url, {
-      headers: { authorization: `Bearer ${tk}` },
-      cache: 'no-store',
-    });
-    if (!r.ok) throw new Error(`Lecture blob impossible (HTTP ${r.status})`);
-    return r.text();
+    // Plusieurs tentatives : si la lecture directe (cache=0) est refusée, on retente via le CDN,
+    // puis via l'adresse de téléchargement, avant d'abandonner.
+    const essais = [];
+    const direct = new URL(matches[0].url); direct.searchParams.set('cache', '0');
+    essais.push(direct.toString(), matches[0].url);
+    if (matches[0].downloadUrl) essais.push(matches[0].downloadUrl);
+    const echecs = [];
+    for (const u of essais) {
+      try {
+        const r = await fetch(u, { headers: { authorization: `Bearer ${tk}` }, cache: 'no-store' });
+        if (r.ok) { const txt = await r.text(); blobMemo.set(pathname, txt); return txt; }
+        const corps = (await r.text().catch(() => '')).slice(0, 160).replace(/\s+/g, ' ');
+        echecs.push(`HTTP ${r.status}${corps ? ' ' + corps : ''}`);
+      } catch (err) { echecs.push(err.message); }
+    }
+    console.error('[blob] lecture impossible', pathname, echecs.join(' | '));
+    if (blobMemo.has(pathname)) return blobMemo.get(pathname);
+    throw new Error(`Lecture blob impossible (${echecs[0] || 'erreur inconnue'})`);
   } catch(e) {
-    // Re-throw real fetch errors so callers return 500 instead of empty data
+    // Une erreur réelle (lecture ou listage refusé) ne doit jamais passer pour un fichier vide :
+    // l'admin réécrirait alors des données vides. Les pages publiques ont leur propre secours.
     if (e.message && e.message.startsWith('Lecture blob')) throw e;
-    return null;
+    console.error('[blob] listage impossible', pathname, e.message);
+    if (blobMemo.has(pathname)) return blobMemo.get(pathname);
+    throw new Error(`Lecture blob impossible (listage : ${e.message})`);
   }
 }
 
@@ -246,9 +262,22 @@ async function lireArticles() {
   const data = await lireDonnees('data/blog-posts.json', { posts: [] });
   return data && Array.isArray(data.posts) ? data : { posts: [] };
 }
+// Secours du site public : si le stockage est illisible, on sert les articles rédigés du plan éditorial
+// (même contenu que celui importé dans l'admin), pour que les pages ne tombent jamais en erreur 500.
+function articlesDuPlan() {
+  try {
+    const plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'blog-plan.json'), 'utf8'));
+    return (plan.posts || []).filter(x => x.written && x.content && x.slug).map(x => ({ ...x, published: true }));
+  } catch (e) { return []; }
+}
 async function postsPublies() {
   const now = Date.now();
-  return (await lireArticles()).posts.filter(x => estVisible(x, now));
+  try {
+    return (await lireArticles()).posts.filter(x => estVisible(x, now));
+  } catch (e) {
+    console.error('[blog] stockage illisible, secours sur le plan éditorial :', e.message);
+    return articlesDuPlan().filter(x => estVisible(x, now));
+  }
 }
 
 // Actualités : la base du dépôt (api/actualites.json) + les articles publiés dans la catégorie « actualites »,
@@ -612,7 +641,7 @@ module.exports = async function handler(req, res) {
     if (method === 'GET' && blogSlugMatch) {
       const slug = blogSlugMatch[1];
       try {
-        const data = await lireArticles();
+        const data = { posts: await postsPublies() };
         const post = (data.posts || []).find(post => post.slug === slug && estVisible(post));
         // /blog/:slug (réécrit avec __html=1) sert toujours la page ; /api/blog/:slug suit l'en-tête Accept.
         const html = url.searchParams.get('__html') === '1' || (req.headers.accept || '').includes('text/html');
@@ -683,7 +712,7 @@ module.exports = async function handler(req, res) {
         let blogUrls = [];
         {
           try {
-            const bdata = await lireArticles();
+            const bdata = { posts: await postsPublies() };
             {
               blogUrls = (bdata.posts || [])
                 .filter(post => estVisible(post) && post.slug)
