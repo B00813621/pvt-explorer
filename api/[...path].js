@@ -29,42 +29,39 @@ function blob() {
 // Dernière version lue avec succès, par fichier : sert de secours si le stockage refuse une lecture
 const blobMemo = new Map();
 
-async function blobGet(pathname) {
+// Lecture d'un fichier privé SANS listage : get() du SDK construit l'adresse à partir du jeton
+// (une opération simple), là où list() est une opération « avancée », fortement limitée sur
+// l'offre gratuite. Le listage à chaque visite a fait bloquer le stockage le 1er décembre 2026.
+// fresh=true (admin, écritures) : lecture directe sans le CDN de Vercel Blob, pour ne jamais
+// réécrire une version périmée. fresh=false (pages publiques) : CDN autorisé + mémoire de 5 min.
+const MEMO_PUBLIC_MS = 5 * 60 * 1000;
+async function blobGet(pathname, { fresh = true } = {}) {
   const tk = blobToken();
   if (!tk) return null;
+  const memo = blobMemo.get(pathname);
+  if (!fresh && memo && Date.now() - memo.t < MEMO_PUBLIC_MS) return memo.txt;
   try {
-    const { blobs } = await blob().list({ prefix: pathname, token: tk, limit: 100 });
-    const matches = blobs.filter(b => b.pathname === pathname);
-    if (!matches.length) return null; // file genuinely doesn't exist
-    matches.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
-    // cache=0 : lecture directe depuis le stockage d'origine (comme get(..., { useCache: false })
-    // du SDK). Sans ça, le CDN de Vercel Blob peut servir l'ancienne version jusqu'à ~1 min
-    // après un enregistrement, et l'admin risque de réécrire des données périmées.
-    // Plusieurs tentatives : si la lecture directe (cache=0) est refusée, on retente via le CDN,
-    // puis via l'adresse de téléchargement, avant d'abandonner.
-    const essais = [];
-    const direct = new URL(matches[0].url); direct.searchParams.set('cache', '0');
-    essais.push(direct.toString(), matches[0].url);
-    if (matches[0].downloadUrl) essais.push(matches[0].downloadUrl);
-    const echecs = [];
-    for (const u of essais) {
+    const r = await blob().get(pathname, { access: 'private', token: tk, useCache: !fresh });
+    if (!r) return null; // le fichier n'existe pas
+    const txt = await new Response(r.stream).text();
+    blobMemo.set(pathname, { txt, t: Date.now() });
+    return txt;
+  } catch (e) {
+    // Une erreur réelle ne doit jamais passer pour un fichier vide : l'admin réécrirait des données vides.
+    console.error('[blob] lecture impossible', pathname, e.message);
+    if (!fresh && memo) return memo.txt;
+    // Admin : un seul essai de secours par l'ancienne méthode (listage puis lecture)
+    if (fresh && !/blocked|suspended/i.test(e.message)) {
       try {
-        const r = await fetch(u, { headers: { authorization: `Bearer ${tk}` }, cache: 'no-store' });
-        if (r.ok) { const txt = await r.text(); blobMemo.set(pathname, txt); return txt; }
-        const corps = (await r.text().catch(() => '')).slice(0, 160).replace(/\s+/g, ' ');
-        echecs.push(`HTTP ${r.status}${corps ? ' ' + corps : ''}`);
-      } catch (err) { echecs.push(err.message); }
+        const { blobs } = await blob().list({ prefix: pathname, token: tk, limit: 10 });
+        const m = blobs.find(b => b.pathname === pathname);
+        if (!m) return null;
+        const u = new URL(m.url); u.searchParams.set('cache', '0');
+        const r2 = await fetch(u, { headers: { authorization: `Bearer ${tk}` }, cache: 'no-store' });
+        if (r2.ok) { const txt = await r2.text(); blobMemo.set(pathname, { txt, t: Date.now() }); return txt; }
+      } catch (e2) { console.error('[blob] secours par listage impossible', pathname, e2.message); }
     }
-    console.error('[blob] lecture impossible', pathname, echecs.join(' | '));
-    if (blobMemo.has(pathname)) return blobMemo.get(pathname);
-    throw new Error(`Lecture blob impossible (${echecs[0] || 'erreur inconnue'})`);
-  } catch(e) {
-    // Une erreur réelle (lecture ou listage refusé) ne doit jamais passer pour un fichier vide :
-    // l'admin réécrirait alors des données vides. Les pages publiques ont leur propre secours.
-    if (e.message && e.message.startsWith('Lecture blob')) throw e;
-    console.error('[blob] listage impossible', pathname, e.message);
-    if (blobMemo.has(pathname)) return blobMemo.get(pathname);
-    throw new Error(`Lecture blob impossible (listage : ${e.message})`);
+    throw new Error(`Lecture blob impossible (${e.message})`);
   }
 }
 
@@ -101,8 +98,8 @@ async function blobDelete(urls) {
 // ---- Stockage : Vercel Blob en ligne ; fichiers locaux (data/stockage/) en développement ----
 // En local, l'admin peut ainsi être testé sans jamais écrire dans les données du site en ligne.
 const LOCAL_STORE = process.env.VERCEL ? '' : path.join(process.cwd(), 'data', 'stockage');
-async function lireDonnees(chemin, defaut) {
-  if (blobToken()) { const raw = await blobGet(chemin); return raw ? JSON.parse(raw) : defaut; }
+async function lireDonnees(chemin, defaut, opts) {
+  if (blobToken()) { const raw = await blobGet(chemin, opts); return raw ? JSON.parse(raw) : defaut; }
   if (LOCAL_STORE) {
     try { return JSON.parse(fs.readFileSync(path.join(LOCAL_STORE, chemin), 'utf8')); } catch { return defaut; }
   }
@@ -258,8 +255,8 @@ function readBody(req, max = 12000) {
 
 const { renderBlogPost, renderBlogIndex, renderActualitesIndex, renderNotFound } = require('./blog-render.js');
 
-async function lireArticles() {
-  const data = await lireDonnees('data/blog-posts.json', { posts: [] });
+async function lireArticles(opts) {
+  const data = await lireDonnees('data/blog-posts.json', { posts: [] }, opts);
   return data && Array.isArray(data.posts) ? data : { posts: [] };
 }
 // Secours du site public : si le stockage est illisible, on sert les articles rédigés du plan éditorial
@@ -273,7 +270,7 @@ function articlesDuPlan() {
 async function postsPublies() {
   const now = Date.now();
   try {
-    return (await lireArticles()).posts.filter(x => estVisible(x, now));
+    return (await lireArticles({ fresh: false })).posts.filter(x => estVisible(x, now));
   } catch (e) {
     console.error('[blog] stockage illisible, secours sur le plan éditorial :', e.message);
     return articlesDuPlan().filter(x => estVisible(x, now));
@@ -288,7 +285,7 @@ function actualitesDeDepart() {
 // Les actualités gérées dans l'admin (data/actualites.json) remplacent la base du dépôt dès le premier enregistrement
 async function chargerActualites(posts) {
   let base = null;
-  try { const d = await lireDonnees('data/actualites.json', null); if (d && Array.isArray(d.actualites)) base = d.actualites; } catch (e) { base = null; }
+  try { const d = await lireDonnees('data/actualites.json', null, { fresh: false }); if (d && Array.isArray(d.actualites)) base = d.actualites; } catch (e) { base = null; }
   if (!base) base = actualitesDeDepart();
   base = base.filter(a => a && !a.masque);
   const depuisAdmin = (posts || []).filter(x => x.category === 'actualites').map(x => ({
