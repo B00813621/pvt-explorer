@@ -24,7 +24,7 @@ const WRITTEN = {
        imageAlt: 'Le centre-ville de Melbourne et le Princes Bridge de nuit : estimer son budget PVT Australie selon la ville' },
   96: { slug: 'assurance-pvt-australie', image: '/images/blog/assurance-pvt-australie-bondi-beach.webp', imageWidth: 1280, imageHeight: 853,
        imageAlt: 'Baigneurs et surfeurs à Bondi Beach, Sydney : bien choisir son assurance PVT Australie' },
-  101: { slug: 'tuto-immiaccount-pvt-australie', contentVersion: 2, updatedAt: '2026-11-28', image: '/images/blog/tuto-immiaccount-pvt-australie-uluru.webp', imageWidth: 1280, imageHeight: 853,
+  101: { slug: 'tuto-immiaccount-pvt-australie', contentVersion: 3, updatedAt: '2026-12-01', title: 'ImmiAccount PVT Australie : tuto pas à pas du visa 417 (2027)', description: 'Compte, double authentification, acte de naissance, questions traduites, 840 AUD : je vous guide écran par écran pour demander votre visa 417 sur ImmiAccount.', image: '/images/blog/tuto-immiaccount-pvt-australie-uluru.webp', imageWidth: 1280, imageHeight: 853,
        imageAlt: 'Uluru au cœur de l\'Australie : demander son visa 417 sur ImmiAccount pour partir en PVT' },
   11: { slug: 'trouver-travail-australie-pvt', contentVersion: 2, updatedAt: '2026-11-28', title: 'Trouver du travail en Australie en PVT : fermes, mines, hôtels', description: 'Seek, Indeed, Gumtree, CV australien, RSA, White Card : je vous enseigne les méthodes les plus efficaces pour trouver vite un job en PVT Australie.', image: '/images/blog/trouver-travail-australie-pvt-perth.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Les gratte-ciel de Perth au coucher du soleil : trouver du travail en Australie avec un PVT' },
