@@ -89,7 +89,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 81 | Astuces | vols | australie, nouvelle-zélande | escale asie avant australie | Faire une escale en Asie avant l'Australie : 5 itinéraires malins |
 | 82 | Astuces | vols | tous | franchise bagage avion | Bagages en avion : franchise, surpoids et astuces pour partir en PVT |
 | 83 | Checklist | vie-pratique | tous | retour pvt démarches | Retour de PVT : les démarches en rentrant en France |
-| 84 | Guide complet | visa | canada | rester au canada après pvt | Rester au Canada après son PVT : résidence permanente, Entrée express, PEQ |
+| 84 | ✅ rédigé | visa | canada | rester au canada après pvt | Rester au Canada après son PVT : Entrée express, PSTQ, PEQ |
 | 85 | Guide complet | visa | australie | rester en australie après pvt | Rester en Australie après son PVT : sponsor, visa étudiant et autres |
 | 86 | Guide complet | visa | tous | combien de pvt | Combien de PVT peut-on faire ? Enchaîner les destinations |
 | 87 | Top / Les essentiels | vie-pratique | tous | applis pvt | Les 15 applications indispensables en PVT |
