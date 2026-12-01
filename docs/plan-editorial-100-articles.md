@@ -24,7 +24,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 16 | Astuces | vols | tous | billet avion pas cher pvt | Billet d'avion pas cher pour son PVT : 15 astuces d'expert |
 | 17 | Guide complet | vols | australie | billet aller simple australie | Billet aller simple pour l'Australie : prix, compagnies et escales |
 | 18 | Guide complet | hébergement | australie | logement australie pvt | Se loger en Australie en PVT : auberges, colocations et house-sitting |
-| 19 | Guide complet | hébergement | canada | logement montréal pvt | Trouver un logement à Montréal en PVT : quartiers, prix et astuces |
+| 19 | ✅ rédigé | hébergement | canada | logement montréal pvt | Logement à Montréal en PVT : quartiers, prix et astuces |
 | 20 | Comparatif | budget | tous | meilleure banque pvt | Meilleure banque pour un PVT : Wise vs Revolut vs N26 |
 | 21 | ✅ rédigé | assurance | canada | assurance pvt canada | Assurance PVT Canada : obligatoire ? Ce que l'agent vérifie |
 | 22 | Checklist | vie-pratique | tous | valise pvt | Que mettre dans sa valise PVT : la liste complète (kit de départ) |
