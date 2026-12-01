@@ -34,7 +34,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 26 | Guide complet | travail | australie | salaire australie pvt | Salaire en Australie en PVT : SMIC, taux horaires et impôts |
 | 27 | Guide complet | budget | australie | superannuation australie pvt | Superannuation en Australie : comment récupérer sa retraite en partant ? |
 | 28 | Guide complet | budget | australie | tax return australie | Tax return Australie : récupérer ses impôts en PVT |
-| 29 | Comparatif | visa | canada | alternatives pvt canada | PVT Canada pas tiré ? Les 7 alternatives pour partir quand même |
+| 29 | ✅ rédigé | visa | canada | alternatives pvt canada | PVT Canada pas tiré ? 7 alternatives pour partir quand même |
 | 30 | ✅ rédigé | visa | canada | arrivée canada point d'entrée | Activer son PVT au point d'entrée : documents et déroulé |
 | 31 | Astuces | travail | nouvelle-zélande | travail nouvelle zélande pvt | Trouver du travail en Nouvelle-Zélande en PVT : jobs et saisons |
 | 32 | Checklist | vie-pratique | nouvelle-zélande | arrivée nouvelle zélande démarches | Arriver en Nouvelle-Zélande : IRD, banque, SIM et logement |
