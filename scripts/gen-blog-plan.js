@@ -34,6 +34,8 @@ const WRITTEN = {
        imageAlt: 'Le pont d\'Elizabeth Quay à Perth : demander son TFN en arrivant en Australie' },
   104: { slug: 'pvt-definition', updatedAt: '2026-11-25', title: 'Qu’est-ce que le PVT ? Visa, conditions et destinations', image: '/images/blog/pvt-definition-sac-a-dos-quebec.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'Sac à dos posé dans un bois à Québec, symbole d’un départ en PVT' },
+  9: { slug: 'budget-pvt-canada-combien-d-argent-prevoir-en-2027', contentVersion: 1, updatedAt: '2026-12-01', title: 'Budget PVT Canada 2027 : combien d\'argent prévoir ?', description: 'Frais de 372,75 $ CA, 2 500 $ de fonds, loyers à Montréal, Toronto et Vancouver, salaires 2026 : je vous donne le budget réaliste de votre PVT Canada.', image: '/images/blog/budget-pvt-canada-plateau-montreal.webp', imageWidth: 1024, imageHeight: 768,
+       imageAlt: 'Escaliers extérieurs typiques du Plateau-Mont-Royal à Montréal, quartier prisé pour un PVT Canada' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };

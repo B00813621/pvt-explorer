@@ -14,7 +14,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 6 | Comparatif | visa | tous | quel pays pour un pvt | Quel pays choisir pour son PVT ? Comparatif des 15 destinations |
 | 7 | Comparatif | assurance | tous | meilleure assurance pvt | Meilleure assurance PVT 2027 : comparatif Chapka, Globe PVT, AVI, April |
 | 8 | ✅ rédigé | budget | australie | budget pvt australie | Budget PVT Australie : combien d'argent prévoir pour partir ? |
-| 9 | Guide complet | budget | canada | budget pvt canada | Budget PVT Canada : combien d'argent prévoir en 2027 |
+| 9 | ✅ rédigé | budget | canada | budget pvt canada | Budget PVT Canada 2027 : combien d'argent prévoir ? |
 | 10 | Checklist | vie-pratique | tous | checklist pvt | Checklist PVT : les 30 choses à faire avant de partir |
 | 11 | ✅ rédigé | travail | australie | trouver travail australie pvt | Trouver du travail en Australie en PVT : fermes, mines, hôtels |
 | 12 | ✅ rédigé | visa | australie | 88 jours pvt australie | 88 jours PVT Australie : specified work et réforme 2027 |
