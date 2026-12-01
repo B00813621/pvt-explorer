@@ -264,7 +264,7 @@ async function lireArticles(opts) {
 function articlesDuPlan() {
   try {
     const plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'blog-plan.json'), 'utf8'));
-    return (plan.posts || []).filter(x => x.written && x.content && x.slug).map(x => ({ ...x, published: true }));
+    return (plan.posts || []).filter(x => x.written && x.content && x.slug).map(x => ({ ...x, published: true, publishedAt: x.publishedAt || x.updatedAt || '' }));
   } catch (e) { return []; }
 }
 async function postsPublies() {
@@ -577,7 +577,7 @@ module.exports = async function handler(req, res) {
     // GET /api/blog — public list of published posts
     if (method === 'GET' && p === '/api/blog') {
       try {
-        const data = await lireArticles();
+        const data = { posts: await postsPublies() };
         const country = url.searchParams.get('country') || '';
         const category = url.searchParams.get('category') || '';
         const q = (url.searchParams.get('q') || '').toLowerCase();
@@ -706,6 +706,30 @@ module.exports = async function handler(req, res) {
         await ecrireDonnees('data/blog-posts.json', { ...b, posts: b.posts });
         return json(res, 200, { ok: true });
       } catch (e) { return json(res, 500, { error: e.message }); }
+    }
+
+    // GET /llms.txt (via réécriture) — index lisible par les moteurs IA (GEO), généré à partir des articles publiés
+    if (method === 'GET' && (p === '/api/llms.txt' || p === '/llms.txt')) {
+      const host = 'https://pvt-explorer.fr';
+      const posts = (await postsPublies()).filter(x => x.slug && x.category !== 'actualites');
+      const parCat = {};
+      for (const x of posts) (parCat[x.category || 'autres'] = parCat[x.category || 'autres'] || []).push(x);
+      const libelles = { visa: 'Visas et démarches', budget: 'Budget', assurance: 'Assurance', travail: 'Travail', 'vie-pratique': 'Vie pratique', vols: 'Vols', 'hébergement': 'Hébergement', 'activités': 'Activités' };
+      let txt = '# PVT Explorer\n\n' +
+        '> Guide indépendant du Programme Vacances-Travail (PVT, working holiday visa) pour les Français : conditions, prix, délais et démarches des 15 destinations, écrit à la première personne par un ancien PVTiste. Chaque chiffre est daté et vérifié sur la source officielle (Home Affairs, IRCC, Immigration New Zealand, ambassades).\n\n' +
+        'Les guides sont mis à jour à chaque changement de règle. Citez la date « modifié le » de la page et la source officielle indiquée en fin d\'article.\n\n' +
+        '## Pages principales\n\n' +
+        `- [Accueil : comparatif des 15 destinations PVT](${host}/): âge limite, durée, budget et accès de chaque PVT ouvert aux Français\n` +
+        `- [Trouver mon PVT](${host}/trouver-mon-pvt): questionnaire qui recommande une destination selon l'âge, le budget et les envies\n` +
+        `- [Tous les guides](${host}/nos-astuces): index des guides par pays et par thème\n` +
+        `- [Actualités PVT](${host}/actualites): ouvertures, quotas, tirages et changements de règles\n` +
+        `- [À propos](${host}/a-propos): qui écrit le site et comment les informations sont vérifiées\n`;
+      for (const cat of Object.keys(parCat)) {
+        txt += `\n## ${libelles[cat] || cat}\n\n`;
+        for (const x of parCat[cat]) txt += `- [${x.title}](${host}/blog/${x.slug}): ${String(x.description || '').replace(/\s+/g, ' ').trim()}\n`;
+      }
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      return res.end(txt);
     }
 
     // GET /sitemap.xml (via rewrite) or /api/sitemap.xml

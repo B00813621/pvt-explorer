@@ -13,7 +13,7 @@
     { id: 'NZ', iso: 'NZL', nom: 'Nouvelle-Zélande', max: 30, min: 3000, acces: 'ouvert', url: '/blog/pvt-nouvelle-zelande', tags: ['english', 'travel', 'seasonal', 'nature', 'mix', 'four', 'roadtrip'], pourquoi: 'Le pays des road trips, des saisons agricoles et des amoureux de nature.' },
     { id: 'CA', iso: 'CAN', nom: 'Canada', max: 35, min: 2500, acces: 'invitation', url: '/blog/pvt-canada-2027', tags: ['english', 'earn', 'career', 'hospitality', 'city', 'nature', 'mix', 'four', 'roadtrip'], pourquoi: 'De grandes villes, des paysages immenses et du travail dans de nombreux secteurs.' },
     { id: 'JP', iso: 'JPN', nom: 'Japon', max: 30, min: 3000, acces: 'dossier', url: '/blog/pvt-japon', tags: ['asian', 'culture', 'hospitality', 'city', 'mix', 'four'], pourquoi: 'Une immersion forte entre grandes métropoles, traditions et campagne.' },
-    { id: 'KR', iso: 'KOR', nom: 'Corée du Sud', max: 30, min: 2500, acces: 'quota', url: '/blog/pvt-coree-du-sud', tags: ['asian', 'culture', 'social', 'hospitality', 'city', 'four', 'festive'], pourquoi: 'Une expérience urbaine et culturelle, idéale pour vivre au rythme de Séoul.' },
+    { id: 'KR', iso: 'KOR', nom: 'Corée du Sud', max: 35, min: 2500, acces: 'quota', url: '/blog/pvt-coree-du-sud', tags: ['asian', 'culture', 'social', 'hospitality', 'city', 'four', 'festive'], pourquoi: 'Une expérience urbaine et culturelle, idéale pour vivre au rythme de Séoul.' },
     { id: 'HK', iso: 'HKG', nom: 'Hong Kong', max: 30, min: 3500, acces: 'verifier', url: '/#pvt-HK', tags: ['english', 'career', 'hospitality', 'city', 'mix'], pourquoi: 'Une métropole internationale et intense, avec la nature à portée de main.' },
     { id: 'TW', iso: 'TWN', nom: 'Taïwan', max: 30, min: 2500, acces: 'verifier', url: '/#pvt-TW', tags: ['asian', 'culture', 'travel', 'city', 'nature', 'mix', 'warm'], pourquoi: 'Un bon équilibre entre villes animées, montagnes, littoral et découverte culturelle.' },
     { id: 'AR', iso: 'ARG', nom: 'Argentine', max: 35, min: 2000, acces: 'verifier', url: '/#pvt-AR', tags: ['spanish', 'travel', 'nature', 'mix', 'four', 'roadtrip', 'culture'], pourquoi: 'Des paysages spectaculaires, de Buenos Aires à la Patagonie, en espagnol.' },
@@ -133,6 +133,7 @@
     var horsAge = reponses.age === 'moins18' || reponses.age === '36plus';
     var tous = horsAge ? [] : classer();
     var liste = tous.slice(0, 6), autres = tous.slice(6);
+    if (window.pvtEvent) window.pvtEvent('questionnaire_complete', { nb_resultats: tous.length, premier: liste[0] && liste[0].p ? String(liste[0].p.slug || liste[0].p.nom || '') : '' });
     var corps;
     if (horsAge) {
       corps = '<h2 class="quiz__question" id="quiz-question" tabindex="-1">' + (reponses.age === 'moins18' ? 'Le PVT s’ouvre à 18 ans' : 'Au-delà de 35 ans, pas de PVT') + '</h2>' +

@@ -1,4 +1,18 @@
+# PVT Explorer — les moteurs de recherche et les moteurs de réponse IA sont les bienvenus.
 User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /go/
+
+# Moteurs IA (recherche et citation) : accès autorisé aux guides
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin
 Disallow: /go/

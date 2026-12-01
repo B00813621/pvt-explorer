@@ -67,6 +67,29 @@
     if (a) { e.preventDefault(); banner(); }
   });
 
+  // Événements de conversion (envoyés seulement si GA est chargé, donc après consentement) :
+  // clic vers un partenaire (/go/…), envoi du formulaire de contact ou de la newsletter,
+  // recherche interne et fin du questionnaire « Trouver mon PVT ».
+  function evt(nom, params) { if (loaded && window.gtag) window.gtag('event', nom, params || {}); }
+  window.pvtEvent = evt;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="/go/"]');
+    if (!a) return;
+    var cible = (a.getAttribute('href').split('/go/')[1] || '').split(/[?#]/)[0];
+    evt('affiliate_click', { partenaire: cible, link_url: a.href, page_path: location.pathname });
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.getAttribute) return;
+    var api = f.getAttribute('data-api') || '';
+    if (api === '/api/newsletter') evt('generate_lead', { lead_source: 'newsletter', page_path: location.pathname });
+    else if (api === '/api/contact') evt('contact', { page_path: location.pathname });
+    else if (f.getAttribute('role') === 'search') {
+      var q = f.querySelector('input[name="q"]');
+      evt('search', { search_term: q ? q.value.slice(0, 100) : '' });
+    }
+  }, true);
+
   var choice = read();
   if (choice === true) loadGa();
   else if (choice === null) {

@@ -9,12 +9,34 @@ const { siteHeader, siteFooter, headCommon, pageScripts, renderNotFound, typoFr 
 const PUB = path.join(__dirname, '..', 'public');
 const SITE = 'https://pvt-explorer.fr';
 
+// Open Graph et Twitter pour les pages indexables (aperçus de partage et moteurs de réponse)
+function ogTags({ title, desc, url, robots }) {
+  if (!url || /noindex/.test(robots || '')) return '';
+  const e = v => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  const img = SITE + '/images/og-pvt-explorer.jpg';
+  return `<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVT Explorer">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="${e(url)}">
+<meta property="og:title" content="${e(title)}">
+<meta property="og:description" content="${e(desc)}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PVT Explorer, le guide des 15 destinations du PVT pour les Français">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${e(title)}">
+<meta name="twitter:description" content="${e(desc)}">
+<meta name="twitter:image" content="${img}">
+`;
+}
+
 function doc({ file, title, desc, url, robots, active, crumb, h1, lead, body, ld, extraHead = '' }) {
   const html = `<!doctype html>
 <html lang="fr">
 <head>
 ${headCommon({ title, desc, url, robots })}
-${extraHead}${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+${ogTags({ title, desc, url, robots })}${extraHead}${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="page-doc">
 ${siteHeader(active)}
@@ -181,6 +203,7 @@ doc({
 <html lang="fr">
 <head>
 ${headCommon({ title: 'Quel PVT choisir ? Trouvez votre destination idéale | PVT Explorer', desc: 'Répondez à 7 questions pour trouver les destinations PVT qui correspondent à votre âge, votre budget et vos envies. Questionnaire gratuit et sans inscription.', url: SITE + '/trouver-mon-pvt' })}
+${ogTags({ title: 'Quel PVT choisir ? Trouvez votre destination idéale', desc: 'Répondez à 7 questions pour trouver les destinations PVT qui correspondent à votre âge, votre budget et vos envies. Questionnaire gratuit et sans inscription.', url: SITE + '/trouver-mon-pvt' })}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="page-doc">

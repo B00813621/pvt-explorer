@@ -1,4 +1,4 @@
-# Plan éditorial — 103 articles PVT Explorer
+# Plan éditorial — 108 articles PVT Explorer
 
 Classés par priorité (volume de recherche estimé × intention × potentiel d'affiliation).
 Importables comme **brouillons** dans l'admin : onglet *Blog / Astuces* → bouton *📋 Importer le plan*.
@@ -6,10 +6,10 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 
 | # | Type / état | Catégorie | Pays | Mot-clé principal | Titre (H1 / balise title) |
 |---|---|---|---|---|---|
-| 1 | ✅ rédigé | visa | canada | pvt canada 2027 | PVT Canada 2027 : ouverture, quotas, frais et inscription |
-| 2 | ✅ rédigé | visa | australie | pvt australie | PVT Australie 2027 : le guide complet pour obtenir votre visa |
-| 3 | ✅ rédigé | visa | nouvelle-zélande | pvt nouvelle zélande | PVT Nouvelle-Zélande 2027 : conditions, prix, travail, extension |
-| 4 | ✅ rédigé | visa | japon | pvt japon | PVT Japon 2027 : conditions, rendez-vous, fonds et dossier |
+| 1 | ✅ rédigé | visa | canada | pvt canada 2027 | PVT Canada 2027 : date d'ouverture du bassin, places et frais |
+| 2 | ✅ rédigé | visa | australie | pvt australie | PVT Australie 2027 : prix du visa, conditions et demande |
+| 3 | ✅ rédigé | visa | nouvelle-zélande | pvt nouvelle zélande | PVT Nouvelle-Zélande 2027 : âge, prix, demande et extension |
+| 4 | ✅ rédigé | visa | japon | pvt japon | PVT Japon 2027 : âge, conditions, fonds, dossier et rendez-vous |
 | 5 | ✅ rédigé | visa | corée-du-sud | pvt corée du sud | PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail |
 | 6 | Comparatif | visa | tous | quel pays pour un pvt | Quel pays choisir pour son PVT ? Comparatif des 15 destinations |
 | 7 | Comparatif | assurance | tous | meilleure assurance pvt | Meilleure assurance PVT 2027 : comparatif Chapka, Globe PVT, AVI, April |
@@ -107,15 +107,20 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 99 | Astuces | travail | tous | améliorer anglais avant pvt | Améliorer son anglais avant son PVT : 10 méthodes efficaces |
 | 100 | Astuces | budget | tous | économiser en pvt | 20 astuces pour économiser au quotidien pendant son PVT |
 | 101 | ✅ rédigé | visa | australie | immiaccount pvt australie | ImmiAccount PVT Australie : tuto pas à pas du visa 417 (2027) |
-| 102 | ✅ rédigé | vie-pratique | australie | tfn australie | TFN Australie (Tax File Number) : comment le demander gratuitement ? |
+| 102 | ✅ rédigé | vie-pratique | australie | tfn australie | TFN Australie : demander son Tax File Number gratuitement |
 | 103 | Checklist | vie-pratique | australie | checklist pvt australie | Checklist PVT Australie : toutes les démarches avant le départ et à l'arrivée |
+| 104 | ✅ rédigé | visa | tous | pvt | Qu’est-ce que le PVT ? Visa, conditions et destinations |
+| 105 | Guide complet | budget | tous | preuve de fonds pvt | Preuve de fonds PVT : combien et quel justificatif, pays par pays |
+| 106 | Guide complet | vie-pratique | tous | pvt chomage | Chômage et PVT : garder ses droits France Travail avant et après le départ |
+| 107 | Comparatif | visa | argentine, chili, colombie, pérou, uruguay, équateur, brésil | pvt amérique du sud | PVT en Amérique du Sud : 7 pays comparés (âge, prix, quotas) |
+| 108 | Guide complet | visa | tous | pvt usa | Pas de PVT aux États-Unis : les alternatives pour partir travailler |
 
 ## Répartition
 
-- **visa** : 28
+- **visa** : 31
 - **assurance** : 5
-- **budget** : 12
-- **vie-pratique** : 24
+- **budget** : 13
+- **vie-pratique** : 25
 - **travail** : 13
 - **vols** : 6
 - **hébergement** : 6

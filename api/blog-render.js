@@ -370,7 +370,7 @@ function renderBlogPost(post, host = 'pvt-explorer.fr', opts = {}) {
     '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': postUrl + '#article',
     headline: titleRaw.slice(0, 110), description: post.description, url: postUrl, inLanguage: 'fr-FR',
     ...(imageObj ? { image: imageObj } : {}),
-    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...((post.publishedAt || updated) ? { datePublished: post.publishedAt || updated } : {}),
     ...(updated ? { dateModified: updated } : {}),
     author: { '@type': 'Organization', name: post.author || 'PVT Explorer', url: baseUrl + '/a-propos' },
     publisher: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'PVT Explorer', url: baseUrl + '/', logo: { '@type': 'ImageObject', url: SITE + '/images/logo-pvt-explorer.png', width: 512, height: 512 } },
@@ -525,7 +525,7 @@ function renderBlogIndex(posts, host = 'pvt-explorer.fr', opts = {}) {
   }];
 
   const pageTitle = 'Guides PVT : visa, budget, assurance, travail | PVT Explorer';
-  const pageDesc = 'Tous mes guides pour préparer votre PVT : conditions du visa, budget, assurance, recherche d\'emploi et démarches sur place, en Australie, au Canada, au Japon et ailleurs.';
+  const pageDesc = 'Tous mes guides pour préparer votre PVT : visa, budget, assurance, emploi et démarches sur place, en Australie, au Canada, au Japon et ailleurs.';
 
   return `<!doctype html>
 <html lang="fr">
