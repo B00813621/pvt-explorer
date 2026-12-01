@@ -110,7 +110,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 102 | ✅ rédigé | vie-pratique | australie | tfn australie | TFN Australie : demander son Tax File Number gratuitement |
 | 103 | Checklist | vie-pratique | australie | checklist pvt australie | Checklist PVT Australie : toutes les démarches avant le départ et à l'arrivée |
 | 104 | ✅ rédigé | visa | tous | pvt | Qu’est-ce que le PVT ? Visa, conditions et destinations |
-| 105 | Guide complet | budget | tous | preuve de fonds pvt | Preuve de fonds PVT : combien et quel justificatif, pays par pays |
+| 105 | ✅ rédigé | budget | tous | preuve de fonds pvt | Preuve de fonds PVT : combien et quel justificatif, pays par pays |
 | 106 | Guide complet | vie-pratique | tous | pvt chomage | Chômage et PVT : garder ses droits France Travail avant et après le départ |
 | 107 | Comparatif | visa | argentine, chili, colombie, pérou, uruguay, équateur, brésil | pvt amérique du sud | PVT en Amérique du Sud : 7 pays comparés (âge, prix, quotas) |
 | 108 | Guide complet | visa | tous | pvt usa | Pas de PVT aux États-Unis : les alternatives pour partir travailler |
