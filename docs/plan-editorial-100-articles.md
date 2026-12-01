@@ -57,7 +57,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 49 | ✅ rédigé | hébergement | canada | logement vancouver toronto | Se loger à Vancouver ou Toronto en PVT : prix et astuces |
 | 50 | ✅ rédigé | budget | canada | coût de la vie montréal | Coût de la vie à Montréal en 2027 : budget mensuel détaillé |
 | 51 | Comparatif | vie-pratique | tous | esim voyage pvt | Téléphone en PVT : eSIM ou carte SIM locale ? Comparatif |
-| 52 | Astuces | vols | canada | billet paris montréal pas cher | Billet Paris-Montréal pas cher : quand réserver et quelles compagnies |
+| 52 | ✅ rédigé | vols | canada | billet paris montréal pas cher | Billet Paris-Montréal pas cher : quand réserver et avec qui |
 | 53 | Guide complet | vols | tous | billet retour obligatoire pvt | Faut-il un billet retour pour son PVT ? Preuve de sortie expliquée |
 | 54 | Guide complet | visa | argentine | pvt argentine | PVT Argentine : conditions, démarches et vie sur place |
 | 55 | Guide complet | visa | chili | pvt chili | PVT Chili : démarches, travail et budget |
