@@ -62,6 +62,8 @@ const WRITTEN = {
        imageAlt: 'Route bordée de forêts menant vers des sommets enneigés dans les Rocheuses canadiennes' },
   90: { slug: 'les-15-incontournables-a-voir-au-canada-pendant-son-pvt', contentVersion: 1, updatedAt: '2026-12-01', title: 'Les 15 incontournables à voir au Canada pendant son PVT', description: 'Rocheuses, Vancouver, Vieux-Québec, Gaspésie, Niagara, Yukon : je vous présente les 15 incontournables du Canada à voir pendant votre PVT, saison par saison.', image: '/images/blog/incontournables-canada-niagara.webp', imageWidth: 1024, imageHeight: 681,
        imageAlt: 'Les chutes du Niagara vues du côté canadien, parmi les incontournables du Canada' },
+  71: { slug: 'hiver-canadien-comment-s-equiper-sans-se-ruiner', contentVersion: 1, updatedAt: '2026-12-01', title: 'Hiver canadien en PVT : comment s\'équiper sans se ruiner', description: 'Trois couches, manteau, bottes, tuque, friperies, refroidissement éolien, pneus d\'hiver : je vous enseigne comment affronter l\'hiver canadien bien équipé.', image: '/images/blog/hiver-canadien-montreal-neige.webp', imageWidth: 1024, imageHeight: 768,
+       imageAlt: 'Voitures ensevelies sous la neige dans une rue de Montréal la nuit, en plein hiver canadien' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };
