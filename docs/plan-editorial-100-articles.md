@@ -103,7 +103,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 95 | Guide complet | vie-pratique | tous | pvt en couple | Partir en PVT en couple : visas, budget et conseils |
 | 96 | ✅ rédigé | assurance | australie | assurance pvt australie | Quelle assurance PVT Australie choisir ? Comparatif 2027 |
 | 97 | Top / Les essentiels | activités | tous | accessoires voyage | Les 10 accessoires de voyage essentiels pour un PVT |
-| 98 | Top / Les essentiels | travail | canada | métiers qui recrutent canada | Les métiers qui recrutent au Canada en PVT |
+| 98 | ✅ rédigé | travail | canada | métiers qui recrutent canada | Les métiers qui recrutent au Canada en PVT (2027) |
 | 99 | Astuces | travail | tous | améliorer anglais avant pvt | Améliorer son anglais avant son PVT : 10 méthodes efficaces |
 | 100 | Astuces | budget | tous | économiser en pvt | 20 astuces pour économiser au quotidien pendant son PVT |
 | 101 | ✅ rédigé | visa | australie | immiaccount pvt australie | ImmiAccount PVT Australie : tuto pas à pas du visa 417 (2027) |
