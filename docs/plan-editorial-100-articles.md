@@ -54,7 +54,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 46 | Guide complet | activités | canada | road trip ouest canadien | Road trip dans l'Ouest canadien : Rocheuses, Banff et Jasper |
 | 47 | ✅ rédigé | vie-pratique | canada | montréal ou vancouver pvt | Montréal, Vancouver ou Toronto : où s'installer en PVT ? |
 | 48 | Comparatif | vie-pratique | australie | sydney ou melbourne pvt | Sydney, Melbourne, Brisbane ou Perth : quelle ville pour son PVT ? |
-| 49 | Guide complet | hébergement | canada | logement vancouver toronto | Se loger à Vancouver ou Toronto en PVT : prix et astuces |
+| 49 | ✅ rédigé | hébergement | canada | logement vancouver toronto | Se loger à Vancouver ou Toronto en PVT : prix et astuces |
 | 50 | Guide complet | budget | canada | coût de la vie montréal | Coût de la vie à Montréal en 2027 : le budget mensuel détaillé |
 | 51 | Comparatif | vie-pratique | tous | esim voyage pvt | Téléphone en PVT : eSIM ou carte SIM locale ? Comparatif |
 | 52 | Astuces | vols | canada | billet paris montréal pas cher | Billet Paris-Montréal pas cher : quand réserver et quelles compagnies |
