@@ -36,7 +36,7 @@ function thumbOf(p) {
 }
 function thumbImg(p, cls) {
   const src = thumbOf(p);
-  return src ? `<img class="${cls}" src="${htmlEsc(src)}" alt="" width="500" height="333" loading="lazy" decoding="async">` : '';
+  return src ? `<img class="${cls}" src="${htmlEsc(src)}" alt="${htmlEsc(p.imageAlt || p.title || '')}" width="500" height="333" loading="lazy" decoding="async">` : '';
 }
 
 const NOTE_DEFAULTS = {
@@ -138,7 +138,7 @@ function siteFooter() {
         <p class="mrz" aria-hidden="true">PVT&lt;EXPLORER&lt;&lt;GUIDE&lt;INDEPENDANT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
       </div>
       <nav aria-labelledby="pied-destinations">
-        <h2 id="pied-destinations">Destinations</h2>
+        <p id="pied-destinations">Destinations</p>
         <ul>
           <li><a href="/blog/pvt-australie">PVT Australie</a></li>
           <li><a href="/blog/pvt-canada-2027">PVT Canada</a></li>
@@ -149,7 +149,7 @@ function siteFooter() {
         </ul>
       </nav>
       <nav aria-labelledby="pied-guides">
-        <h2 id="pied-guides">Guides</h2>
+        <p id="pied-guides">Guides</p>
         <ul>
           <li><a href="/nos-astuces">Tous les guides</a></li>
           <li><a href="/blog/budget-pvt-australie">Budget PVT Australie</a></li>
@@ -159,7 +159,7 @@ function siteFooter() {
         </ul>
       </nav>
       <nav aria-labelledby="pied-site">
-        <h2 id="pied-site">Le site</h2>
+        <p id="pied-site">Le site</p>
         <ul>
           <li><a href="/actualites">Actualités</a></li>
           <li><a href="/a-propos">À propos</a></li>
@@ -421,6 +421,7 @@ ${headCommon({ title: titleRaw.length + 15 <= 62 ? `${title} | PVT Explorer` : t
 <meta property="og:description" content="${desc}">
 ${img ? `<meta property="og:image" content="${htmlEsc(img)}">${post.imageWidth ? `<meta property="og:image:width" content="${+post.imageWidth}"><meta property="og:image:height" content="${+post.imageHeight}">` : ''}<meta property="og:image:alt" content="${imgAlt}">` : `<meta property="og:image" content="${SITE}/images/og-pvt-explorer.jpg">`}
 ${post.publishedAt ? `<meta property="article:published_time" content="${htmlEsc(post.publishedAt)}">` : ''}${updated ? `<meta property="article:modified_time" content="${htmlEsc(updated)}">` : ''}${catLabel ? `<meta property="article:section" content="${htmlEsc(catLabel)}">` : ''}
+<meta property="article:author" content="${SITE}/a-propos">
 ${(post.tags || []).map(t => `<meta property="article:tag" content="${htmlEsc(t)}">`).join('')}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
