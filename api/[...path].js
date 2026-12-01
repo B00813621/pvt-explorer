@@ -638,7 +638,7 @@ module.exports = async function handler(req, res) {
       let stockage = 'ok';
       try { await lireArticles(); } catch (e) { stockage = e.message.replace(/vercel_blob_rw_[A-Za-z0-9_]+/g, '[jeton]'); }
       res.setHeader('Cache-Control', 'no-store');
-      return json(res, 200, { stockage, date: new Date().toISOString() });
+      return json(res, 200, { stockage, emailContact: !!(process.env.RESEND_API_KEY && process.env.ADMIN_EMAIL), newsletter: !!(process.env.BREVO_API_KEY && process.env.BREVO_LIST_ID), date: new Date().toISOString() });
     }
 
     // GET /api/blog/:slug — SSR HTML for browsers, JSON for API calls
@@ -796,26 +796,39 @@ module.exports = async function handler(req, res) {
       }
       const id = newId();
       const msg = { id, firstname, email, message, createdAt: new Date().toISOString(), replied: false };
+      // Deux canaux indépendants : l'enregistrement dans le stockage (boîte de l'admin) et l'e-mail à l'administrateur.
+      // Le message est accepté dès que l'un des deux réussit : une panne du stockage ne bloque plus les messages.
+      let enregistre = false, envoye = false;
       if (blobToken() || LOCAL_STORE) {
         try {
           const data = await lireDonnees('data/contact-messages.json', { messages: [] });
           data.messages = [msg, ...(data.messages || [])];
           await ecrireDonnees('data/contact-messages.json', data);
-        } catch(e) { return json(res, 500, { error: e.message }); }
+          enregistre = true;
+        } catch (e) { console.error('[contact] stockage indisponible :', e.message); }
       }
       const RESEND_KEY2 = process.env.RESEND_API_KEY || '';
       const ADMIN_EMAIL2 = process.env.ADMIN_EMAIL || '';
       if (RESEND_KEY2 && ADMIN_EMAIL2) {
-        fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${RESEND_KEY2}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            from: 'PVT Explorer <onboarding@resend.dev>',
-            to: [ADMIN_EMAIL2],
-            subject: `\u{1F4AC} Nouveau message de ${firstname} — PVT Explorer`,
-            html: `<p><strong>Nouveau message de contact :</strong></p><p><strong>Pr\xe9nom :</strong> ${firstname}</p><p><strong>Email :</strong> ${email}</p><p><strong>Message :</strong></p><blockquote style="border-left:3px solid #087e79;padding-left:1rem">${message.replace(/\n/g, '<br>')}</blockquote>`
-          })
-        }).catch(() => {});
+        const h = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        try {
+          const r = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${RESEND_KEY2}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              from: 'PVT Explorer <onboarding@resend.dev>',
+              to: [ADMIN_EMAIL2],
+              reply_to: email,
+              subject: `\u{1F4AC} Nouveau message de ${firstname} — PVT Explorer`,
+              html: `<p><strong>Nouveau message de contact :</strong></p><p><strong>Pr\xe9nom :</strong> ${h(firstname)}</p><p><strong>Email :</strong> ${h(email)}</p><p><strong>Message :</strong></p><blockquote style="border-left:3px solid #087e79;padding-left:1rem">${h(message).replace(/\n/g, '<br>')}</blockquote>${enregistre ? '' : '<p><em>Le stockage du site était indisponible : ce message n\'apparaît pas dans l\'admin, seulement dans cet e-mail.</em></p>'}`
+            })
+          });
+          envoye = r.ok;
+          if (!r.ok) console.error('[contact] Resend a refusé :', r.status, (await r.text().catch(() => '')).slice(0, 200));
+        } catch (e) { console.error('[contact] Resend injoignable :', e.message); }
+      }
+      if (!enregistre && !envoye) {
+        return json(res, 503, { error: 'L\'envoi est momentanément impossible. Réessayez dans quelques minutes ou écrivez-moi à pvtexplorer@gmail.com.' });
       }
       return json(res, 200, { ok: true, message: 'Votre message est bien parti. Je vous réponds dès que possible.' });
     }
