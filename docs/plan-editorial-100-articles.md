@@ -79,7 +79,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 71 | Checklist | vie-pratique | canada | s'équiper hiver canada | Hiver canadien : comment s'équiper sans se ruiner |
 | 72 | Guide complet | assurance | australie | se soigner australie pvt | Se soigner en Australie en PVT : médecin, urgences et remboursement |
 | 73 | Comparatif | budget | australie | compte bancaire australie pvt | Ouvrir un compte bancaire en Australie en PVT : quelle banque choisir ? |
-| 74 | Guide complet | travail | canada | travailler station ski canada | Travailler dans une station de ski au Canada : Whistler, Banff |
+| 74 | ✅ rédigé | travail | canada | travailler station ski canada | Travailler dans une station de ski au Canada en PVT |
 | 75 | Top / Les essentiels | travail | australie | jobs mieux payés australie | Les 10 jobs les mieux payés en PVT Australie |
 | 76 | Top / Les essentiels | activités | japon | que faire au japon pvt | Que faire au Japon pendant son PVT : 20 expériences incontournables |
 | 77 | Astuces | vie-pratique | tous | choc culturel pvt | Choc culturel et blues du PVT : comment le surmonter |

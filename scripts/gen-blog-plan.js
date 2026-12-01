@@ -52,6 +52,8 @@ const WRITTEN = {
        imageAlt: 'Cyclistes dans le parc Stanley à Vancouver, ville comparée à Montréal et Toronto pour un PVT' },
   98: { slug: 'les-metiers-qui-recrutent-au-canada-en-pvt', contentVersion: 1, updatedAt: '2026-12-01', title: 'Les métiers qui recrutent au Canada en PVT (2027)', description: 'Restauration, ski, commerce, bilinguisme, construction, santé : je vous présente les métiers qui recrutent au Canada en PVT et ceux qui sont réglementés.', image: '/images/blog/metiers-canada-pvt-grues-toronto.webp', imageWidth: 1024, imageHeight: 768,
        imageAlt: 'Grues de chantier au-dessus de Toronto, la construction fait partie des métiers qui recrutent au Canada' },
+  74: { slug: 'travailler-dans-une-station-de-ski-au-canada-whistler-banff', contentVersion: 1, updatedAt: '2026-12-01', title: 'Travailler dans une station de ski au Canada en PVT', description: 'Whistler, Banff, Lake Louise, Mont-Tremblant : quand postuler, postes, logement du personnel, salaire et certifications pour une saison de ski en PVT Canada.', image: '/images/blog/ski-canada-pvt-lake-louise.webp', imageWidth: 1024, imageHeight: 682,
+       imageAlt: 'Pistes de la station de Lake Louise dans les Rocheuses, où travailler une saison de ski en PVT Canada' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };
