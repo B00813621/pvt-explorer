@@ -41,7 +41,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 33 | Astuces | travail | japon | travailler au japon pvt | Trouver un job au Japon en PVT (même sans parler japonais) |
 | 34 | Guide complet | hébergement | japon | logement japon pvt | Se loger au Japon en PVT : share house, guesthouse et appartement |
 | 35 | Guide complet | budget | japon | budget pvt japon | Budget PVT Japon : combien prévoir pour vivre à Tokyo ou Osaka |
-| 36 | Guide complet | visa | tous | pvt âge limite | PVT : âge limite par pays (18-30 ou 35 ans) et cas particuliers |
+| 36 | ✅ rédigé | visa | tous | pvt âge limite | PVT âge limite par pays : 18-30 ou 35 ans, et cas particuliers |
 | 37 | Top / Les essentiels | visa | tous | pvt après 30 ans | PVT après 30 ans : les pays accessibles jusqu'à 35 ans |
 | 38 | Guide complet | visa | japon, corée-du-sud, taïwan | lettre de motivation pvt | Lettre de motivation PVT : modèle et conseils (Japon, Corée, Taïwan) |
 | 39 | Checklist | vie-pratique | tous | démarches avant pvt | Que faire avant de partir en PVT : les démarches en France |
