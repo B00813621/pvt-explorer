@@ -44,6 +44,8 @@ const WRITTEN = {
        imageAlt: 'Le lac Louise et ses eaux turquoise dans le parc national de Banff, au Canada' },
   15: { slug: 'arriver-au-canada-en-pvt-nas-banque-telephone-et-logement', contentVersion: 1, updatedAt: '2026-12-01', title: 'Arriver au Canada en PVT : NAS, banque, téléphone, logement', description: 'Permis au point d\'entrée, NAS gratuit, compte bancaire, téléphone, logement sans dépôt au Québec : je vous guide dans vos premiers jours au Canada en PVT.', image: '/images/blog/arriver-canada-pvt-vieux-montreal.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'La rue Saint-Paul dans le Vieux-Montréal, pour les premiers jours d\'un PVT Canada' },
+  13: { slug: 'trouver-un-emploi-au-canada-en-pvt-cv-canadien-sites-et-reseau', contentVersion: 1, updatedAt: '2026-12-01', title: 'Trouver un emploi au Canada en PVT : CV, sites et réseau', description: 'CV canadien sans photo, Guichet-Emplois, Indeed, Jobboom, réseau, certifications, salaires 2026 : je vous enseigne comment trouver vite un emploi au Canada.', image: '/images/blog/emploi-canada-pvt-toronto.webp', imageWidth: 1024, imageHeight: 768,
+       imageAlt: 'Les tours du quartier financier de Toronto, où chercher un emploi en PVT Canada' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };

@@ -18,7 +18,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 10 | Checklist | vie-pratique | tous | checklist pvt | Checklist PVT : les 30 choses à faire avant de partir |
 | 11 | ✅ rédigé | travail | australie | trouver travail australie pvt | Trouver du travail en Australie en PVT : fermes, mines, hôtels |
 | 12 | ✅ rédigé | visa | australie | 88 jours pvt australie | 88 jours PVT Australie : specified work et réforme 2027 |
-| 13 | Astuces | travail | canada | trouver un emploi au canada pvt | Trouver un emploi au Canada en PVT : CV canadien, sites et réseau |
+| 13 | ✅ rédigé | travail | canada | trouver un emploi au canada pvt | Trouver un emploi au Canada en PVT : CV, sites et réseau |
 | 14 | Checklist | vie-pratique | australie | arrivée en australie démarches | Arriver en Australie : les 10 démarches de la première semaine |
 | 15 | ✅ rédigé | vie-pratique | canada | arrivée au canada pvt | Arriver au Canada en PVT : NAS, banque, téléphone, logement |
 | 16 | Astuces | vols | tous | billet avion pas cher pvt | Billet d'avion pas cher pour son PVT : 15 astuces d'expert |
