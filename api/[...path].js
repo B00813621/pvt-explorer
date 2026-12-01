@@ -636,6 +636,14 @@ module.exports = async function handler(req, res) {
       } catch (e) { return json(res, 500, { error: e.message }); }
     }
 
+    // GET /api/sante — état du stockage (aucune donnée sensible) pour diagnostiquer une panne
+    if (method === 'GET' && p === '/api/sante') {
+      let stockage = 'ok';
+      try { await lireArticles(); } catch (e) { stockage = e.message.replace(/vercel_blob_rw_[A-Za-z0-9_]+/g, '[jeton]'); }
+      res.setHeader('Cache-Control', 'no-store');
+      return json(res, 200, { stockage, date: new Date().toISOString() });
+    }
+
     // GET /api/blog/:slug — SSR HTML for browsers, JSON for API calls
     const blogSlugMatch = p.match(/^\/api\/blog\/([^/]+)$/);
     if (method === 'GET' && blogSlugMatch) {
