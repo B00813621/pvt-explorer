@@ -75,7 +75,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 67 | Guide complet | travail | tous | télétravail pvt légal | Télétravail et freelance en PVT : est-ce légal ? |
 | 68 | Guide complet | vie-pratique | tous | permis international pvt | Permis de conduire international en PVT : obligatoire ? |
 | 69 | Guide complet | vie-pratique | australie | conduire en australie | Conduire en Australie : permis, rego, assurance et règles |
-| 70 | Guide complet | vie-pratique | canada | échanger permis québec | Échanger son permis français au Canada (Québec et autres provinces) |
+| 70 | ✅ rédigé | vie-pratique | canada | échanger permis québec | Échanger son permis français au Canada : Québec, Ontario, C.-B. |
 | 71 | ✅ rédigé | vie-pratique | canada | s'équiper hiver canada | Hiver canadien en PVT : comment s'équiper sans se ruiner |
 | 72 | Guide complet | assurance | australie | se soigner australie pvt | Se soigner en Australie en PVT : médecin, urgences et remboursement |
 | 73 | Comparatif | budget | australie | compte bancaire australie pvt | Ouvrir un compte bancaire en Australie en PVT : quelle banque choisir ? |
