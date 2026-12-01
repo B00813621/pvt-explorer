@@ -42,6 +42,8 @@ const WRITTEN = {
        imageAlt: "Hall D de l'aéroport international de Vancouver, point d'entrée pour activer son PVT Canada" },
   29: { slug: 'pvt-canada-pas-tire-les-7-alternatives-pour-partir-quand-meme', contentVersion: 1, updatedAt: '2026-12-01', title: 'PVT Canada pas tiré ? 7 alternatives pour partir quand même', description: 'Jeunes professionnels, stage coop, Mobilité francophone, VIE, études, autre PVT : je vous présente les 7 alternatives au PVT Canada, profil par profil.', image: '/images/blog/pvt-canada-alternatives-lake-louise.webp', imageWidth: 1024, imageHeight: 576,
        imageAlt: 'Le lac Louise et ses eaux turquoise dans le parc national de Banff, au Canada' },
+  15: { slug: 'arriver-au-canada-en-pvt-nas-banque-telephone-et-logement', contentVersion: 1, updatedAt: '2026-12-01', title: 'Arriver au Canada en PVT : NAS, banque, téléphone, logement', description: 'Permis au point d\'entrée, NAS gratuit, compte bancaire, téléphone, logement sans dépôt au Québec : je vous guide dans vos premiers jours au Canada en PVT.', image: '/images/blog/arriver-canada-pvt-vieux-montreal.webp', imageWidth: 1024, imageHeight: 682,
+       imageAlt: 'La rue Saint-Paul dans le Vieux-Montréal, pour les premiers jours d\'un PVT Canada' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
 };
