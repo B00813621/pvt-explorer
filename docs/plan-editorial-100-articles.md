@@ -69,7 +69,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 61 | Guide complet | visa | pérou | pvt pérou | PVT Pérou : conditions, démarches et vie sur place |
 | 62 | Guide complet | visa | équateur | pvt équateur | PVT Équateur : démarches et conseils |
 | 63 | Guide complet | visa | brésil | pvt brésil | PVT Brésil : conditions, dossier et vie sur place |
-| 64 | Top / Les essentiels | visa | tous | refus pvt | Les 10 erreurs qui font refuser (ou retarder) un PVT |
+| 64 | ✅ rédigé | visa | tous | refus pvt | Refus de PVT : les 10 erreurs qui font refuser ou retarder un PVT |
 | 65 | Astuces | budget | tous | économiser pour un pvt | Économiser pour son PVT : mon plan en 6 mois |
 | 66 | Comparatif | budget | tous | transférer argent étranger | Transférer son argent à l'étranger en PVT : la méthode la moins chère |
 | 67 | Guide complet | travail | tous | télétravail pvt légal | Télétravail et freelance en PVT : est-ce légal ? |
