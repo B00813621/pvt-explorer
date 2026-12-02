@@ -259,22 +259,29 @@ async function lireArticles(opts) {
   const data = await lireDonnees('data/blog-posts.json', { posts: [] }, opts);
   return data && Array.isArray(data.posts) ? data : { posts: [] };
 }
-// Secours du site public : si le stockage est illisible, on sert les articles rédigés du plan éditorial
-// (même contenu que celui importé dans l'admin), pour que les pages ne tombent jamais en erreur 500.
-function articlesDuPlan() {
+// Articles explicitement publiés dans le plan GitHub. Ils complètent le stockage éditorial
+// pour permettre une publication versionnée avec le code, sans écraser les articles gérés dans l'admin.
+function articlesPubliesDuPlan() {
   try {
     const plan = JSON.parse(fs.readFileSync(path.join(__dirname, 'blog-plan.json'), 'utf8'));
-    return (plan.posts || []).filter(x => x.written && x.content && x.slug).map(x => ({ ...x, published: true, publishedAt: x.publishedAt || x.updatedAt || '' }));
+    return (plan.posts || [])
+      .filter(x => x.published === true && x.written && x.content && x.slug)
+      .map(x => ({ ...x, publishedAt: x.publishedAt || x.updatedAt || '' }));
   } catch (e) { return []; }
 }
 async function postsPublies() {
   const now = Date.now();
+  let postsStockes = [];
   try {
-    return (await lireArticles({ fresh: false })).posts.filter(x => estVisible(x, now));
+    const data = await lireArticles({ fresh: false });
+    postsStockes = (data.posts || []).filter(x => estVisible(x, now));
   } catch (e) {
-    console.error('[blog] stockage illisible, secours sur le plan éditorial :', e.message);
-    return articlesDuPlan().filter(x => estVisible(x, now));
+    console.error('[blog] stockage illisible, utilisation des articles publiés dans le plan GitHub :', e.message);
   }
+  // Le stockage admin reste prioritaire en cas de slug identique.
+  const slugsStockes = new Set(postsStockes.map(x => x.slug));
+  const postsDuPlan = articlesPubliesDuPlan().filter(x => !slugsStockes.has(x.slug));
+  return [...postsStockes, ...postsDuPlan].filter(x => estVisible(x, now));
 }
 
 // Actualités : la base du dépôt (api/actualites.json) + les articles publiés dans la catégorie « actualites »,
