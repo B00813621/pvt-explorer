@@ -1,4 +1,4 @@
-# Plan éditorial — 108 articles PVT Explorer
+# Plan éditorial — 116 articles PVT Explorer
 
 Classés par priorité (volume de recherche estimé × intention × potentiel d'affiliation).
 Importables comme **brouillons** dans l'admin : onglet *Blog / Astuces* → bouton *📋 Importer le plan*.
@@ -114,14 +114,23 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 106 | Guide complet | vie-pratique | tous | pvt chomage | Chômage et PVT : garder ses droits France Travail avant et après le départ |
 | 107 | Comparatif | visa | argentine, chili, colombie, pérou, uruguay, équateur, brésil | pvt amérique du sud | PVT en Amérique du Sud : 7 pays comparés (âge, prix, quotas) |
 | 108 | Guide complet | visa | tous | pvt usa | Pas de PVT aux États-Unis : les alternatives pour partir travailler |
+| 109 | ✅ rédigé | visa | canada | créer profil PVT Canada 2027 IRCC | Créer son profil PVT Canada 2027 sur IRCC : le tutoriel étape par étape |
+| 110 | ✅ rédigé | visa | canada | invitation PVT Canada 10 jours 20 jours | Invitation PVT Canada 2027 : que faire dans les 10 et 20 jours ? |
+| 111 | ✅ rédigé | vie-pratique | canada | PVT Canada en couple 2027 | PVT Canada en couple en 2027 : tirage au sort, démarches et départ à deux |
+| 112 | ✅ rédigé | travail | canada | droit du travail canada pvt | Travailler au Canada en PVT : salaire minimum, horaires et droits des travailleurs |
+| 113 | ✅ rédigé | budget | canada | impôts canada pvt | Impôts au Canada en PVT : déclaration, remboursement et démarches |
+| 114 | ✅ rédigé | vie-pratique | canada | santé canada pvt | Santé au Canada en PVT : médecin, urgences et assurance maladie |
+| 115 | ✅ rédigé | transport | canada | acheter voiture canada pvt | Acheter une voiture au Canada en PVT : prix, assurance et immatriculation |
+| 116 | ✅ rédigé | travail | canada | où travailler canada pvt | Où travailler au Canada en PVT ? Les provinces et secteurs à comparer |
 
 ## Répartition
 
-- **visa** : 31
+- **visa** : 33
 - **assurance** : 5
-- **budget** : 13
-- **vie-pratique** : 25
-- **travail** : 13
+- **budget** : 14
+- **vie-pratique** : 27
+- **travail** : 15
 - **vols** : 6
 - **hébergement** : 6
 - **activités** : 9
+- **transport** : 1

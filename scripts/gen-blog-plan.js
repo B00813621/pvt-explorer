@@ -62,25 +62,25 @@ const WRITTEN = {
        imageAlt: 'Route bordée de forêts menant vers des sommets enneigés dans les Rocheuses canadiennes' },
   90: { slug: 'les-15-incontournables-a-voir-au-canada-pendant-son-pvt', contentVersion: 1, updatedAt: '2026-12-01', title: 'Les 15 incontournables à voir au Canada pendant son PVT', description: 'Rocheuses, Vancouver, Vieux-Québec, Gaspésie, Niagara, Yukon : je vous présente les 15 incontournables du Canada à voir pendant votre PVT, saison par saison.', image: '/images/blog/incontournables-canada-niagara.webp', imageWidth: 1024, imageHeight: 681,
        imageAlt: 'Les chutes du Niagara vues du côté canadien, parmi les incontournables du Canada' },
-  71: { slug: 'hiver-canadien-comment-s-equiper-sans-se-ruiner', contentVersion: 1, updatedAt: '2026-12-01', title: 'Hiver canadien en PVT : comment s\'équiper sans se ruiner', description: 'Trois couches, manteau, bottes, tuque, friperies, refroidissement éolien, pneus d\'hiver : je vous enseigne comment affronter l\'hiver canadien bien équipé.', image: '/images/blog/hiver-canadien-montreal-neige.webp', imageWidth: 1024, imageHeight: 768,
+  71: { slug: 'hiver-canadien-comment-s-equiper-sans-se-ruiner', contentVersion: 2, updatedAt: '2026-12-02', title: 'Hiver canadien en PVT : comment s\'équiper sans se ruiner', description: 'Trois couches, manteau, bottes, tuque, friperies, refroidissement éolien, pneus d\'hiver : je vous enseigne comment affronter l\'hiver canadien bien équipé.', image: '/images/blog/hiver-canadien-montreal-neige.webp', imageWidth: 1024, imageHeight: 768,
        imageAlt: 'Voitures ensevelies sous la neige dans une rue de Montréal la nuit, en plein hiver canadien' },
-  84: { slug: 'rester-au-canada-apres-son-pvt-residence-permanente-entree-express-peq', contentVersion: 1, updatedAt: '2026-12-01', title: 'Rester au Canada après son PVT : Entrée express, PSTQ, PEQ', description: 'Entrée express, PSTQ, PEQ fermé, permis de relais : je vous explique comment rester au Canada après votre PVT, conditions officielles et calendrier à suivre.', image: '/images/blog/rester-canada-apres-pvt-parlement-ottawa.webp', imageWidth: 1024, imageHeight: 648,
+  84: { slug: 'rester-au-canada-apres-son-pvt-residence-permanente-entree-express-peq', contentVersion: 2, updatedAt: '2026-12-02', title: 'Rester au Canada après son PVT : Entrée express, PSTQ, PEQ', description: 'Entrée express, PSTQ, PEQ fermé, permis de relais : je vous explique comment rester au Canada après votre PVT, conditions officielles et calendrier à suivre.', image: '/images/blog/rester-canada-apres-pvt-parlement-ottawa.webp', imageWidth: 1024, imageHeight: 648,
        imageAlt: 'Le Parlement du Canada à Ottawa sous la neige, symbole du projet de rester au Canada après le PVT' },
-  52: { slug: 'billet-paris-montreal-pas-cher-quand-reserver-et-quelles-compagnies', contentVersion: 1, updatedAt: '2026-12-01', title: 'Billet Paris-Montréal pas cher : quand réserver et avec qui', description: 'Compagnies directes, période idéale, bagages, aller simple en PVT : je vous enseigne comment trouver un billet Paris-Montréal pas cher sans mauvaise surprise.', image: '/images/blog/billet-paris-montreal-avion-cdg.webp', imageWidth: 1024, imageHeight: 619,
+  52: { slug: 'billet-paris-montreal-pas-cher-quand-reserver-et-quelles-compagnies', contentVersion: 2, updatedAt: '2026-12-02', title: 'Billet Paris-Montréal pas cher : quand réserver et avec qui', description: 'Compagnies directes, période idéale, bagages, aller simple en PVT : je vous enseigne comment trouver un billet Paris-Montréal pas cher sans mauvaise surprise.', image: '/images/blog/billet-paris-montreal-avion-cdg.webp', imageWidth: 1024, imageHeight: 619,
        imageAlt: 'Avion Air Transat au roulage à Roissy-Charles-de-Gaulle, vol direct entre Paris et Montréal' },
   53: { slug: 'faut-il-un-billet-retour-pour-son-pvt-preuve-de-sortie-expliquee', contentVersion: 1, updatedAt: '2026-12-01', title: 'Billet retour obligatoire en PVT ? La preuve de sortie expliquée', description: 'Canada, Australie, Nouvelle-Zélande, Japon, Corée : je vous explique si le billet retour est obligatoire en PVT et comment prouver que vous pourrez repartir.', image: '/images/blog/billet-retour-pvt-terminal-sydney.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'Avions sur le tarmac du terminal international de l\'aéroport de Sydney, départ et retour de PVT' },
-  70: { slug: 'echanger-son-permis-francais-au-canada-quebec-et-autres-provinces', contentVersion: 1, updatedAt: '2026-12-01', title: 'Échanger son permis français au Canada : Québec, Ontario, C.-B.', description: 'SAAQ, Ontario, ICBC : délais de 6 mois, 60 et 90 jours, documents, examens : je vous explique comment échanger votre permis français au Canada en PVT.', image: '/images/blog/permis-canada-autoroute-quebec.webp', imageWidth: 1024, imageHeight: 768,
+  70: { slug: 'echanger-son-permis-francais-au-canada-quebec-et-autres-provinces', contentVersion: 2, updatedAt: '2026-12-02', title: 'Échanger son permis français au Canada : Québec, Ontario, C.-B.', description: 'SAAQ, Ontario, ICBC : délais de 6 mois, 60 et 90 jours, documents, examens : je vous explique comment échanger votre permis français au Canada en PVT.', image: '/images/blog/permis-canada-autoroute-quebec.webp', imageWidth: 1024, imageHeight: 768,
        imageAlt: 'Panneau vert de l\'autoroute 10 au Québec, où l\'on conduit 6 mois avec son permis français avant l\'échange' },
   105: { slug: 'preuve-de-fonds-pvt-combien-et-quel-justificatif-pays-par-pays', contentVersion: 2, updatedAt: '2026-12-01', title: 'Preuve de fonds PVT : combien et quel justificatif, pays par pays', description: 'Canada 2 500 $ CA, Australie 5 000 AUD, Nouvelle-Zélande 4 200 NZD, Japon, Corée : je vous explique le montant et le justificatif exigés pour chaque PVT.', image: '/images/blog/preuve-de-fonds-pvt-euros.webp', imageWidth: 1024, imageHeight: 769,
        imageAlt: 'Billets de 10 euros et pièces de 10 centimes, l\'épargne à prouver pour obtenir un PVT' },
   64: { slug: 'les-10-erreurs-qui-font-refuser-ou-retarder-un-pvt', contentVersion: 2, updatedAt: '2026-12-01', title: 'Refus de PVT : les 10 erreurs qui font refuser ou retarder un PVT', description: 'Relevé trop ancien, assurance trop courte, passeport, âge : je vous liste les 10 erreurs qui font refuser ou raccourcir un PVT, et comment les éviter.', image: '/images/blog/refus-pvt-arrivee-vancouver.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'Voyageurs dans le hall des arrivées internationales de Vancouver, où se joue l\'activation du PVT Canada' },
-  36: { slug: 'pvt-age-limite-par-pays-18-30-ou-35-ans-et-cas-particuliers', contentVersion: 3, updatedAt: '2026-12-01', title: 'PVT âge limite par pays : 18-30 ou 35 ans, et cas particuliers', description: 'Jusqu\'à quel âge partir en PVT ? 30 ou 35 ans selon les 15 pays, calcul de la date, cas de l\'Australie et du Japon : je vous donne l\'âge limite de chaque PVT.', image: '/images/blog/pvt-age-limite-hong-kong.webp', imageWidth: 1024, imageHeight: 682,
+  36: { slug: 'pvt-age-limite-par-pays-18-30-ou-35-ans-et-cas-particuliers', contentVersion: 4, updatedAt: '2026-12-02', title: 'PVT âge limite par pays : 18-30 ou 35 ans, et cas particuliers', description: 'Jusqu\'à quel âge partir en PVT ? 30 ou 35 ans selon les 15 pays, calcul de la date, cas de l\'Australie et du Japon : je vous donne l\'âge limite de chaque PVT.', image: '/images/blog/pvt-age-limite-hong-kong.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'Jonque aux voiles rouges dans la baie Victoria à Hong Kong, l\'un des 15 PVT ouverts aux Français de 18 à 30 ans' },
-  37: { slug: 'pvt-apres-30-ans-les-pays-accessibles-jusqu-a-35-ans', contentVersion: 2, updatedAt: '2026-12-01', title: 'PVT après 30 ans : les 4 pays accessibles jusqu\'à 35 ans', description: 'Canada, Australie, Corée du Sud, Argentine : je vous explique quel PVT choisir après 30 ans selon votre profil et comment les enchaîner avant vos 36 ans.', image: '/images/blog/pvt-apres-30-ans-melbourne.webp', imageWidth: 1024, imageHeight: 679,
+  37: { slug: 'pvt-apres-30-ans-les-pays-accessibles-jusqu-a-35-ans', contentVersion: 3, updatedAt: '2026-12-02', title: 'PVT après 30 ans : les 4 pays accessibles jusqu\'à 35 ans', description: 'Canada, Australie, Corée du Sud, Argentine : je vous explique quel PVT choisir après 30 ans selon votre profil et comment les enchaîner avant vos 36 ans.', image: '/images/blog/pvt-apres-30-ans-melbourne.webp', imageWidth: 1024, imageHeight: 679,
        imageAlt: 'La gare de Flinders Street illuminée à Melbourne, en Australie, PVT ouvert aux Français jusqu\'à 35 ans' },
-  6: { slug: 'quel-pays-choisir-pour-son-pvt-comparatif-des-15-destinations', contentVersion: 1, updatedAt: '2026-12-01', title: 'Quel pays choisir pour son PVT ? Comparatif des 15 destinations', description: 'Australie, Canada, Nouvelle-Zélande, Japon, Amérique latine : je compare les 15 PVT ouverts aux Français (âge, quota, travail, budget) pour choisir le vôtre.', image: '/images/blog/quel-pays-pvt-taipei.webp', imageWidth: 1024, imageHeight: 682,
+  6: { slug: 'quel-pays-choisir-pour-son-pvt-comparatif-des-15-destinations', contentVersion: 2, updatedAt: '2026-12-02', title: 'Quel pays choisir pour son PVT ? Comparatif des 15 destinations', description: 'Australie, Canada, Nouvelle-Zélande, Japon, Amérique latine : je compare les 15 PVT ouverts aux Français (âge, quota, travail, budget) pour choisir le vôtre.', image: '/images/blog/quel-pays-pvt-taipei.webp', imageWidth: 1024, imageHeight: 682,
        imageAlt: 'Vue sur les tours de Taipei depuis la tour Taipei 101, à Taïwan, l\'une des 15 destinations PVT ouvertes aux Français' },
   5: { slug: 'pvt-coree-du-sud', contentVersion: 3, updatedAt: '2026-11-28', title: 'PVT Corée du Sud 2027 : 35 ans, dossier KVAC, fonds et travail', description: 'Âge porté à 35 ans, 3 500 € de fonds, casier apostillé, dépôt au KVAC Paris : je vous guide pas à pas pour obtenir votre PVT Corée du Sud du premier coup.', image: '/images/blog/pvt-coree-du-sud-gyeongbokgung.webp', imageWidth: 1280, imageHeight: 848,
        imageAlt: 'Le palais Gyeongbokgung à Séoul, à visiter pendant un PVT Corée du Sud' }
@@ -209,6 +209,11 @@ const typeLabel = { guide: 'Guide complet', astuces: 'Astuces', comparatif: 'Com
 if (A.length < 100) throw new Error('Il faut au moins 100 articles, trouvé ' + A.length);
 const slugs = new Set();
 const checkSlug = s => { if (slugs.has(s)) throw new Error('Slug en double: ' + s); slugs.add(s); };
+// Le site ne sert que les articles « published: true » du plan. On garde l'état déjà enregistré (un article dépublié
+// le reste) et les articles ajoutés directement dans le plan (plan109 et suivants), que ce script ne génère pas.
+const PLAN = path.join(ROOT, 'api/blog-plan.json');
+const existants = fs.existsSync(PLAN) ? JSON.parse(fs.readFileSync(PLAN, 'utf8')).posts : [];
+const parId = new Map(existants.map(x => [x.id, x]));
 const posts = A.map(([type, category, countries, kw, title, description, h2, fixedSlug], i) => {
   const slug = (WRITTEN[i + 1] && WRITTEN[i + 1].slug) || fixedSlug || slugify(title);
   checkSlug(slug);
@@ -221,6 +226,7 @@ const posts = A.map(([type, category, countries, kw, title, description, h2, fix
     `<h2>Conclusion</h2><p><em>Récapitulatif + lien vers un article lié + appel à l'action.</em></p>`;
   const w = WRITTEN[i + 1];
   if (w) {
+    const ancien = parId.get('plan' + String(i + 1).padStart(3, '0'));
     const html = fs.readFileSync(path.join(ROOT, 'content/articles', w.slug + '.html'), 'utf8').trim();
     const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     return {
@@ -228,8 +234,8 @@ const posts = A.map(([type, category, countries, kw, title, description, h2, fix
       title: w.title || title, slug: w.slug, description: w.description || description, category, countries,
       tags: [kw, ...countries], image: w.image, imageAlt: w.imageAlt, content: html,
       ...(w.imageWidth ? { imageWidth: w.imageWidth, imageHeight: w.imageHeight } : {}),
-      readingTime: Math.max(3, Math.round(words / 220)), published: false, author: 'PVT Explorer',
-      publishedAt: '', updatedAt: w.updatedAt || '2026-11-23', written: true, contentVersion: w.contentVersion || 1
+      readingTime: Math.max(3, Math.round(words / 220)), published: ancien && ancien.written ? ancien.published : true, author: 'PVT Explorer',
+      publishedAt: (ancien && ancien.publishedAt) || '', updatedAt: w.updatedAt || '2026-11-23', written: true, contentVersion: w.contentVersion || 1
     };
   }
   return {
@@ -248,7 +254,9 @@ const posts = A.map(([type, category, countries, kw, title, description, h2, fix
   };
 });
 
-fs.writeFileSync(path.join(ROOT, 'api/blog-plan.json'), JSON.stringify({ posts }, null, 1));
+const genere = new Set(posts.map(p => p.id));
+for (const x of existants) if (!genere.has(x.id)) { checkSlug(x.slug); posts.push(x); }
+fs.writeFileSync(PLAN, JSON.stringify({ posts }, null, 2));
 
 const cats = [...new Set(posts.map(p => p.category))];
 let md = `# Plan éditorial — ${posts.length} articles PVT Explorer\n\nClassés par priorité (volume de recherche estimé × intention × potentiel d'affiliation).\nImportables comme **brouillons** dans l'admin : onglet *Blog / Astuces* → bouton *📋 Importer le plan*.\nLe cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit dans docs/cocon-pvt-australie.md.\n\n| # | Type / état | Catégorie | Pays | Mot-clé principal | Titre (H1 / balise title) |\n|---|---|---|---|---|---|\n`;
