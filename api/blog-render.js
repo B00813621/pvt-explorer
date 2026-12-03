@@ -29,7 +29,10 @@ const COUNTRY_ORDER = Object.keys(COUNTRIES);
 // Miniatures 500 px hébergées sur le site (public/images/miniatures/<slug>.jpg) ; sinon l'image de l'article
 const MINIATURES = new Set(['pvt-australie', 'pvt-canada-2027', 'pvt-nouvelle-zelande', 'pvt-japon', 'pvt-coree-du-sud',
   'budget-pvt-australie', 'assurance-pvt-australie', 'tuto-immiaccount-pvt-australie', 'tfn-australie-tax-file-number',
-  'trouver-travail-australie-pvt', '88-jours-pvt-australie-specified-work']);
+  'trouver-travail-australie-pvt', '88-jours-pvt-australie-specified-work', 'recuperer-superannuation-australie-pvt',
+  'quel-pays-choisir-pour-son-pvt-comparatif-des-15-destinations', 'budget-pvt-canada-combien-d-argent-prevoir-en-2027',
+  'activer-son-pvt-au-point-d-entree-documents-et-deroule', 'assurance-pvt-canada-obligatoire-ce-que-l-agent-verifie',
+  'pvt-canada-pas-tire-les-7-alternatives-pour-partir-quand-meme']);
 function thumbOf(p) {
   if (MINIATURES.has(p.slug)) return `/images/miniatures/${p.slug}.jpg`;
   return p.image || '';

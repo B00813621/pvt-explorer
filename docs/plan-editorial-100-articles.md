@@ -32,7 +32,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 24 | Guide complet | vie-pratique | australie | acheter van australie pvt | Acheter un van ou une voiture en Australie : le guide complet PVT |
 | 25 | Guide complet | vie-pratique | nouvelle-zélande | acheter un van nouvelle zélande | Acheter un van en Nouvelle-Zélande : self-contained, prix et conseils |
 | 26 | Guide complet | travail | australie | salaire australie pvt | Salaire en Australie en PVT : SMIC, taux horaires et impôts |
-| 27 | Guide complet | budget | australie | superannuation australie pvt | Superannuation en Australie : comment récupérer sa retraite en partant ? |
+| 27 | ✅ rédigé | budget | australie | superannuation australie pvt | Superannuation Australie : récupérer sa super après un PVT |
 | 28 | Guide complet | budget | australie | tax return australie | Tax return Australie : récupérer ses impôts en PVT |
 | 29 | ✅ rédigé | visa | canada | alternatives pvt canada | PVT Canada pas tiré ? 7 alternatives pour partir quand même |
 | 30 | ✅ rédigé | visa | canada | arrivée canada point d'entrée | Activer son PVT au point d'entrée : documents et déroulé |

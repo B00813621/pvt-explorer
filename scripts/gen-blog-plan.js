@@ -8,6 +8,8 @@ const WIKI = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
 
 // Articles rédigés : rang du plan -> surcharge (slug court, titre, image, alt...)
 const WRITTEN = {
+  27: { slug: 'recuperer-superannuation-australie-pvt', contentVersion: 1, updatedAt: '2026-12-03', title: 'Superannuation Australie : récupérer sa super après un PVT', description: 'Taux de 12 %, Payday Super, demande DASP gratuite, taxe de 65 % : je vous explique comment récupérer votre superannuation en Australie après votre PVT.', image: '/images/blog/superannuation-australie-aeroport-sydney.webp', imageWidth: 1280, imageHeight: 960,
+       imageAlt: 'Hall des départs internationaux de l\'aéroport de Sydney, dernière étape avant de récupérer sa superannuation' },
   1: { slug: 'pvt-canada-2027', contentVersion: 5, updatedAt: '2026-12-01', title: 'PVT Canada 2027 : date d\'ouverture du bassin, places et frais', description: 'Ouverture du bassin 2027, places, tirages, frais officiels (372,75 $ CA) : je vous dis ce que l\'on sait et comment vous inscrire au PVT Canada 2027.', image: '/images/blog/pvt-canada-montreal-kondiaronk.webp', imageWidth: 1280, imageHeight: 862,
        imageAlt: 'Vue sur les gratte-ciel de Montréal depuis le belvédère Kondiaronk du mont Royal, destination phare du PVT Canada' },
   // contentVersion : à incrémenter quand le texte d'un article déjà importé est réécrit,
