@@ -543,6 +543,7 @@ dialog.fiche{width:100%;max-width:min(700px,calc(100vw - 24px));max-height:calc(
 .rond{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper-hi);color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s,transform .12s var(--ease-out)}
 .rond:hover{background:var(--ink);color:var(--paper-hi)}
 .rond:active{transform:scale(.94)}
+.rond:disabled{opacity:.3;cursor:default;pointer-events:none}
 .rond svg{width:18px;height:18px}
 .carrousel{--bord:max(var(--gutter),calc((100% - var(--wrap)) / 2));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--bord);padding:1.6rem var(--bord) 1.4rem;scrollbar-width:none;cursor:grab}
 .carrousel::-webkit-scrollbar{display:none}
@@ -554,15 +555,18 @@ dialog.fiche{width:100%;max-width:min(700px,calc(100vw - 24px));max-height:calc(
 .carte__pays{align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;margin:1.25rem 1.25rem 0;padding:.3rem .8rem .3rem .3rem;border-radius:999px;background:var(--cover);color:var(--cover-ink);font:700 .9rem/1 var(--font)}
 .carte__pays .data{padding:.28rem .45rem;border-radius:999px;background:var(--foil);color:var(--cover);font-size:.72rem;font-weight:600}
 .carte__titre{display:block;margin:.9rem 1.25rem 0;font:780 1.2rem/1.3 var(--font);font-stretch:106%;text-wrap:balance}
-.carte__texte{display:-webkit-box;flex:1;margin:.6rem 1.25rem 1.25rem;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.carte__texte{display:-webkit-box;margin:.6rem 1.25rem 1.25rem;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:.95rem;line-height:1.5;color:var(--ink-2)}
 .carte__image{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--paper-lo)}
 .carte__image img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out);-webkit-user-drag:none}
 .carte__cta{position:absolute;left:50%;top:50%;translate:-50% -50%;display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .5rem .45rem 1.1rem;border-radius:999px;background:var(--paper-hi);color:var(--cover);font:700 1rem/1 var(--font);box-shadow:0 12px 26px -12px rgb(0 0 0 / .55);white-space:nowrap;transition:gap .2s var(--ease-out)}
 .carte__cta svg{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--cover);color:var(--cover-ink)}
 @media (hover:hover){.carte__lien:hover{transform:translateY(-4px);box-shadow:0 22px 34px -22px color-mix(in srgb,var(--ink) 60%,transparent)}.carte__lien:hover img{transform:scale(1.05)}.carte__lien:hover .carte__cta{gap:.85rem}}
-.carrousel__jauge{height:6px;overflow:hidden;border-radius:6px;background:var(--rule-soft)}
-.carrousel__jauge span{display:block;width:30%;height:100%;border-radius:6px;background:var(--cover);cursor:grab;user-select:none}
-.carrousel__jauge span:active,.carrousel__jauge.is-glisse span{cursor:grabbing}
+.carrousel__jauge{position:relative;height:6px;border-radius:6px;background:var(--rule-soft);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.carrousel__jauge::before{content:"";position:absolute;inset:-14px 0}
+.carrousel__jauge span{position:relative;display:block;width:30%;height:100%;border-radius:6px;background:var(--cover);cursor:grab;will-change:transform;transition:height .15s var(--ease-out),margin .15s var(--ease-out)}
+@media (hover:hover){.carrousel__jauge:hover span{height:10px;margin-top:-2px}}
+.carrousel__jauge.is-glisse span{height:10px;margin-top:-2px;cursor:grabbing}
+.carrousel__jauge.is-glisse{cursor:grabbing}
 
 /* Services à comparer : grandes cartes de couverture, dessin doré, bouton pilule */
 .carrousel--services{--bord:0px;margin-top:.4rem;padding:1.2rem 0 1rem}
@@ -591,15 +595,6 @@ dialog.fiche{width:100%;max-width:min(700px,calc(100vw - 24px));max-height:calc(
 .credits-details p{margin:.4rem 0 0;line-height:1.5;max-width:70ch}
 .credits-details a{color:inherit}
 
-/* Section Qu'est-ce qu'un PVT ? */
-.pvt-intro__corps{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
-.pvt-intro__visuel img{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 18px 40px -20px color-mix(in srgb,var(--ink) 30%,transparent)}
-.pvt-intro__texte .h-section{margin-bottom:1rem}
-.pvt-intro__texte p{margin-bottom:1.2rem;max-width:52ch;color:var(--ink-2)}
-.pvt-intro__liste{list-style:none;padding:0;margin:0 0 1.8rem;display:flex;flex-direction:column;gap:.65rem}
-.pvt-intro__liste li{padding-left:1.6rem;position:relative;font-size:.97rem;color:var(--ink-2);line-height:1.4}
-.pvt-intro__liste li::before{content:"→";position:absolute;left:0;color:var(--cover);font-weight:700}
-@media(max-width:720px){.pvt-intro__corps{grid-template-columns:1fr;gap:2rem}.pvt-intro__visuel img{max-height:260px;object-fit:cover}}
 
 /* En-tête de groupe avec ses flèches */
 .bagage__tete{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-bottom:.6rem;border-bottom:2px solid var(--ink)}
@@ -1055,4 +1050,96 @@ dialog.fiche{width:100%;max-width:min(700px,calc(100vw - 24px));max-height:calc(
   .choix-depart__infos{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-items:start;gap:.5rem .8rem}
   .choix-depart__lien{margin-left:auto}
   .choix-depart .volets span{font-size:.95rem}
+}
+
+/* ---------- Finitions de l'accueil ---------- */
+
+/* Cartes d'articles : l'image se cale en bas, le résumé reste coupé net à trois lignes */
+.carte__image{margin-top:auto}
+
+/* Qu'est-ce qu'un PVT ? : une page de visa, photo d'un côté, champs du passeport de l'autre */
+.pvt-intro{position:relative;isolation:isolate;background:color-mix(in srgb,var(--foil) 17%,var(--paper-hi))}
+.pvt-intro::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--foil);opacity:.22;-webkit-mask:url(/images/guilloche.svg) 0 0/168px 28px repeat;mask:url(/images/guilloche.svg) 0 0/168px 28px repeat}
+.pvt-intro__page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"photo texte" "mrz mrz";overflow:hidden;background:var(--paper-hi);border:1px solid color-mix(in srgb,var(--foil) 60%,var(--rule));border-radius:calc(var(--r-vignette) + 6px);box-shadow:0 1px 0 var(--paper-hi) inset,0 34px 60px -42px color-mix(in srgb,var(--cover-deep) 70%,transparent)}
+.pvt-intro__photo{grid-area:photo;position:relative;overflow:hidden;background:var(--cover-deep)}
+.pvt-intro__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;transition:transform .7s var(--ease-out)}
+@media (hover:hover){.pvt-intro__page:hover .pvt-intro__photo img{transform:scale(1.03)}}
+.pvt-intro__texte{grid-area:texte;position:relative;padding:clamp(28px,4vw,56px) clamp(24px,4vw,56px) clamp(28px,3.6vw,48px)}
+.pvt-intro__texte > .label{color:var(--cover);padding-right:80px}
+.pvt-intro__texte .h-section{margin:.55rem 0 1rem}
+.pvt-intro__def{max-width:46ch;margin:0 0 1.6rem;color:var(--ink-2)}
+.pvt-intro__champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 1.9rem;border-top:1px solid var(--rule-soft)}
+.pvt-intro__champs div{padding:.9rem 0;border-bottom:1px solid var(--rule-soft)}
+.pvt-intro__champs div:nth-child(odd){padding-right:1rem;border-right:1px solid var(--rule-soft)}
+.pvt-intro__champs div:nth-child(even){padding-left:1.1rem}
+.pvt-intro__champs dd{margin:.3rem 0 0;font:780 1.2rem/1.15 var(--font);font-stretch:106%;color:var(--ink)}
+.pvt-intro__champs small{display:block;margin-top:.2rem;font:500 .84rem/1.35 var(--font);font-stretch:100%;color:var(--ink-3)}
+.pvt-intro__actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
+.pvt-intro__rosette{position:absolute;top:clamp(20px,2.6vw,30px);right:clamp(20px,2.6vw,30px);width:68px;height:68px;color:var(--violet);opacity:.5;pointer-events:none}
+.pvt-intro__rosette svg{display:block;width:100%;height:100%}
+.pvt-intro__rosette path{fill:none;stroke:currentColor;stroke-width:1.5}
+.pvt-intro__mrz{grid-area:mrz;background:color-mix(in srgb,var(--paper-lo) 45%,var(--paper-hi))}
+@media (max-width:860px){
+  .pvt-intro__page{grid-template-columns:1fr;grid-template-areas:"photo" "texte" "mrz"}
+  .pvt-intro__photo{aspect-ratio:16/9}
+}
+@media (max-width:600px){
+  .pvt-intro__photo{aspect-ratio:2/1}
+  .pvt-intro__rosette{width:52px;height:52px}
+  .pvt-intro__def{margin-bottom:1.2rem;font-size:1rem}
+  .pvt-intro__champs{margin-bottom:1.4rem}
+  .pvt-intro__champs div{padding:.7rem 0}
+  .pvt-intro__champs dd{font-size:1.04rem}
+  .pvt-intro__champs small{font-size:.8rem}
+  .pvt-intro__actions .btn{flex:1 1 100%}
+  .pvt-intro__actions .link-arrow{margin-inline:auto}
+}
+
+/* Guides : deux colonnes sur grand écran pour raccourcir la page */
+@media (min-width:1024px){
+  #guides .etape .guides{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 1.6rem;align-content:start}
+  #guides .guides li.guide{grid-template-columns:116px minmax(0,1fr);align-items:start}
+  #guides .guide__img{width:116px;height:78px}
+  #guides .guides a{font-size:1rem}
+  #guides .guides span{font-size:.86rem}
+}
+/* Guides sur mobile : vignettes plus petites et vrai bouton de dépliage */
+@media (max-width:600px){
+  #guides .guides li.guide{grid-template-columns:88px minmax(0,1fr);gap:.85rem;align-items:start}
+  #guides .guide__img{width:88px;height:62px}
+  #guides .guides a{font-size:.98rem;line-height:1.3}
+  #guides .guides span{font-size:.84rem}
+  #guides .etape__more{justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin:.2rem 0 0;padding:.55rem 1.05rem;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 .9rem/1 var(--font);transition:background-color .2s,color .2s,transform .12s var(--ease-out)}
+  #guides .etape__more:active{transform:scale(.97)}
+  #guides .etape{gap:.9rem;padding:1.3rem 0}
+}
+
+/* Services et équipement : cartes plus compactes sur mobile */
+@media (max-width:600px){
+  .service{min-height:0;gap:.8rem;padding:1.7rem 1.2rem 1.5rem}
+  .service__titre{font-size:1.3rem;min-height:0}
+  .service__dessin{width:100px;height:100px}
+  .objet{min-height:0;padding:1.2rem 1.1rem 1.4rem}
+  .objet__planche{width:116px;height:116px}
+  .objet__dessin{width:80px;height:80px}
+}
+
+/* Articles : sur écran tactile, le doigt et la jauge suffisent ; les flèches prennent de la place */
+@media (hover:none) and (max-width:600px){#nos-articles .rappel__nav{display:none}}
+
+/* Cibles tactiles d'au moins 44 px */
+@media (max-width:860px){.cover__toggle{min-height:44px;padding-inline:1rem}}
+.bandeau__pause{position:relative}
+.bandeau__pause::after{content:"";position:absolute;inset:-6px}
+
+/* Formulaire : bouton d'envoi pleine largeur sous le pouce */
+@media (max-width:600px){.ecrire__send .btn{flex:1 1 auto}}
+
+/* Pied de page sur mobile : deux colonnes au lieu d'une longue liste */
+@media (max-width:480px){
+  .backcover__grid{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .backcover__grid > nav:last-child{grid-column:1 / -1}
+  .backcover__grid > nav:last-child ul{grid-template-columns:1fr 1fr;column-gap:20px}
+  .backcover ul{gap:0}
+  .backcover a,.backcover button.linklike{display:inline-block;padding:.45rem 0;font-size:.92rem}
 }

@@ -186,23 +186,52 @@
     if (a.hash === location.hash && a.pathname === location.pathname) ficheDuLien();
   });
 
-  // Carrousel : défilement natif au doigt, glisser à la souris, flèches et jauge
+  // Carrousel : défilement natif au doigt, glisser à la souris, flèches et jauge déplaçable
   document.querySelectorAll('.carrousel').forEach(function (c) {
     var piste = c.querySelector('.carrousel__piste');
     var section = c.closest('section') || document;
-    var jauge = c.id ? document.querySelector('.carrousel__jauge[data-pour="' + c.id + '"] span') : section.querySelector('.carrousel__jauge span');
+    var jaugeEl = c.id ? document.querySelector('.carrousel__jauge[data-pour="' + c.id + '"]') : section.querySelector('.carrousel__jauge');
+    var jauge = jaugeEl && jaugeEl.querySelector('span');
     var boutons = c.id ? document.querySelectorAll('[data-defiler][aria-controls="' + c.id + '"]') : section.querySelectorAll('[data-defiler]');
+    var tient = false;
     var pas = function () {
       var carte = piste && piste.firstElementChild;
       return carte ? carte.getBoundingClientRect().width + 20 : c.clientWidth * 0.8;
     };
     var majJauge = function () {
-      if (!jauge) return;
+      if (!jauge || tient) return;
       var max = c.scrollWidth - c.clientWidth;
-      var part = c.clientWidth / c.scrollWidth;
+      var part = Math.min(1, c.clientWidth / c.scrollWidth);
+      jaugeEl.hidden = max <= 1;
       jauge.style.width = (part * 100) + '%';
       jauge.style.transform = 'translateX(' + (max > 0 ? (c.scrollLeft / max) * ((1 - part) / part) * 100 : 0) + '%)';
     };
+    var majBoutons = function () {
+      var max = c.scrollWidth - c.clientWidth;
+      boutons.forEach(function (b) {
+        var sens = +b.getAttribute('data-defiler');
+        b.disabled = sens < 0 ? c.scrollLeft <= 2 : c.scrollLeft >= max - 2;
+      });
+    };
+    var image = 0;
+    var maj = function () { image = 0; majJauge(); majBoutons(); };
+    var planifier = function () { if (!image) image = requestAnimationFrame(maj); };
+
+    // Le snap obligatoire est coupé pendant un glisser ; au lâcher, on rejoint la carte voisine en douceur.
+    var lacher = function () {
+      var avant = c.scrollLeft;
+      c.classList.remove('is-glisse');
+      var cible = c.scrollLeft;
+      if (Math.abs(cible - avant) < 2 || reduce) return;
+      c.classList.add('is-glisse');
+      c.scrollLeft = avant;
+      c.scrollTo({ left: cible, behavior: 'smooth' });
+      var fini = false;
+      var finir = function () { if (fini) return; fini = true; c.classList.remove('is-glisse'); planifier(); };
+      c.addEventListener('scrollend', finir, { once: true });
+      setTimeout(finir, 700);
+    };
+
     boutons.forEach(function (b) {
       b.addEventListener('click', function () {
         var depart = c.scrollLeft, delta = pas() * +b.getAttribute('data-defiler');
@@ -210,10 +239,12 @@
         setTimeout(function () { if (c.scrollLeft === depart) c.scrollLeft = depart + delta; }, 450);
       });
     });
-    c.addEventListener('scroll', function () { requestAnimationFrame(majJauge); }, { passive: true });
-    window.addEventListener('resize', majJauge);
-    majJauge();
+    c.addEventListener('scroll', planifier, { passive: true });
+    window.addEventListener('resize', planifier);
+    if ('ResizeObserver' in window) new ResizeObserver(planifier).observe(c);
+    maj();
 
+    // Glisser la piste à la souris
     var debut = null, glisse = false;
     c.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -229,34 +260,57 @@
     window.addEventListener('pointerup', function () {
       if (!debut) return;
       debut = null;
-      c.classList.remove('is-glisse');
-      if (glisse) setTimeout(function () { glisse = false; }, 0);
+      if (glisse) { lacher(); setTimeout(function () { glisse = false; }, 0); }
     });
     c.addEventListener('click', function (e) { if (glisse) { e.preventDefault(); e.stopPropagation(); } }, true);
 
-    // Jauge draggable
-    var jaugeEl = c.id ? document.querySelector('.carrousel__jauge[data-pour="' + c.id + '"]') : (jauge ? jauge.parentElement : null);
-    if (jaugeEl && jauge) {
-      var debutJauge = null;
-      jauge.addEventListener('pointerdown', function (e) {
-        if (e.button && e.button !== 0) return;
-        debutJauge = { x: e.clientX, gauche: c.scrollLeft };
-        jauge.setPointerCapture(e.pointerId);
-        jaugeEl.classList.add('is-glisse');
-        e.preventDefault();
-      });
-      jauge.addEventListener('pointermove', function (e) {
-        if (!debutJauge) return;
-        var max = c.scrollWidth - c.clientWidth;
-        if (max <= 0) return;
-        var part = c.clientWidth / c.scrollWidth;
-        var piste = jaugeEl.clientWidth * (1 - part);
-        if (piste <= 0) return;
-        c.scrollLeft = debutJauge.gauche + (e.clientX - debutJauge.x) * max / piste;
-      });
-      jauge.addEventListener('pointerup', function () { debutJauge = null; jaugeEl.classList.remove('is-glisse'); });
-      jauge.addEventListener('pointercancel', function () { debutJauge = null; jaugeEl.classList.remove('is-glisse'); });
-    }
+    // Jauge : on attrape le curseur, ou on clique sur le rail pour y sauter
+    if (!jauge) return;
+    var prise = null, dernierX = 0, rafJauge = 0;
+    var placer = function () {
+      rafJauge = 0;
+      if (!prise) return;
+      var gauche = Math.max(0, Math.min(prise.course, dernierX - prise.rail - prise.decalage));
+      jauge.style.transform = 'translateX(' + gauche + 'px)';
+      c.scrollLeft = prise.course > 0 ? (gauche / prise.course) * prise.max : 0;
+    };
+    jaugeEl.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var max = c.scrollWidth - c.clientWidth;
+      if (max <= 0) return;
+      var cadre = jaugeEl.getBoundingClientRect();
+      var style = getComputedStyle(jaugeEl);
+      var rail = cadre.left + parseFloat(style.paddingLeft);
+      var largeur = cadre.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      var curseur = jauge.getBoundingClientRect();
+      var course = largeur - curseur.width;
+      var dedans = e.clientX >= curseur.left && e.clientX <= curseur.right;
+      prise = { rail: rail, course: course, max: max, decalage: dedans ? e.clientX - curseur.left : curseur.width / 2 };
+      tient = true;
+      dernierX = e.clientX;
+      c.classList.add('is-glisse');
+      jaugeEl.classList.add('is-glisse');
+      jaugeEl.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      placer();
+    });
+    jaugeEl.addEventListener('pointermove', function (e) {
+      if (!prise) return;
+      dernierX = e.clientX;
+      if (!rafJauge) rafJauge = requestAnimationFrame(placer);
+    });
+    var relacher = function () {
+      if (!prise) return;
+      if (rafJauge) { cancelAnimationFrame(rafJauge); placer(); }
+      prise = null;
+      tient = false;
+      jaugeEl.classList.remove('is-glisse');
+      lacher();
+      planifier();
+    };
+    jaugeEl.addEventListener('pointerup', relacher);
+    jaugeEl.addEventListener('pointercancel', relacher);
+    jaugeEl.addEventListener('lostpointercapture', relacher);
   });
 
   window.PVT = { press: press, toast: toast, rosettePath: rosettePath, ouvrirFiche: ouvrirFiche };

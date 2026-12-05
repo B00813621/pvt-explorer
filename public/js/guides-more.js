@@ -6,6 +6,12 @@
   var mobile = window.matchMedia('(max-width: 600px)');
   var LIMITE = 2;
 
+  function libelle(bouton, ouvert) {
+    var n = +bouton.dataset.reste || 0;
+    var texte = ouvert ? 'Voir moins' : (n > 1 ? 'Voir les ' + n + ' autres guides' : 'Voir l’autre guide');
+    bouton.innerHTML = texte + ' <span aria-hidden="true">↓</span>';
+  }
+
   function setup() {
     etapes.forEach(function (etape) {
       var bouton = etape.querySelector('[data-etape-more]');
@@ -23,7 +29,8 @@
       surplus.forEach(function (article) { article.classList.add('guide--mobile-extra'); });
       bouton.hidden = false;
       bouton.setAttribute('aria-expanded', 'false');
-      bouton.textContent = 'Voir plus';
+      bouton.dataset.reste = surplus.length;
+      libelle(bouton, false);
       etape.classList.remove('is-expanded');
     });
   }
@@ -40,7 +47,7 @@
       });
       etape.classList.toggle('is-expanded', ouvert);
       bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
-      bouton.textContent = ouvert ? 'Voir moins' : 'Voir plus';
+      libelle(bouton, ouvert);
     });
   });
 
