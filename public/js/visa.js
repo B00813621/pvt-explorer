@@ -233,6 +233,30 @@
       if (glisse) setTimeout(function () { glisse = false; }, 0);
     });
     c.addEventListener('click', function (e) { if (glisse) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    // Jauge draggable
+    var jaugeEl = c.id ? document.querySelector('.carrousel__jauge[data-pour="' + c.id + '"]') : (jauge ? jauge.parentElement : null);
+    if (jaugeEl && jauge) {
+      var debutJauge = null;
+      jauge.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        debutJauge = { x: e.clientX, gauche: c.scrollLeft };
+        jauge.setPointerCapture(e.pointerId);
+        jaugeEl.classList.add('is-glisse');
+        e.preventDefault();
+      });
+      jauge.addEventListener('pointermove', function (e) {
+        if (!debutJauge) return;
+        var max = c.scrollWidth - c.clientWidth;
+        if (max <= 0) return;
+        var part = c.clientWidth / c.scrollWidth;
+        var piste = jaugeEl.clientWidth * (1 - part);
+        if (piste <= 0) return;
+        c.scrollLeft = debutJauge.gauche + (e.clientX - debutJauge.x) * max / piste;
+      });
+      jauge.addEventListener('pointerup', function () { debutJauge = null; jaugeEl.classList.remove('is-glisse'); });
+      jauge.addEventListener('pointercancel', function () { debutJauge = null; jaugeEl.classList.remove('is-glisse'); });
+    }
   });
 
   window.PVT = { press: press, toast: toast, rosettePath: rosettePath, ouvrirFiche: ouvrirFiche };
