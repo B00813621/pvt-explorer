@@ -45,7 +45,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 37 | ✅ rédigé | visa | tous | pvt après 30 ans | PVT après 30 ans : les 4 pays accessibles jusqu'à 35 ans |
 | 38 | Guide complet | visa | japon, corée-du-sud, taïwan | lettre de motivation pvt | Lettre de motivation PVT : modèle et conseils (Japon, Corée, Taïwan) |
 | 39 | Checklist | vie-pratique | tous | démarches avant pvt | Que faire avant de partir en PVT : les démarches en France |
-| 40 | Comparatif | assurance | tous | cfe ou assurance pvt | CFE ou assurance PVT privée : laquelle choisir ? |
+| 40 | ✅ rédigé | assurance | tous | cfe ou assurance pvt | CFE ou assurance PVT privée : laquelle choisir en 2027 ? |
 | 41 | Guide complet | travail | tous | cv anglais pvt | Faire son CV en anglais pour un PVT : modèle et exemples |
 | 42 | Guide complet | travail | australie | travail ferme australie | Travailler dans les fermes en Australie : picking, packing et salaire |
 | 43 | Top / Les essentiels | travail | australie | rsa white card australie | RSA, White Card, barista : les certifications utiles en Australie |
@@ -111,7 +111,7 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 103 | Checklist | vie-pratique | australie | checklist pvt australie | Checklist PVT Australie : toutes les démarches avant le départ et à l'arrivée |
 | 104 | ✅ rédigé | visa | tous | pvt | Qu’est-ce que le PVT ? Visa, conditions et destinations |
 | 105 | ✅ rédigé | budget | tous | preuve de fonds pvt | Preuve de fonds PVT : combien et quel justificatif, pays par pays |
-| 106 | Guide complet | vie-pratique | tous | pvt chomage | Chômage et PVT : garder ses droits France Travail avant et après le départ |
+| 106 | ✅ rédigé | vie-pratique | tous | pvt chomage | Chômage et PVT : garder ses droits France Travail avant et après |
 | 107 | Comparatif | visa | argentine, chili, colombie, pérou, uruguay, équateur, brésil | pvt amérique du sud | PVT en Amérique du Sud : 7 pays comparés (âge, prix, quotas) |
 | 108 | Guide complet | visa | tous | pvt usa | Pas de PVT aux États-Unis : les alternatives pour partir travailler |
 | 109 | ✅ rédigé | visa | canada | créer profil PVT Canada 2027 IRCC | Créer son profil PVT Canada 2027 sur IRCC : le tutoriel étape par étape |
