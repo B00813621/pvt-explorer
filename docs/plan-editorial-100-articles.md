@@ -112,8 +112,8 @@ Le cocon PVT Australie (pilier /blog/pvt-australie + 10 satellites) est décrit 
 | 104 | ✅ rédigé | visa | tous | pvt | Qu’est-ce que le PVT ? Visa, conditions et destinations |
 | 105 | ✅ rédigé | budget | tous | preuve de fonds pvt | Preuve de fonds PVT : combien et quel justificatif, pays par pays |
 | 106 | ✅ rédigé | vie-pratique | tous | pvt chomage | Chômage et PVT : garder ses droits France Travail avant et après |
-| 107 | Comparatif | visa | argentine, chili, colombie, pérou, uruguay, équateur, brésil | pvt amérique du sud | PVT en Amérique du Sud : 7 pays comparés (âge, prix, quotas) |
-| 108 | Guide complet | visa | tous | pvt usa | Pas de PVT aux États-Unis : les alternatives pour partir travailler |
+| 107 | ✅ rédigé | visa | argentine, chili, colombie, pérou, uruguay, équateur, brésil | pvt amérique du sud | PVT en Amérique du Sud : 7 pays comparés (âge, quotas, budget) |
+| 108 | ✅ rédigé | visa | tous | pvt usa | PVT USA : pourquoi il n'existe pas, et les alternatives légales |
 | 109 | ✅ rédigé | visa | canada | créer profil PVT Canada 2027 IRCC | Créer son profil PVT Canada 2027 sur IRCC : le tutoriel étape par étape |
 | 110 | ✅ rédigé | visa | canada | invitation PVT Canada 10 jours 20 jours | Invitation PVT Canada 2027 : que faire dans les 10 et 20 jours ? |
 | 111 | ✅ rédigé | vie-pratique | canada | PVT Canada en couple 2027 | PVT Canada en couple en 2027 : tirage au sort, démarches et départ à deux |
