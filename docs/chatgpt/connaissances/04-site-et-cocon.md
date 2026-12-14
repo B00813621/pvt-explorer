@@ -61,7 +61,7 @@ Statut : **en ligne** = publié (à lier en priorité) ; prévu = dans le plan �
 | prévu | `budget-pvt-canada-combien-d-argent-prevoir-en-2027` | Budget PVT Canada : combien d'argent prévoir en 2027 | budget | canada | budget pvt canada |
 | prévu | `checklist-pvt-les-30-choses-a-faire-avant-de-partir` | Checklist PVT : les 30 choses à faire avant de partir | vie-pratique | tous | checklist pvt |
 | prévu | `trouver-un-emploi-au-canada-en-pvt-cv-canadien-sites-et-reseau` | Trouver un emploi au Canada en PVT : CV canadien, sites et réseau | travail | canada | trouver un emploi au canada pvt |
-| prévu | `arriver-en-australie-les-10-demarches-de-la-premiere-semaine` | Arriver en Australie : les 10 démarches de la première semaine | vie-pratique | australie | arrivée en australie démarches |
+| publié | `arrivee-australie-pvt-demarches-premiere-semaine` | Arrivée en Australie en PVT : les 10 étapes à suivre | vie-pratique | australie | arrivée en Australie en PVT |
 | prévu | `arriver-au-canada-en-pvt-nas-banque-telephone-et-logement` | Arriver au Canada en PVT : NAS, banque, téléphone et logement | vie-pratique | canada | arrivée au canada pvt |
 | prévu | `billet-d-avion-pas-cher-pour-son-pvt-15-astuces-d-expert` | Billet d'avion pas cher pour son PVT : 15 astuces d'expert | vols | tous | billet avion pas cher pvt |
 | prévu | `billet-aller-simple-pour-l-australie-prix-compagnies-et-escales` | Billet aller simple pour l'Australie : prix, compagnies et escales | vols | australie | billet aller simple australie |
