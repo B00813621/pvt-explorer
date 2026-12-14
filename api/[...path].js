@@ -7,6 +7,7 @@ const crypto = require('node:crypto');
 
 const DATA_DIR = process.env.VERCEL ? '/tmp/pvt-data' : path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const INDEXNOW_KEY = '61883d84a3d34ea6abf2b366355c6774';
 
 try {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -16,6 +17,25 @@ try {
 } catch (_) {}
 
 const rate = new Map();
+
+async function notifierIndexNow(urls) {
+  const uniques = [...new Set((urls || []).filter(Boolean))];
+  await Promise.all(uniques.map(async url => {
+    const endpoint = new URL('https://www.bing.com/indexnow');
+    endpoint.searchParams.set('url', url);
+    endpoint.searchParams.set('key', INDEXNOW_KEY);
+    try {
+      const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000) });
+      if (!response.ok) console.warn('[IndexNow] Bing a refusé une URL :', response.status, url);
+    } catch (e) {
+      console.warn('[IndexNow] notification non envoyée :', e.message);
+    }
+  }));
+}
+
+function urlArticle(slug) {
+  return `https://pvt-explorer.fr/blog/${encodeURIComponent(slug)}`;
+}
 
 // ---- Blob helpers ----
 function blobToken() { return process.env.BLOB_READ_WRITE_TOKEN || ''; }
@@ -767,6 +787,7 @@ module.exports = async function handler(req, res) {
           { loc: `${host}/`, changefreq: 'weekly', priority: '1.0', lastmod: newest },
           { loc: `${host}/nos-astuces`, changefreq: 'weekly', priority: '0.8', lastmod: newest },
           { loc: `${host}/actualites`, changefreq: 'daily', priority: '0.8', lastmod: newest },
+          { loc: `${host}/trouver-mon-pvt`, changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-23' },
           { loc: `${host}/a-propos`, changefreq: 'yearly', priority: '0.4', lastmod: '2026-11-23' },
         ];
         const allUrls = [...staticUrls, ...blogUrls];
@@ -921,9 +942,16 @@ module.exports = async function handler(req, res) {
         return json(res, 409, { error: 'Cet article a été modifié ailleurs depuis son ouverture.', conflit: true, modifieLe: prev.modifieLe });
       }
       const merged = { ...(prev || {}), ...post, id, slug, modifieLe: new Date().toISOString() };
+      const indexNowUrls = [];
       if (prev) {
         const sans = o => JSON.stringify({ ...o, modifieLe: 0, updatedAt: 0 });
-        if (sans(prev) !== sans(merged)) await ajouterRevision(id, prev);
+        if (sans(prev) !== sans(merged)) {
+          await ajouterRevision(id, prev);
+          if (estVisible(prev)) indexNowUrls.push(urlArticle(prev.slug));
+          if (estVisible(merged)) indexNowUrls.push(urlArticle(merged.slug));
+        }
+      } else if (estVisible(merged)) {
+        indexNowUrls.push(urlArticle(merged.slug));
       }
       let redirection = null;
       if (prev && estVisible(prev) && prev.slug && prev.slug !== slug) {
@@ -931,6 +959,7 @@ module.exports = async function handler(req, res) {
       }
       if (i >= 0) posts[i] = merged; else posts.unshift(merged);
       await ecrireDonnees('data/blog-posts.json', { ...data, posts });
+      await notifierIndexNow(indexNowUrls);
       return json(res, 200, { ok: true, post: merged, redirection });
     }
 

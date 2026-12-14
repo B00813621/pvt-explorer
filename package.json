@@ -7,6 +7,7 @@
     "dev": "node scripts/dev-server.js",
     "build:pages": "node scripts/build-pages.js && node scripts/typo-fr.js public/index.html",
     "build:guilloche": "node scripts/gen-guilloche.js",
+    "submit:indexnow": "node scripts/submit-indexnow.js",
     "dev:local": "node server.js"
   },
   "engines": {
