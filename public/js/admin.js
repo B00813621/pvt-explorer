@@ -1290,13 +1290,13 @@
         '<div class="field"><label class="label" for="n-marchand">Marchand</label><input id="n-marchand" value="Amazon" maxlength="60"></div>' +
         '<div class="field"><label class="label" for="n-url">Adresse chez le marchand</label><input id="n-url" type="url" placeholder="https://…"><span class="aide">Laissez vide pour Amazon : le bouton cherchera la marque et le modèle.</span></div>' +
         '<div class="field"><label class="label" for="n-accroche">À quoi il sert</label><input id="n-accroche" maxlength="220"></div>' +
-        '<div class="field"><label class="label" for="n-faits">Points à retenir</label><textarea id="n-faits" placeholder="Un par ligne, quatre au plus"></textarea></div>' +
+        '<div class="field"><label class="label" for="n-image">Photo</label><input id="n-image" placeholder="/images/… ou https://…"><span class="aide">Adresse d’une image de la rubrique Images, sur fond blanc. N’utilisez pas les photos d’Amazon : son règlement l’interdit.</span></div>' +
         '<div class="fenetre__pied"><button class="btn btn--doux" type="button" data-fermer>Annuler</button><button class="btn" type="submit">Ajouter</button></div></form>');
       $('#n-nom').focus();
       $('#f-nouveau', corps).addEventListener('submit', function (e) {
         e.preventDefault();
         var g = R();
-        g.produits.push({ nom: valeur('n-nom'), rayon: $('#n-rayon').value, modele: valeur('n-modele'), marchand: valeur('n-marchand'), url: valeur('n-url'), recherche: valeur('n-modele') || valeur('n-nom'), accroche: valeur('n-accroche'), faits: $('#n-faits').value.split('\n') });
+        g.produits.push({ nom: valeur('n-nom'), rayon: $('#n-rayon').value, modele: valeur('n-modele'), marchand: valeur('n-marchand'), url: valeur('n-url'), recherche: valeur('n-modele') || valeur('n-nom'), accroche: valeur('n-accroche'), image: valeur('n-image') });
         envoyer(this, g, 'Produit ajouté.');
       });
     }

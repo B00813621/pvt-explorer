@@ -641,12 +641,15 @@ Couverture verte guillochée comme l'accueil (titre en 800 étiré à 116 %, cr�
 - Lignes de guide : miniature photo de 132 × 88px (96 × 66px sous 560px), angles de 6px, filet de 1px, attente en papier ombré ; titre en lien 650 et sous-ligne 0.9rem en encre tierce. Toute la ligne est cliquable ; au survol, la miniature se soulève et le soulignement du titre se fonce.
 - Les miniatures (public/images/miniatures/<slug>.jpg) servent aussi l'en-tête des entrées de « Nos astuces » (16/9, 2.6/1 pour le pilier sur deux colonnes, angles supérieurs de 10px, filet doux dessous) et des cartes « À lire ensuite » (16/9).
 
-### Boutique (vitrine d'accueil, page `/boutique`, encart d'article)
-- Remplace depuis décembre 2026 les deux carrousels « Services à comparer » et « Dans le sac » : tout ce qui est écrit ailleurs sur ces cartes à 20px et leurs pilules est caduc. Grille fixe, tout visible d'un coup d'œil.
-- **Vitrine d'accueil** : une bande verte tramée de cinq services (dessin or, nom, une ligne, lien or), puis quatre objets sur papier clair à médaillon vert, puis un seul bouton plein.
-- **Page** : choix du pays, barre de rayons collante, comparatif d'assurances sur vert avec boutons or, services en panneaux à tête verte, objets en cartes à médaillon.
-- **Offre** : aplat or à bord pointillé (un coupon), avantage, code à copier, date de fin. L'or plein est réservé à une offre réelle ou à l'action.
-- **Bouton « Boutique »** : seule rubrique du bandeau en aplat or.
+### Boutique (section d'accueil, page `/boutique`, encart d'article)
+- Refaite le 23 décembre 2026 : une **carte produit unique** partout (accueil, boutique, articles). Photo sur fond sauge `#e9efe9`, nom, modèle, une phrase qui dit pourquoi l'emporter, un bouton plein vert qui nomme le marchand. Plus de dessins au trait, de médaillons ni de bandes de services.
+- **Photos** : `public/images/boutique/*.webp`, 600 × 600, fond blanc fondu par `mix-blend-mode:multiply`. Images d'illustration générées, dans les tons vert, sable et laiton, sans marque ; la page le dit une fois. Jamais de photo Amazon.
+- **Services** (assurance, eSIM, banque, vols, logement, sur place) : une carte par besoin, un bouton par enseigne.
+- **L'essentiel par pays** : pastilles de pays, huit cartes choisies dans `essentiels` du catalogue. Quatre colonnes, trois sous 1000px, deux au téléphone.
+- **Page** : titre et phrase courts, vignettes rondes des rayons qui filtrent sans faire défiler, produits visibles dès le premier écran, puis les contrats d'assurance côte à côte, puis huit produits (quatre au téléphone) et « Voir les N autres ».
+- **Encart d'article** : trois cartes au milieu du texte (vers 40 % des parties), pas en fin de page.
+- **Offre** : aplat or à bord pointillé (avantage, code à copier, date de fin) et étiquette « Offre en cours » sur la photo. L'or plein est réservé à une offre réelle ou à l'action.
+- **Bouton « Boutique »** : seule rubrique du bandeau en aplat or. Les actualités sont au pied du menu Destinations, à droite.
 
 ### Backcover (pied de page)
 - Vert profond, filet guilloché or de 10px au sommet, intertitres en capitales or, liens crème, ligne MRZ en or ; grille 1.4fr + trois colonnes, deux colonnes sous 860px, une sous 480px.
@@ -657,7 +660,7 @@ Couverture verte guillochée comme l'accueil (titre en 800 étiré à 116 %, cr�
 - **Do** dire chaque état avec un tampon et la bonne encre : vert ouvert/fait, violet accès limité, rouge alerte/hors limite, encre grise à vérifier, vert de couverture conseil.
 - **Do** garder la couverture verte et or en tête et en pied de chaque page, et le papier de sécurité entre les deux ; une surface verte en pleine page (frontispice, bande du comparateur) se borde d'un filet guilloché or.
 - **Do** prendre la taille d'un rôle de la rampe (meta 0.78, caption 0.84, body xs 0.9, body sm 0.95, body 1.0625rem…) plutôt qu'un pas intermédiaire.
-- **Do** illustrer une carte de service par un dessin or à hachure or sur le vert, et un objet de la boutique par un dessin vert à hachure verte sur un médaillon ; conclure chacun par un bouton ou un lien qui nomme le marchand.
+- **Do** montrer chaque produit de la boutique par sa photo sur fond sauge, avec une raison concrète de l'emporter et un bouton qui nomme le marchand.
 - **Do** emplir les formes marquées d'un dessin avec les hachures partagées (`#hachure`, `#hachure-or`) plutôt qu'avec un aplat ou un dégradé.
 - **Do** doubler en anglais, en italique après un point médian, les étiquettes des champs d'un visa (vignette, fiche, formulaire).
 - **Do** tenir toute surface de lecture dans une colonne de 62ch, sans ornement dans le texte.

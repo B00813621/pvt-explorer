@@ -108,11 +108,10 @@ function siteHeader(active = '', opts = {}) {
     <button class="cover__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Navigation principale">
       <ul class="cover__links">
-        <li class="cover__deroulant cover__destinations"><a class="cover__lien" href="${base}#destinations">Destinations</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-destinations"><span class="visually-hidden">Aller directement à une destination</span>${CHEVRON}</button><div class="cover__sous cover__sous--destinations" id="menu-destinations">${destinations}<a class="cover__tous" href="${base}#destinations">Les 15 destinations</a></div></li>
+        <li class="cover__deroulant cover__destinations"><a class="cover__lien" href="${base}#destinations">Destinations</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-destinations"><span class="visually-hidden">Aller directement à une destination</span>${CHEVRON}</button><div class="cover__sous cover__sous--destinations" id="menu-destinations">${destinations}<p class="cover__pied"><a href="${base}#destinations">Les 15 destinations</a><a href="/actualites"${cur('actualites')}>Actualités des visas</a></p></div></li>
         <li><a href="${base}#comparer">Comparer</a></li>
         <li><a href="/trouver-mon-pvt" class="cover__questionnaire"${cur('questionnaire')}>Trouver mon PVT</a></li>
         <li class="cover__deroulant"><a class="cover__blog" href="/nos-astuces"${cur('guides')}>Nos astuces <span aria-hidden="true">|</span> Blog</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-astuces"><span class="visually-hidden">Trier les articles par pays ou par thème</span>${CHEVRON}</button><div class="cover__sous" id="menu-astuces"><div><p class="cover__sous-titre">Par pays</p><ul><li><a href="/nos-astuces?pays=australie">Australie</a></li><li><a href="/nos-astuces?pays=canada">Canada</a></li><li><a href="/nos-astuces?pays=nouvelle-z%C3%A9lande">Nouvelle-Zélande</a></li><li><a href="/nos-astuces?pays=japon">Japon</a></li><li><a href="/nos-astuces?pays=cor%C3%A9e-du-sud">Corée du Sud</a></li></ul></div><div><p class="cover__sous-titre">Par thème</p><ul><li><a href="/nos-astuces?categorie=visa">Visa</a></li><li><a href="/nos-astuces?categorie=budget">Budget</a></li><li><a href="/nos-astuces?categorie=assurance">Assurance</a></li><li><a href="/nos-astuces?categorie=travail">Travail</a></li><li><a href="/nos-astuces?categorie=vie-pratique">Vie pratique</a></li></ul></div><a class="cover__tous" href="/nos-astuces">Tous les articles</a></div></li>
-        <li><a href="/actualites"${cur('actualites')}>Actualités</a></li>
         <li class="cover__deroulant cover__boutique"><a class="cover__lien" href="/boutique"${cur('boutique')}>${SAC}Boutique</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-boutique"><span class="visually-hidden">Voir les rayons de la boutique</span>${CHEVRON}</button><div class="cover__sous cover__sous--boutique" id="menu-boutique"><div><p class="cover__sous-titre">À régler avant de partir</p><ul><li><a href="/boutique#assurance">Assurance PVT</a></li><li><a href="/boutique#argent">Banque et virements</a></li><li><a href="/boutique#esim">eSIM</a></li><li><a href="/boutique#vols">Billet d'avion</a></li><li><a href="/boutique#logement">Premières nuits</a></li></ul></div><div><p class="cover__sous-titre">Dans le sac</p><ul><li><a href="/boutique#bagages">Sacs et bagages</a></li><li><a href="/boutique#electricite">Prises et batterie</a></li><li><a href="/boutique#auberge">Dormir en dortoir</a></li><li><a href="/boutique#sante-froid">Santé et grand froid</a></li></ul></div><a class="cover__tous" href="/boutique">Toute la boutique</a></div></li>
       </ul>
     </nav>
@@ -364,10 +363,11 @@ function renderBlogPost(post, host = 'pvt-explorer.fr', opts = {}) {
   const catUrl = `/nos-astuces?categorie=${encodeURIComponent(post.category || '')}`;
   const country = countryOf(post);
   const { html: texte, toc, faq, words } = normalizeContent(post.content || '<p>Contenu à venir.</p>', opts);
-  // Encart de la boutique : juste avant la FAQ, quand le lecteur a eu sa réponse ; sinon en fin d'article
+  // Encart de la boutique : au milieu de l'article, entre deux parties (beaucoup de lecteurs n'arrivent pas à la FAQ)
   const encart = typoFr(encartArticle(post, opts.boutique));
-  const iFaq = texte.search(/<h2[^>]*>[^<]*FAQ/i);
-  const body = !encart ? texte : iFaq > 0 ? texte.slice(0, iFaq) + encart + texte.slice(iFaq) : texte + encart;
+  const parties = [...texte.matchAll(/<h2[\s>]/g)].map(m => m.index);
+  const iEncart = parties.length >= 4 ? parties[Math.floor(parties.length * 0.4)] : texte.length;
+  const body = encart ? texte.slice(0, iEncart) + encart + texte.slice(iEncart) : texte;
   const readTime = post.readingTime || Math.max(1, Math.round(words / 220));
 
   const img = abs(post.image);

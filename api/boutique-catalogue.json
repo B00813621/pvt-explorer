@@ -1,956 +1,969 @@
 {
- "_aide": "Catalogue de la boutique (/boutique). Un produit = un objet dans « produits ». lienAffilie : collez ici le lien du programme partenaire, il remplace alors url partout sur le site. asin : référence de la fiche Amazon (ouvre la fiche exacte au lieu d'une recherche). offre : { avantage, code, conditions, fin: 'AAAA-MM-JJ' }, retirée d'elle-même après la date. Les réglages faits dans /admin > Boutique priment sur ce fichier. Jamais de prix ni de photo Amazon ici : le règlement du Club Partenaires l'interdit hors de son API.",
- "maj": "2026-12-23",
- "amazonTag": "",
- "rayons": [
-  {
-   "id": "assurance",
-   "type": "comparatif",
-   "nom": "Assurance",
-   "titre": "Assurance PVT",
-   "intro": "Quatre contrats faits pour le PVT, du moins cher au plus cher. Regardez d'abord le plafond des frais médicaux, puis le prix.",
-   "note": "Tarifs publics relevés le 9 décembre 2026 pour douze mois, au départ de France. Ils peuvent changer : seul le devis de l'assureur compte. Je ne suis ni courtier ni conseiller en assurance.",
-   "guide": {
-    "slug": "meilleure-assurance-pvt-2027-comparatif-chapka-globe-pvt-avi-april",
-    "texte": "Lire mon comparatif détaillé"
-   }
+  "_aide": "Catalogue de la boutique (/boutique). Un produit = un objet dans « produits ». lienAffilie : collez ici le lien du programme partenaire, il remplace alors url partout sur le site. asin : référence de la fiche Amazon (ouvre la fiche exacte au lieu d'une recherche). offre : { avantage, code, conditions, fin: 'AAAA-MM-JJ' }, retirée d'elle-même après la date. Les réglages faits dans /admin > Boutique priment sur ce fichier. Jamais de prix ni de photo Amazon ici : le règlement du Club Partenaires l'interdit hors de son API.",
+  "maj": "2026-12-23",
+  "amazonTag": "",
+  "rayons": [
+    {
+      "id": "assurance",
+      "type": "comparatif",
+      "nom": "Assurance",
+      "titre": "Quelle assurance PVT choisir ?",
+      "note": "Tarifs publics relevés le 9 décembre 2026 pour douze mois, au départ de France. Ils peuvent changer : seul le devis de l'assureur compte. Je ne suis ni courtier ni conseiller en assurance.",
+      "guide": {
+        "slug": "meilleure-assurance-pvt-2027-comparatif-chapka-globe-pvt-avi-april",
+        "texte": "Lire mon comparatif détaillé"
+      },
+      "image": "/images/boutique/assurance.webp",
+      "carte": "Assurance PVT",
+      "pourquoi": "Souvent exigée à l'arrivée ou avec le visa. Quatre contrats comparés sur le prix et les plafonds."
+    },
+    {
+      "id": "argent",
+      "type": "service",
+      "nom": "Banque",
+      "titre": "Banque et virements",
+      "image": "/images/boutique/banque.webp",
+      "carte": "Banque sans frontières",
+      "pourquoi": "Pour payer sur place et virer vos économies sans subir le taux de votre banque."
+    },
+    {
+      "id": "esim",
+      "type": "service",
+      "nom": "eSIM",
+      "titre": "eSIM",
+      "image": "/images/boutique/esim.webp",
+      "carte": "eSIM pour l'arrivée",
+      "pourquoi": "Du réseau dès l'atterrissage. Vérifiez que votre téléphone lit l'eSIM."
+    },
+    {
+      "id": "vols",
+      "type": "service",
+      "nom": "Vols",
+      "titre": "Billet d'avion",
+      "image": "/images/boutique/avion.webp",
+      "carte": "Billet d'avion",
+      "pourquoi": "Comparez les mois, les escales et le prix bagage compris avant de réserver."
+    },
+    {
+      "id": "logement",
+      "type": "service",
+      "nom": "Logement",
+      "titre": "Premières nuits",
+      "image": "/images/boutique/lit.webp",
+      "carte": "Premières nuits",
+      "pourquoi": "Quelques nuits réservées pour l'arrivée, le temps de chercher sur place."
+    },
+    {
+      "id": "sur-place",
+      "type": "service",
+      "nom": "Sur place",
+      "titre": "Une fois sur place",
+      "image": "/images/boutique/sur-place.webp",
+      "carte": "Une fois sur place",
+      "pourquoi": "Des visites à réserver, ou un toit contre quelques heures d'aide."
+    },
+    {
+      "id": "bagages",
+      "type": "objet",
+      "nom": "Bagages",
+      "titre": "Sacs et bagages",
+      "image": "/images/boutique/sac-cabine.webp"
+    },
+    {
+      "id": "electricite",
+      "type": "objet",
+      "nom": "Électricité",
+      "titre": "Prises, batterie et lumière",
+      "image": "/images/boutique/adaptateur-universel.webp"
+    },
+    {
+      "id": "auberge",
+      "type": "objet",
+      "nom": "Dortoir",
+      "titre": "Dormir en dortoir",
+      "image": "/images/boutique/serviette.webp"
+    },
+    {
+      "id": "sante-froid",
+      "type": "objet",
+      "nom": "Santé et froid",
+      "titre": "Santé, nature et grand froid",
+      "image": "/images/boutique/trousse-secours.webp"
+    }
+  ],
+  "prises": {
+    "australie": {
+      "types": "I",
+      "tension": "230 V",
+      "note": "Il vous faut un adaptateur de type I."
+    },
+    "nouvelle-zélande": {
+      "types": "I",
+      "tension": "230 V",
+      "note": "Il vous faut un adaptateur de type I."
+    },
+    "japon": {
+      "types": "A / B",
+      "tension": "100 V",
+      "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
+    },
+    "corée-du-sud": {
+      "types": "C / F",
+      "tension": "230 V",
+      "note": "Vos prises françaises conviennent : pas d'adaptateur à acheter."
+    },
+    "hong-kong": {
+      "types": "G",
+      "tension": "230 V",
+      "note": "Même prise qu'au Royaume-Uni : prenez un adaptateur universel."
+    },
+    "taïwan": {
+      "types": "A / B",
+      "tension": "110 V",
+      "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
+    },
+    "canada": {
+      "types": "A / B",
+      "tension": "120 V",
+      "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
+    },
+    "argentine": {
+      "types": "I",
+      "tension": "230 V",
+      "note": "Il vous faut un adaptateur de type I."
+    },
+    "brésil": {
+      "types": "C / N",
+      "tension": "127 ou 220 V",
+      "note": "Les fiches plates à deux broches passent ; pour les autres, prévoyez un adaptateur. La tension change selon la ville."
+    },
+    "chili": {
+      "types": "C / L",
+      "tension": "230 V",
+      "note": "Les fiches plates à deux broches passent ; pour les autres, prévoyez un adaptateur."
+    },
+    "colombie": {
+      "types": "A / B",
+      "tension": "110 V",
+      "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
+    },
+    "équateur": {
+      "types": "A / B",
+      "tension": "120 V",
+      "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
+    },
+    "mexique": {
+      "types": "A / B",
+      "tension": "127 V",
+      "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
+    },
+    "pérou": {
+      "types": "A / B / C",
+      "tension": "230 V",
+      "note": "Les fiches plates à deux broches passent parfois ; un adaptateur A / B évite les surprises."
+    },
+    "uruguay": {
+      "types": "C / F / L",
+      "tension": "230 V",
+      "note": "Plusieurs prises coexistent : un adaptateur universel vous évite de chercher."
+    }
   },
-  {
-   "id": "argent",
-   "type": "service",
-   "nom": "Argent",
-   "titre": "Banque et virements",
-   "intro": "Payer et envoyer de l'argent sans subir le taux de change de votre banque."
-  },
-  {
-   "id": "esim",
-   "type": "service",
-   "nom": "eSIM",
-   "titre": "eSIM",
-   "intro": "Du réseau dès l'atterrissage, avant d'ouvrir une ligne locale."
-  },
-  {
-   "id": "vols",
-   "type": "service",
-   "nom": "Vols",
-   "titre": "Billet d'avion",
-   "intro": "Comparez escales, bagages inclus et conditions de modification."
-  },
-  {
-   "id": "logement",
-   "type": "service",
-   "nom": "Logement",
-   "titre": "Premières nuits",
-   "intro": "Réservez quelques nuits à l'arrivée, puis cherchez sur place."
-  },
-  {
-   "id": "sur-place",
-   "type": "service",
-   "nom": "Sur place",
-   "titre": "Une fois sur place",
-   "intro": "Voyager autrement et réserver vos visites."
-  },
-  {
-   "id": "bagages",
-   "type": "objet",
-   "nom": "Bagages",
-   "titre": "Sacs et bagages"
-  },
-  {
-   "id": "electricite",
-   "type": "objet",
-   "nom": "Prises et batterie",
-   "titre": "Prises, batterie et lumière"
-  },
-  {
-   "id": "auberge",
-   "type": "objet",
-   "nom": "Auberge",
-   "titre": "Dormir en dortoir"
-  },
-  {
-   "id": "sante-froid",
-   "type": "objet",
-   "nom": "Santé et froid",
-   "titre": "Santé, nature et grand froid"
+  "encarts": [
+    {
+      "si": {
+        "categorie": "assurance"
+      },
+      "titre": "Les contrats à comparer",
+      "produits": [
+        "avi-working-holiday",
+        "acs-globe-pvt",
+        "chapka-working-holiday"
+      ]
+    },
+    {
+      "si": {
+        "slug": "hiver-canadien-comment-s-equiper-sans-se-ruiner"
+      },
+      "titre": "À emporter de France pour l'hiver",
+      "produits": [
+        "sous-vetement-merinos",
+        "chaussettes-merinos",
+        "crampons"
+      ]
+    },
+    {
+      "si": {
+        "slug": "travailler-dans-une-station-de-ski-au-canada-whistler-banff"
+      },
+      "titre": "À emporter pour la saison",
+      "produits": [
+        "sous-vetement-merinos",
+        "chaussettes-merinos",
+        "bouchons-oreilles"
+      ]
+    },
+    {
+      "si": {
+        "slug": "checklist-pvt-les-30-choses-a-faire-avant-de-partir"
+      },
+      "essentiel": true
+    },
+    {
+      "si": {
+        "slug": "road-trip-dans-l-ouest-canadien-rocheuses-banff-et-jasper"
+      },
+      "titre": "À prévoir pour la route",
+      "produits": [
+        "lampe-frontale",
+        "gourde-filtrante",
+        "batterie-externe"
+      ]
+    },
+    {
+      "si": {
+        "slug": "88-jours-pvt-australie-specified-work"
+      },
+      "titre": "Utile en ferme et en dortoir",
+      "produits": [
+        "lampe-frontale",
+        "bouchons-oreilles",
+        "gourde-filtrante"
+      ]
+    },
+    {
+      "si": {
+        "slug": "preuve-de-fonds-pvt-combien-et-quel-justificatif-pays-par-pays"
+      },
+      "titre": "À régler en même temps",
+      "produits": [
+        "argent",
+        "assurance",
+        "esim"
+      ]
+    },
+    {
+      "si": {
+        "slug": "pas-de-pvt-aux-etats-unis-les-alternatives-pour-partir-travailler"
+      },
+      "titre": "",
+      "produits": []
+    },
+    {
+      "si": {
+        "categorie": "budget"
+      },
+      "titre": "Pour garder la main sur votre budget",
+      "produits": [
+        "argent",
+        "esim",
+        "sac-cabine-40l"
+      ]
+    },
+    {
+      "si": {
+        "categorie": "vols"
+      },
+      "titre": "Avant de réserver",
+      "produits": [
+        "vols",
+        "sac-cabine-40l",
+        "pese-bagage"
+      ]
+    },
+    {
+      "si": {
+        "categorie": "hébergement"
+      },
+      "titre": "Pour vos premières nuits",
+      "produits": [
+        "logement",
+        "bouchons-oreilles",
+        "cadenas-tsa"
+      ]
+    },
+    {
+      "si": {
+        "categorie": "activités"
+      },
+      "titre": "À prévoir",
+      "produits": [
+        "getyourguide",
+        "lampe-frontale",
+        "gourde-filtrante"
+      ]
+    },
+    {
+      "si": {
+        "categorie": "vie-pratique"
+      },
+      "titre": "Utile dès la première semaine",
+      "produits": [
+        "esim",
+        "argent",
+        "logement"
+      ]
+    },
+    {
+      "si": {
+        "categorie": "visa"
+      },
+      "essentiel": true
+    },
+    {
+      "si": {},
+      "essentiel": true
+    }
+  ],
+  "produits": [
+    {
+      "slug": "avi-working-holiday",
+      "rayon": "assurance",
+      "nom": "AVI Working Holiday",
+      "marchand": "AVI International",
+      "pays": [],
+      "accroche": "Le tarif d'entrée le plus bas des quatre.",
+      "colonnes": {
+        "prix": "396 €",
+        "plafond": "1 000 000 €",
+        "canada": "Oui, jusqu'à 24 mois",
+        "noter": "Travail manuel couvert, selon conditions"
+      },
+      "url": "https://www.avi-international.com/assurance-voyage/assurance-working-holiday-pvt",
+      "lienAffilie": "",
+      "offre": null,
+      "atout": "Le moins cher"
+    },
+    {
+      "slug": "acs-globe-pvt",
+      "rayon": "assurance",
+      "nom": "Globe PVT",
+      "marchand": "ACS",
+      "pays": [],
+      "accroche": "Frais médicaux illimités dans le pays du PVT.",
+      "colonnes": {
+        "prix": "428,40 €",
+        "plafond": "Illimités dans le pays du PVT",
+        "canada": "Formule dédiée, Globe PVT / EIC",
+        "noter": "150 000 € pendant vos séjours dans d'autres pays"
+      },
+      "url": "https://www.acs-ami.com/fr/assurance-voyage/globe-pvt-vacances-travail/",
+      "lienAffilie": "",
+      "offre": null,
+      "atout": "Frais illimités sur place"
+    },
+    {
+      "slug": "chapka-working-holiday",
+      "rayon": "assurance",
+      "nom": "Cap Working Holiday",
+      "marchand": "Chapka",
+      "pays": [],
+      "accroche": "Frais médicaux illimités, sans franchise.",
+      "colonnes": {
+        "prix": "456 €",
+        "plafond": "Illimités, sans franchise",
+        "canada": "Oui, jusqu'à 24 mois",
+        "noter": "Bagages couverts jusqu'à 2 000 €"
+      },
+      "url": "https://www.chapkadirect.fr/index.php?action=produit&id=927",
+      "lienAffilie": "",
+      "offre": null,
+      "atout": "Illimités, sans franchise"
+    },
+    {
+      "slug": "april-mytravel-cover",
+      "rayon": "assurance",
+      "nom": "MyTravel Cover",
+      "marchand": "APRIL",
+      "pays": [],
+      "accroche": "Deux formules : urgences seules ou soins courants.",
+      "colonnes": {
+        "prix": "Dès 480 €",
+        "plafond": "250 000 € ou 500 000 €",
+        "canada": "Oui, jusqu'à 24 mois",
+        "noter": "Formule Comfort dès 660 €, soins courants inclus"
+      },
+      "url": "https://www.april-international.com/fr/assurance-sejour-a-l-etranger/mytravel-cover-pvt",
+      "lienAffilie": "",
+      "offre": null,
+      "atout": "Deux formules"
+    },
+    {
+      "slug": "wise",
+      "rayon": "argent",
+      "nom": "Wise",
+      "marchand": "Wise",
+      "pays": [],
+      "accroche": "Un compte en plusieurs devises, frais affichés avant chaque virement.",
+      "url": "https://wise.com/fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "comptes multidevises"
+    },
+    {
+      "slug": "revolut",
+      "rayon": "argent",
+      "nom": "Revolut",
+      "marchand": "Revolut",
+      "pays": [],
+      "accroche": "Une carte pour payer à l'étranger depuis votre téléphone.",
+      "url": "https://www.revolut.com/fr-FR/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "carte de paiement"
+    },
+    {
+      "slug": "airalo",
+      "rayon": "esim",
+      "nom": "Airalo",
+      "marchand": "Airalo",
+      "pays": [],
+      "accroche": "Des forfaits au volume, pays par pays ou par région.",
+      "url": "https://www.airalo.com/fr",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "forfaits au volume"
+    },
+    {
+      "slug": "holafly",
+      "rayon": "esim",
+      "nom": "Holafly",
+      "marchand": "Holafly",
+      "pays": [],
+      "accroche": "Des données illimitées, facturées à la durée.",
+      "url": "https://esim.holafly.com/fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "données illimitées"
+    },
+    {
+      "slug": "skyscanner",
+      "rayon": "vols",
+      "nom": "Skyscanner",
+      "marchand": "Skyscanner",
+      "pays": [],
+      "accroche": "Pour voir les mois et les villes de départ les moins chers.",
+      "url": "https://www.skyscanner.fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "mois les moins chers"
+    },
+    {
+      "slug": "kayak",
+      "rayon": "vols",
+      "nom": "Kayak",
+      "marchand": "Kayak",
+      "pays": [],
+      "accroche": "Pour filtrer par escale, bagage et durée.",
+      "url": "https://www.kayak.fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "filtres précis"
+    },
+    {
+      "slug": "hostelworld",
+      "rayon": "logement",
+      "nom": "Hostelworld",
+      "marchand": "Hostelworld",
+      "pays": [],
+      "accroche": "Les auberges, avec les avis des voyageurs.",
+      "url": "https://www.hostelworld.com/fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "auberges"
+    },
+    {
+      "slug": "booking",
+      "rayon": "logement",
+      "nom": "Booking",
+      "marchand": "Booking",
+      "pays": [],
+      "accroche": "Hôtels et appartements, souvent annulables.",
+      "url": "https://www.booking.com/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "hôtels"
+    },
+    {
+      "slug": "getyourguide",
+      "rayon": "sur-place",
+      "nom": "GetYourGuide",
+      "marchand": "GetYourGuide",
+      "pays": [],
+      "accroche": "Visites et excursions à réserver en ligne.",
+      "url": "https://www.getyourguide.com/fr-fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "visites"
+    },
+    {
+      "slug": "workaway",
+      "rayon": "sur-place",
+      "nom": "Workaway",
+      "marchand": "Workaway",
+      "pays": [],
+      "accroche": "Le gîte et le couvert contre quelques heures d'aide.",
+      "url": "https://www.workaway.info/fr/",
+      "lienAffilie": "",
+      "offre": null,
+      "mot": "gîte contre coup de main"
+    },
+    {
+      "slug": "sac-cabine-40l",
+      "rayon": "bagages",
+      "nom": "Sac à dos cabine 40 L",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Osprey Farpoint 40 (Fairview 40 au féminin)",
+      "accroche": "Il s'ouvre comme une valise et se porte comme un sac de randonnée.",
+      "recherche": "Osprey Farpoint 40",
+      "dessin": "sac",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "55 × 35 × 23 cm : il passe en cabine sur beaucoup de vols, pas chez Ryanair. Il s'ouvre comme une valise.",
+      "image": "/images/boutique/sac-cabine.webp"
+    },
+    {
+      "slug": "sac-55l",
+      "rayon": "bagages",
+      "nom": "Sac 55 L deux en un",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Osprey Farpoint 55 (Fairview 55 au féminin)",
+      "accroche": "Un grand sac pour la soute et un petit de 15 L à garder avec vous.",
+      "recherche": "Osprey Farpoint 55",
+      "dessin": "sac55",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Le grand part en soute, le petit de 15 L se détache et reste avec vous.",
+      "image": "/images/boutique/sac-55l.webp"
+    },
+    {
+      "slug": "pochettes-rangement",
+      "rayon": "bagages",
+      "nom": "Pochettes de rangement",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Eagle Creek Pack-It",
+      "accroche": "Vous retrouvez vos affaires sans vider le sac dans le dortoir.",
+      "recherche": "Eagle Creek Pack-It cubes",
+      "dessin": "pochettes",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Vous retrouvez vos affaires sans vider le sac au milieu du dortoir.",
+      "image": "/images/boutique/pochettes.webp"
+    },
+    {
+      "slug": "pese-bagage",
+      "rayon": "bagages",
+      "nom": "Pèse-bagage",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Modèle à crochet ou à sangle",
+      "accroche": "Il évite le supplément au comptoir, à l'aller comme au retour.",
+      "recherche": "pèse bagage électronique portable 50 kg",
+      "dessin": "pese",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Il évite le supplément au comptoir. Visez une portée d'au moins 40 kg.",
+      "image": "/images/boutique/pese-bagage.webp"
+    },
+    {
+      "slug": "cadenas-tsa",
+      "rayon": "bagages",
+      "nom": "Cadenas TSA à code",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Modèle à câble",
+      "accroche": "Pour les casiers d'auberge et la soute.",
+      "recherche": "cadenas TSA câble à code",
+      "dessin": "cadenas",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Son câble souple ferme les casiers d'auberge, et la douane américaine peut l'ouvrir sans le casser.",
+      "image": "/images/boutique/cadenas.webp"
+    },
+    {
+      "slug": "pochette-documents",
+      "rayon": "bagages",
+      "nom": "Pochette à documents",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Format passeport, étanche",
+      "accroche": "Passeport, lettre de visa et attestation d'assurance au même endroit.",
+      "recherche": "pochette documents voyage passeport étanche",
+      "dessin": "documents",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Passeport, lettre de visa et attestation d'assurance au même endroit, au sec.",
+      "image": "/images/boutique/documents.webp"
+    },
+    {
+      "slug": "adaptateur-universel",
+      "rayon": "electricite",
+      "nom": "Adaptateur universel",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Skross World Adapter MUV USB",
+      "accroche": "Un seul adaptateur si vous passez par plusieurs pays.",
+      "recherche": "Skross World Adapter MUV USB",
+      "dessin": "adaptateur",
+      "sauf": [
+        "corée-du-sud"
+      ],
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Un seul adaptateur pour plusieurs pays. Il change la fiche, pas la tension.",
+      "image": "/images/boutique/adaptateur-universel.webp"
+    },
+    {
+      "slug": "adaptateur-type-i",
+      "rayon": "electricite",
+      "nom": "Adaptateur type I",
+      "marchand": "Amazon",
+      "pays": [
+        "australie",
+        "nouvelle-zélande",
+        "argentine"
+      ],
+      "modele": "Australie, Nouvelle-Zélande, Argentine",
+      "accroche": "Plus petit et plus solide qu'un universel si vous restez dans un seul pays.",
+      "recherche": "adaptateur prise France vers Australie Nouvelle-Zélande type I terre",
+      "dessin": "priseI",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "La prise d'Australie, de Nouvelle-Zélande et d'Argentine. Plus petit qu'un universel.",
+      "image": "/images/boutique/adaptateur-type-i.webp"
+    },
+    {
+      "slug": "adaptateur-type-a-b",
+      "rayon": "electricite",
+      "nom": "Adaptateur type A / B",
+      "marchand": "Amazon",
+      "pays": [
+        "canada",
+        "japon",
+        "taïwan",
+        "mexique",
+        "colombie",
+        "équateur",
+        "pérou"
+      ],
+      "modele": "Canada, Japon, Taïwan, Mexique, Colombie",
+      "accroche": "La fiche à lames plates d'Amérique du Nord et du Japon.",
+      "recherche": "adaptateur prise France vers Canada Etats-Unis Japon type A B",
+      "dessin": "priseAB",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Les fiches plates d'Amérique du Nord. Au Japon, prenez le modèle à deux broches.",
+      "image": "/images/boutique/adaptateur-type-ab.webp"
+    },
+    {
+      "slug": "batterie-externe",
+      "rayon": "electricite",
+      "nom": "Batterie externe",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Anker, 20 000 mAh, USB-C",
+      "accroche": "Pour les longues journées de trajet et de recherche.",
+      "recherche": "Anker batterie externe 20000mAh USB C",
+      "dessin": "batterie",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Environ 74 Wh : sous la limite de 100 Wh en avion. À garder en cabine, jamais en soute.",
+      "image": "/images/boutique/batterie.webp"
+    },
+    {
+      "slug": "multiprise-voyage",
+      "rayon": "electricite",
+      "nom": "Petite multiprise française",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "3 prises, câble court",
+      "accroche": "Branchée sur un seul adaptateur, elle charge tous vos appareils.",
+      "recherche": "multiprise compacte voyage 3 prises USB",
+      "dessin": "multiprise",
+      "sauf": [
+        "corée-du-sud"
+      ],
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Branchée sur un seul adaptateur, elle charge vos trois appareils en même temps.",
+      "image": "/images/boutique/multiprise.webp"
+    },
+    {
+      "slug": "lampe-frontale",
+      "rayon": "electricite",
+      "nom": "Lampe frontale",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Petzl Tikkina, 300 lumens",
+      "accroche": "Pour le dortoir la nuit, la ferme à l'aube et le camping.",
+      "recherche": "Petzl Tikkina",
+      "dessin": "frontale",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "300 lumens pour 92 g : pour le dortoir la nuit, la ferme à l'aube et le camping.",
+      "image": "/images/boutique/lampe-frontale.webp"
+    },
+    {
+      "slug": "bouchons-oreilles",
+      "rayon": "auberge",
+      "nom": "Bouchons d'oreilles",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Loop Quiet 2",
+      "accroche": "Le premier achat à faire avant un mois de dortoir.",
+      "recherche": "Loop Quiet 2",
+      "dessin": "bouchons",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "24 dB annoncés et quatre tailles : le premier achat à faire avant un mois de dortoir.",
+      "image": "/images/boutique/bouchons-oreilles.webp"
+    },
+    {
+      "slug": "serviette-microfibre",
+      "rayon": "auberge",
+      "nom": "Serviette microfibre",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Grande taille, avec pochette",
+      "accroche": "Légère, elle sèche vite et tient dans une poche du sac.",
+      "recherche": "serviette microfibre voyage grande taille",
+      "dessin": "serviette",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Elle sèche vite et tient dans une poche. Prenez au moins 120 × 60 cm.",
+      "image": "/images/boutique/serviette.webp"
+    },
+    {
+      "slug": "drap-de-sac",
+      "rayon": "auberge",
+      "nom": "Drap de sac",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Soie ou coton",
+      "accroche": "Une couche propre à vous, en auberge comme en van.",
+      "recherche": "drap de sac soie voyage auberge",
+      "dessin": "drap",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Une couche propre à vous, en auberge comme en van. La soie est plus légère.",
+      "image": "/images/boutique/drap-de-sac.webp"
+    },
+    {
+      "slug": "trousse-secours",
+      "rayon": "sante-froid",
+      "nom": "Trousse de secours",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "Compacte, à compléter",
+      "accroche": "L'essentiel pour les ampoules, coupures et petits bobos.",
+      "recherche": "trousse premiers secours voyage compacte",
+      "dessin": "trousse",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Pour les ampoules et les petits bobos. Ajoutez vos traitements et leurs ordonnances.",
+      "image": "/images/boutique/trousse-secours.webp"
+    },
+    {
+      "slug": "gourde-filtrante",
+      "rayon": "sante-froid",
+      "nom": "Gourde filtrante",
+      "marchand": "Amazon",
+      "pays": [],
+      "modele": "LifeStraw Go",
+      "accroche": "Pour boire au ruisseau ou au robinet quand vous doutez de l'eau.",
+      "recherche": "LifeStraw Go gourde filtrante",
+      "dessin": "gourde",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Elle filtre bactéries, parasites et microplastiques. Pas prévue contre les virus.",
+      "image": "/images/boutique/gourde.webp"
+    },
+    {
+      "slug": "sous-vetement-merinos",
+      "rayon": "sante-froid",
+      "nom": "Première couche en mérinos",
+      "marchand": "Amazon",
+      "pays": [
+        "canada",
+        "japon",
+        "corée-du-sud",
+        "nouvelle-zélande",
+        "chili",
+        "argentine"
+      ],
+      "modele": "Haut et collant thermiques",
+      "accroche": "À emporter de France : le manteau et les bottes s'achètent sur place.",
+      "recherche": "sous-vêtement thermique laine mérinos haut collant",
+      "dessin": "thermique",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "À emporter de France : le manteau et les bottes s'achètent mieux sur place.",
+      "image": "/images/boutique/merinos.webp"
+    },
+    {
+      "slug": "chaussettes-merinos",
+      "rayon": "sante-froid",
+      "nom": "Chaussettes en mérinos",
+      "marchand": "Amazon",
+      "pays": [
+        "canada",
+        "japon",
+        "corée-du-sud",
+        "nouvelle-zélande",
+        "chili",
+        "argentine"
+      ],
+      "modele": "Lot de plusieurs paires",
+      "accroche": "Elles gardent les pieds au chaud et sentent moins vite.",
+      "recherche": "chaussettes laine mérinos chaudes lot",
+      "dessin": "chaussettes",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Elles gardent les pieds au chaud et sentent moins vite que le coton.",
+      "image": "/images/boutique/chaussettes.webp"
+    },
+    {
+      "slug": "crampons",
+      "rayon": "sante-froid",
+      "nom": "Crampons antidérapants",
+      "marchand": "Amazon",
+      "pays": [
+        "canada",
+        "japon",
+        "corée-du-sud"
+      ],
+      "modele": "À enfiler sur vos chaussures",
+      "accroche": "Pour les trottoirs gelés, quand vos semelles ne suffisent plus.",
+      "recherche": "crampons antidérapants chaussures neige glace ville",
+      "dessin": "crampons",
+      "lienAffilie": "",
+      "offre": null,
+      "pourquoi": "Pour les trottoirs gelés, quand vos semelles ne suffisent plus.",
+      "image": "/images/boutique/crampons.webp"
+    }
+  ],
+  "essentiels": {
+    "": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-universel",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "serviette-microfibre",
+      "pochettes-rangement"
+    ],
+    "australie": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-i",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "lampe-frontale",
+      "pochettes-rangement"
+    ],
+    "nouvelle-zélande": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-i",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "sous-vetement-merinos",
+      "pochettes-rangement"
+    ],
+    "canada": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-a-b",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "sous-vetement-merinos",
+      "pochettes-rangement"
+    ],
+    "japon": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-a-b",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "sous-vetement-merinos",
+      "pochettes-rangement"
+    ],
+    "corée-du-sud": [
+      "assurance",
+      "sac-cabine-40l",
+      "bouchons-oreilles",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "sous-vetement-merinos",
+      "pochettes-rangement"
+    ],
+    "argentine": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-i",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "sous-vetement-merinos",
+      "pochettes-rangement"
+    ],
+    "chili": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-universel",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "sous-vetement-merinos",
+      "pochettes-rangement"
+    ],
+    "colombie": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-a-b",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "gourde-filtrante",
+      "pochettes-rangement"
+    ],
+    "équateur": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-a-b",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "gourde-filtrante",
+      "pochettes-rangement"
+    ],
+    "mexique": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-a-b",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "gourde-filtrante",
+      "pochettes-rangement"
+    ],
+    "pérou": [
+      "assurance",
+      "sac-cabine-40l",
+      "adaptateur-type-a-b",
+      "esim",
+      "argent",
+      "batterie-externe",
+      "gourde-filtrante",
+      "pochettes-rangement"
+    ]
   }
- ],
- "prises": {
-  "australie": {
-   "types": "I",
-   "tension": "230 V",
-   "note": "Il vous faut un adaptateur de type I."
-  },
-  "nouvelle-zélande": {
-   "types": "I",
-   "tension": "230 V",
-   "note": "Il vous faut un adaptateur de type I."
-  },
-  "japon": {
-   "types": "A / B",
-   "tension": "100 V",
-   "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
-  },
-  "corée-du-sud": {
-   "types": "C / F",
-   "tension": "230 V",
-   "note": "Vos prises françaises conviennent : pas d'adaptateur à acheter."
-  },
-  "hong-kong": {
-   "types": "G",
-   "tension": "230 V",
-   "note": "Même prise qu'au Royaume-Uni : prenez un adaptateur universel."
-  },
-  "taïwan": {
-   "types": "A / B",
-   "tension": "110 V",
-   "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
-  },
-  "canada": {
-   "types": "A / B",
-   "tension": "120 V",
-   "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
-  },
-  "argentine": {
-   "types": "I",
-   "tension": "230 V",
-   "note": "Il vous faut un adaptateur de type I."
-  },
-  "brésil": {
-   "types": "C / N",
-   "tension": "127 ou 220 V",
-   "note": "Les fiches plates à deux broches passent ; pour les autres, prévoyez un adaptateur. La tension change selon la ville."
-  },
-  "chili": {
-   "types": "C / L",
-   "tension": "230 V",
-   "note": "Les fiches plates à deux broches passent ; pour les autres, prévoyez un adaptateur."
-  },
-  "colombie": {
-   "types": "A / B",
-   "tension": "110 V",
-   "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
-  },
-  "équateur": {
-   "types": "A / B",
-   "tension": "120 V",
-   "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
-  },
-  "mexique": {
-   "types": "A / B",
-   "tension": "127 V",
-   "note": "Il vous faut un adaptateur, et des chargeurs marqués « 100-240 V »."
-  },
-  "pérou": {
-   "types": "A / B / C",
-   "tension": "230 V",
-   "note": "Les fiches plates à deux broches passent parfois ; un adaptateur A / B évite les surprises."
-  },
-  "uruguay": {
-   "types": "C / F / L",
-   "tension": "230 V",
-   "note": "Plusieurs prises coexistent : un adaptateur universel vous évite de chercher."
-  }
- },
- "encarts": [
-  {
-   "si": {
-    "categorie": "assurance"
-   },
-   "titre": "Les contrats à comparer",
-   "produits": [
-    "avi-working-holiday",
-    "acs-globe-pvt",
-    "chapka-working-holiday"
-   ]
-  },
-  {
-   "si": {
-    "slug": "hiver-canadien-comment-s-equiper-sans-se-ruiner"
-   },
-   "titre": "À emporter de France pour l'hiver",
-   "produits": [
-    "sous-vetement-merinos",
-    "chaussettes-merinos",
-    "crampons"
-   ]
-  },
-  {
-   "si": {
-    "slug": "travailler-dans-une-station-de-ski-au-canada-whistler-banff"
-   },
-   "titre": "À emporter pour la saison",
-   "produits": [
-    "sous-vetement-merinos",
-    "chaussettes-merinos",
-    "bouchons-oreilles"
-   ]
-  },
-  {
-   "si": {
-    "slug": "checklist-pvt-les-30-choses-a-faire-avant-de-partir"
-   },
-   "titre": "De quoi cocher quelques lignes",
-   "produits": [
-    "wise",
-    "airalo",
-    "pese-bagage"
-   ]
-  },
-  {
-   "si": {
-    "slug": "road-trip-dans-l-ouest-canadien-rocheuses-banff-et-jasper"
-   },
-   "titre": "À prévoir pour la route",
-   "produits": [
-    "lampe-frontale",
-    "gourde-filtrante",
-    "getyourguide"
-   ]
-  },
-  {
-   "si": {
-    "slug": "88-jours-pvt-australie-specified-work"
-   },
-   "titre": "Utile en ferme et en dortoir",
-   "produits": [
-    "lampe-frontale",
-    "bouchons-oreilles",
-    "gourde-filtrante"
-   ]
-  },
-  {
-   "si": {
-    "slug": "preuve-de-fonds-pvt-combien-et-quel-justificatif-pays-par-pays"
-   },
-   "titre": "Déplacer votre argent à l'étranger",
-   "produits": [
-    "wise",
-    "revolut"
-   ]
-  },
-  {
-   "si": {
-    "slug": "pas-de-pvt-aux-etats-unis-les-alternatives-pour-partir-travailler"
-   },
-   "titre": "",
-   "produits": []
-  },
-  {
-   "si": {
-    "categorie": "budget"
-   },
-   "titre": "Déplacer votre argent à l'étranger",
-   "produits": [
-    "wise",
-    "revolut"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "vols"
-   },
-   "titre": "Avant de réserver",
-   "produits": [
-    "skyscanner",
-    "kayak",
-    "pese-bagage"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "hébergement"
-   },
-   "titre": "Pour vos premières nuits",
-   "produits": [
-    "hostelworld",
-    "booking"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "activités"
-   },
-   "titre": "À prévoir",
-   "produits": [
-    "getyourguide",
-    "lampe-frontale",
-    "gourde-filtrante"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "vie-pratique"
-   },
-   "titre": "Utile dès la première semaine",
-   "produits": [
-    "airalo",
-    "wise",
-    "hostelworld"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "visa",
-    "pays": "australie"
-   },
-   "titre": "À prévoir avant le départ",
-   "produits": [
-    "avi-working-holiday",
-    "airalo",
-    "adaptateur-type-i"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "visa",
-    "pays": "nouvelle-zélande"
-   },
-   "titre": "À prévoir avant le départ",
-   "produits": [
-    "avi-working-holiday",
-    "airalo",
-    "adaptateur-type-i"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "visa",
-    "pays": "corée-du-sud"
-   },
-   "titre": "À prévoir avant le départ",
-   "produits": [
-    "avi-working-holiday",
-    "airalo",
-    "wise"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "visa",
-    "pays": "canada"
-   },
-   "titre": "À prévoir avant le départ",
-   "produits": [
-    "chapka-working-holiday",
-    "airalo",
-    "adaptateur-type-a-b"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "visa",
-    "pays": "japon"
-   },
-   "titre": "À prévoir avant le départ",
-   "produits": [
-    "avi-working-holiday",
-    "airalo",
-    "adaptateur-type-a-b"
-   ]
-  },
-  {
-   "si": {
-    "categorie": "visa"
-   },
-   "titre": "À prévoir avant le départ",
-   "produits": [
-    "avi-working-holiday",
-    "airalo",
-    "adaptateur-universel"
-   ]
-  }
- ],
- "produits": [
-  {
-   "slug": "avi-working-holiday",
-   "rayon": "assurance",
-   "nom": "AVI Working Holiday",
-   "marchand": "AVI International",
-   "pays": [],
-   "accroche": "Le tarif d'entrée le plus bas des quatre.",
-   "colonnes": {
-    "prix": "396 €",
-    "plafond": "1 000 000 €",
-    "canada": "Oui, jusqu'à 24 mois",
-    "noter": "Travail manuel couvert, selon conditions"
-   },
-   "url": "https://www.avi-international.com/assurance-voyage/assurance-working-holiday-pvt",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "acs-globe-pvt",
-   "rayon": "assurance",
-   "nom": "Globe PVT",
-   "marchand": "ACS",
-   "pays": [],
-   "accroche": "Frais médicaux illimités dans le pays du PVT.",
-   "colonnes": {
-    "prix": "428,40 €",
-    "plafond": "Illimités dans le pays du PVT",
-    "canada": "Formule dédiée, Globe PVT / EIC",
-    "noter": "150 000 € pendant vos séjours dans d'autres pays"
-   },
-   "url": "https://www.acs-ami.com/fr/assurance-voyage/globe-pvt-vacances-travail/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "chapka-working-holiday",
-   "rayon": "assurance",
-   "nom": "Cap Working Holiday",
-   "marchand": "Chapka",
-   "pays": [],
-   "accroche": "Frais médicaux illimités, sans franchise.",
-   "colonnes": {
-    "prix": "456 €",
-    "plafond": "Illimités, sans franchise",
-    "canada": "Oui, jusqu'à 24 mois",
-    "noter": "Bagages couverts jusqu'à 2 000 €"
-   },
-   "url": "https://www.chapkadirect.fr/index.php?action=produit&id=927",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "april-mytravel-cover",
-   "rayon": "assurance",
-   "nom": "MyTravel Cover",
-   "marchand": "APRIL",
-   "pays": [],
-   "accroche": "Deux formules : urgences seules ou soins courants.",
-   "colonnes": {
-    "prix": "Dès 480 €",
-    "plafond": "250 000 € ou 500 000 €",
-    "canada": "Oui, jusqu'à 24 mois",
-    "noter": "Formule Comfort dès 660 €, soins courants inclus"
-   },
-   "url": "https://www.april-international.com/fr/assurance-sejour-a-l-etranger/mytravel-cover-pvt",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "wise",
-   "rayon": "argent",
-   "nom": "Wise",
-   "marchand": "Wise",
-   "pays": [],
-   "accroche": "Un compte en plusieurs devises, frais affichés avant chaque virement.",
-   "faits": [
-    "Pour transférer vos économies",
-    "Se vérifie avec une pièce d'identité"
-   ],
-   "url": "https://wise.com/fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "revolut",
-   "rayon": "argent",
-   "nom": "Revolut",
-   "marchand": "Revolut",
-   "pays": [],
-   "accroche": "Une carte pour payer à l'étranger depuis votre téléphone.",
-   "faits": [
-    "Formule de base sans abonnement",
-    "Lisez les plafonds de change et de retrait"
-   ],
-   "url": "https://www.revolut.com/fr-FR/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "airalo",
-   "rayon": "esim",
-   "nom": "Airalo",
-   "marchand": "Airalo",
-   "pays": [],
-   "accroche": "Des forfaits au volume, pays par pays ou par région.",
-   "faits": [
-    "Pour les premiers jours",
-    "Vérifiez que votre téléphone lit l'eSIM"
-   ],
-   "url": "https://www.airalo.com/fr",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "holafly",
-   "rayon": "esim",
-   "nom": "Holafly",
-   "marchand": "Holafly",
-   "pays": [],
-   "accroche": "Des données illimitées, facturées à la durée.",
-   "faits": [
-    "Pour un usage intensif",
-    "Regardez la règle du partage de connexion"
-   ],
-   "url": "https://esim.holafly.com/fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "skyscanner",
-   "rayon": "vols",
-   "nom": "Skyscanner",
-   "marchand": "Skyscanner",
-   "pays": [],
-   "accroche": "Pour voir les mois et les villes de départ les moins chers.",
-   "faits": [
-    "Alertes de prix",
-    "Comparez bagage inclus"
-   ],
-   "url": "https://www.skyscanner.fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "kayak",
-   "rayon": "vols",
-   "nom": "Kayak",
-   "marchand": "Kayak",
-   "pays": [],
-   "accroche": "Pour filtrer par escale, bagage et durée.",
-   "faits": [
-    "Alertes de prix",
-    "Regardez qui vend le billet"
-   ],
-   "url": "https://www.kayak.fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "hostelworld",
-   "rayon": "logement",
-   "nom": "Hostelworld",
-   "marchand": "Hostelworld",
-   "pays": [],
-   "accroche": "Les auberges, avec les avis des voyageurs.",
-   "faits": [
-    "Pour rencontrer du monde",
-    "Regardez la durée maximale de séjour"
-   ],
-   "url": "https://www.hostelworld.com/fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "booking",
-   "rayon": "logement",
-   "nom": "Booking",
-   "marchand": "Booking",
-   "pays": [],
-   "accroche": "Hôtels et appartements, souvent annulables.",
-   "faits": [
-    "Filtre « annulation gratuite »",
-    "Utile si votre date d'arrivée bouge"
-   ],
-   "url": "https://www.booking.com/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "getyourguide",
-   "rayon": "sur-place",
-   "nom": "GetYourGuide",
-   "marchand": "GetYourGuide",
-   "pays": [],
-   "accroche": "Visites et excursions à réserver en ligne.",
-   "faits": [
-    "Lisez les conditions d'annulation"
-   ],
-   "url": "https://www.getyourguide.com/fr-fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "workaway",
-   "rayon": "sur-place",
-   "nom": "Workaway",
-   "marchand": "Workaway",
-   "pays": [],
-   "accroche": "Le gîte et le couvert contre quelques heures d'aide.",
-   "faits": [
-    "Adhésion annuelle payante",
-    "Lisez les avis laissés sur l'hôte"
-   ],
-   "url": "https://www.workaway.info/fr/",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "sac-cabine-40l",
-   "rayon": "bagages",
-   "nom": "Sac à dos cabine 40 L",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Osprey Farpoint 40 (Fairview 40 au féminin)",
-   "accroche": "Il s'ouvre comme une valise et se porte comme un sac de randonnée.",
-   "faits": [
-    "55 × 35 × 23 cm, 1,48 kg",
-    "Trop épais pour Ryanair (20 cm)"
-   ],
-   "recherche": "Osprey Farpoint 40",
-   "dessin": "sac",
-   "vedette": true,
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "sac-55l",
-   "rayon": "bagages",
-   "nom": "Sac 55 L deux en un",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Osprey Farpoint 55 (Fairview 55 au féminin)",
-   "accroche": "Un grand sac pour la soute et un petit de 15 L à garder avec vous.",
-   "faits": [
-    "Petit sac détachable",
-    "Le grand part en soute"
-   ],
-   "recherche": "Osprey Farpoint 55",
-   "dessin": "sac55",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "pochettes-rangement",
-   "rayon": "bagages",
-   "nom": "Pochettes de rangement",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Eagle Creek Pack-It",
-   "accroche": "Vous retrouvez vos affaires sans vider le sac dans le dortoir.",
-   "faits": [
-    "Prenez plusieurs tailles",
-    "Une pochette pour le linge sale"
-   ],
-   "recherche": "Eagle Creek Pack-It cubes",
-   "dessin": "pochettes",
-   "vedette": true,
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "pese-bagage",
-   "rayon": "bagages",
-   "nom": "Pèse-bagage",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Modèle à crochet ou à sangle",
-   "accroche": "Il évite le supplément au comptoir, à l'aller comme au retour.",
-   "faits": [
-    "Portée d'au moins 40 kg",
-    "Pile facile à remplacer"
-   ],
-   "recherche": "pèse bagage électronique portable 50 kg",
-   "dessin": "pese",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "cadenas-tsa",
-   "rayon": "bagages",
-   "nom": "Cadenas TSA à code",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Modèle à câble",
-   "accroche": "Pour les casiers d'auberge et la soute.",
-   "faits": [
-    "Logo TSA : ouvrable par la douane américaine",
-    "Un câble souple passe partout"
-   ],
-   "recherche": "cadenas TSA câble à code",
-   "dessin": "cadenas",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "pochette-documents",
-   "rayon": "bagages",
-   "nom": "Pochette à documents",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Format passeport, étanche",
-   "accroche": "Passeport, lettre de visa et attestation d'assurance au même endroit.",
-   "faits": [
-    "Gardez aussi une copie en ligne"
-   ],
-   "recherche": "pochette documents voyage passeport étanche",
-   "dessin": "documents",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "adaptateur-universel",
-   "rayon": "electricite",
-   "nom": "Adaptateur universel",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Skross World Adapter MUV USB",
-   "accroche": "Un seul adaptateur si vous passez par plusieurs pays.",
-   "faits": [
-    "Pour appareils sans prise de terre",
-    "Change la fiche, pas la tension"
-   ],
-   "recherche": "Skross World Adapter MUV USB",
-   "dessin": "adaptateur",
-   "sauf": [
-    "corée-du-sud"
-   ],
-   "vedette": true,
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "adaptateur-type-i",
-   "rayon": "electricite",
-   "nom": "Adaptateur type I",
-   "marchand": "Amazon",
-   "pays": [
-    "australie",
-    "nouvelle-zélande",
-    "argentine"
-   ],
-   "modele": "Australie, Nouvelle-Zélande, Argentine",
-   "accroche": "Plus petit et plus solide qu'un universel si vous restez dans un seul pays.",
-   "faits": [
-    "Prenez un modèle avec terre pour l'ordinateur"
-   ],
-   "recherche": "adaptateur prise France vers Australie Nouvelle-Zélande type I terre",
-   "dessin": "priseI",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "adaptateur-type-a-b",
-   "rayon": "electricite",
-   "nom": "Adaptateur type A / B",
-   "marchand": "Amazon",
-   "pays": [
-    "canada",
-    "japon",
-    "taïwan",
-    "mexique",
-    "colombie",
-    "équateur",
-    "pérou"
-   ],
-   "modele": "Canada, Japon, Taïwan, Mexique, Colombie",
-   "accroche": "La fiche à lames plates d'Amérique du Nord et du Japon.",
-   "faits": [
-    "Au Japon, prenez deux broches (type A)",
-    "Chargeurs marqués « 100-240 V »"
-   ],
-   "recherche": "adaptateur prise France vers Canada Etats-Unis Japon type A B",
-   "dessin": "priseAB",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "batterie-externe",
-   "rayon": "electricite",
-   "nom": "Batterie externe",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Anker, 20 000 mAh, USB-C",
-   "accroche": "Pour les longues journées de trajet et de recherche.",
-   "faits": [
-    "Environ 74 Wh, sous la limite de 100 Wh",
-    "En cabine seulement, jamais en soute"
-   ],
-   "recherche": "Anker batterie externe 20000mAh USB C",
-   "dessin": "batterie",
-   "vedette": true,
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "multiprise-voyage",
-   "rayon": "electricite",
-   "nom": "Petite multiprise française",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "3 prises, câble court",
-   "accroche": "Branchée sur un seul adaptateur, elle charge tous vos appareils.",
-   "faits": [
-    "Pour les chargeurs, pas pour un sèche-cheveux"
-   ],
-   "recherche": "multiprise compacte voyage 3 prises USB",
-   "dessin": "multiprise",
-   "sauf": [
-    "corée-du-sud"
-   ],
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "lampe-frontale",
-   "rayon": "electricite",
-   "nom": "Lampe frontale",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Petzl Tikkina, 300 lumens",
-   "accroche": "Pour le dortoir la nuit, la ferme à l'aube et le camping.",
-   "faits": [
-    "92 g",
-    "Piles AAA ou batterie Core en option"
-   ],
-   "recherche": "Petzl Tikkina",
-   "dessin": "frontale",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "bouchons-oreilles",
-   "rayon": "auberge",
-   "nom": "Bouchons d'oreilles",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Loop Quiet 2",
-   "accroche": "Le premier achat à faire avant un mois de dortoir.",
-   "faits": [
-    "24 dB annoncés (SNR)",
-    "Silicone réutilisable, quatre tailles"
-   ],
-   "recherche": "Loop Quiet 2",
-   "dessin": "bouchons",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "serviette-microfibre",
-   "rayon": "auberge",
-   "nom": "Serviette microfibre",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Grande taille, avec pochette",
-   "accroche": "Légère, elle sèche vite et tient dans une poche du sac.",
-   "faits": [
-    "Au moins 120 × 60 cm",
-    "Une boucle pour la suspendre"
-   ],
-   "recherche": "serviette microfibre voyage grande taille",
-   "dessin": "serviette",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "drap-de-sac",
-   "rayon": "auberge",
-   "nom": "Drap de sac",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Soie ou coton",
-   "accroche": "Une couche propre à vous, en auberge comme en van.",
-   "faits": [
-    "La soie est plus légère, le coton moins cher"
-   ],
-   "recherche": "drap de sac soie voyage auberge",
-   "dessin": "drap",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "trousse-secours",
-   "rayon": "sante-froid",
-   "nom": "Trousse de secours",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "Compacte, à compléter",
-   "accroche": "L'essentiel pour les ampoules, coupures et petits bobos.",
-   "faits": [
-    "Ajoutez vos traitements et leurs ordonnances"
-   ],
-   "recherche": "trousse premiers secours voyage compacte",
-   "dessin": "trousse",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "gourde-filtrante",
-   "rayon": "sante-froid",
-   "nom": "Gourde filtrante",
-   "marchand": "Amazon",
-   "pays": [],
-   "modele": "LifeStraw Go",
-   "accroche": "Pour boire au ruisseau ou au robinet quand vous doutez de l'eau.",
-   "faits": [
-    "Bactéries, parasites et microplastiques",
-    "Pas prévue contre les virus"
-   ],
-   "recherche": "LifeStraw Go gourde filtrante",
-   "dessin": "gourde",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "sous-vetement-merinos",
-   "rayon": "sante-froid",
-   "nom": "Première couche en mérinos",
-   "marchand": "Amazon",
-   "pays": [
-    "canada",
-    "japon",
-    "corée-du-sud",
-    "nouvelle-zélande",
-    "chili",
-    "argentine"
-   ],
-   "modele": "Haut et collant thermiques",
-   "accroche": "À emporter de France : le manteau et les bottes s'achètent sur place.",
-   "faits": [
-    "Laine mérinos ou synthétique, jamais de coton"
-   ],
-   "recherche": "sous-vêtement thermique laine mérinos haut collant",
-   "dessin": "thermique",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "chaussettes-merinos",
-   "rayon": "sante-froid",
-   "nom": "Chaussettes en mérinos",
-   "marchand": "Amazon",
-   "pays": [
-    "canada",
-    "japon",
-    "corée-du-sud",
-    "nouvelle-zélande",
-    "chili",
-    "argentine"
-   ],
-   "modele": "Lot de plusieurs paires",
-   "accroche": "Elles gardent les pieds au chaud et sentent moins vite.",
-   "faits": [
-    "Essayez vos bottes avec"
-   ],
-   "recherche": "chaussettes laine mérinos chaudes lot",
-   "dessin": "chaussettes",
-   "lienAffilie": "",
-   "offre": null
-  },
-  {
-   "slug": "crampons",
-   "rayon": "sante-froid",
-   "nom": "Crampons antidérapants",
-   "marchand": "Amazon",
-   "pays": [
-    "canada",
-    "japon",
-    "corée-du-sud"
-   ],
-   "modele": "À enfiler sur vos chaussures",
-   "accroche": "Pour les trottoirs gelés, quand vos semelles ne suffisent plus.",
-   "faits": [
-    "Choisissez selon votre pointure",
-    "À retirer à l'intérieur"
-   ],
-   "recherche": "crampons antidérapants chaussures neige glace ville",
-   "dessin": "crampons",
-   "lienAffilie": "",
-   "offre": null
-  }
- ]
 }
