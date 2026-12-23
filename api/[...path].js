@@ -62,7 +62,7 @@ async function blobGet(pathname, { fresh = true } = {}) {
   if (!fresh && memo && Date.now() - memo.t < MEMO_PUBLIC_MS) return memo.txt;
   try {
     const r = await blob().get(pathname, { access: 'private', token: tk, useCache: !fresh });
-    if (!r) return null; // le fichier n'existe pas
+    if (!r) { if (!fresh) blobMemo.set(pathname, { txt: null, t: Date.now() }); return null; } // le fichier n'existe pas
     const txt = await new Response(r.stream).text();
     blobMemo.set(pathname, { txt, t: Date.now() });
     return txt;
@@ -274,6 +274,15 @@ function readBody(req, max = 12000) {
 }
 
 const { renderBlogPost, renderBlogIndex, renderActualitesIndex, renderNotFound } = require('./blog-render.js');
+const boutique = require('./boutique.js');
+
+// Catalogue public : la base du dépôt + les réglages de l'admin. Stockage illisible = base seule, jamais de panne.
+async function chargerBoutique() {
+  let reglages = null;
+  try { reglages = await lireDonnees('data/boutique.json', null, { fresh: false }); }
+  catch (e) { console.error('[boutique] réglages illisibles, catalogue de base utilisé :', e.message); }
+  return boutique.fusionner(boutique.catalogueDeBase(), reglages);
+}
 
 async function lireArticles(opts) {
   const data = await lireDonnees('data/blog-posts.json', { posts: [] }, opts);
@@ -562,6 +571,19 @@ module.exports = async function handler(req, res) {
       } catch(e) { return json(res, 500, { error: e.message }); }
     }
 
+    // Boutique : catalogue complet et réglages (liens affiliés, offres, produits ajoutés)
+    if (p === '/api/admin/boutique' && (method === 'GET' || method === 'POST')) {
+      if (!verifyToken(adminToken(req))) return json(res, 401, { error: 'Non autorisé.' });
+      const base = boutique.catalogueDeBase();
+      try {
+        if (method === 'POST') await ecrireDonnees('data/boutique.json', boutique.nettoyerReglages(await readBody(req, 400000), base));
+        const reglages = (await lireDonnees('data/boutique.json', null)) || { amazonTag: '', liens: {}, produits: [] };
+        const cat = boutique.fusionner(base, reglages, { tout: true });
+        return json(res, 200, { reglages, rayons: cat.rayons.map(r => ({ id: r.id, titre: r.titre, type: r.type })), amazonActif: !!cat.amazonTag,
+          produits: cat.produits.map(x => ({ slug: x.slug, rayon: x.rayon, nom: x.nom, marchand: x.marchand, amazon: !x.lienAffilie && !x.url, masque: !!x.masque, offre: x.offre || null, offreActive: !!boutique.offreValable(x.offre), ...boutique.lienDe(x, cat) })) });
+      } catch (e) { return json(res, method === 'POST' ? 400 : 500, { error: e.message }); }
+    }
+
     // GET /api/admin/images
     if (method === 'GET' && p === '/api/admin/images') {
       if (!verifyToken(adminToken(req))) return json(res, 401, { error: 'Non autorisé.' });
@@ -640,6 +662,20 @@ module.exports = async function handler(req, res) {
       } catch (e) { return json(res, 500, { error: e.message }); }
     }
 
+    // GET /boutique (via réécriture) — catalogue ; ?pays= trie dès le premier affichage
+    if (method === 'GET' && p === '/api/boutique') {
+      const cat = await chargerBoutique();
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      return res.end(boutique.renderBoutique(cat, req.headers.host || 'pvt-explorer.fr', { pays: url.searchParams.get('pays') || '' }));
+    }
+
+    // GET /go/:slug (via réécriture) — redirection vers le marchand, uniquement vers les adresses du catalogue
+    if (method === 'GET' && p.startsWith('/api/go/')) {
+      const cible = boutique.cibleGo(p.slice(8).slice(0, 60), url.searchParams.get('q') || '', await chargerBoutique());
+      res.writeHead(302, { Location: cible || '/boutique', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+      return res.end();
+    }
+
     // GET /actualites (via réécriture) — actualités rangées par pays ; ?pays= filtre au premier affichage
     if (method === 'GET' && p === '/api/actualites') {
       try {
@@ -701,7 +737,7 @@ module.exports = async function handler(req, res) {
           const host = req.headers.host || 'pvt-explorer.vercel.app';
           const published = (data.posts || []).filter(x => estVisible(x));
           const publishedSlugs = new Set(published.map(x => x.slug));
-          return res.end(renderBlogPost(post, host, { publishedSlugs, relatedPool: published }));
+          return res.end(renderBlogPost(post, host, { publishedSlugs, relatedPool: published, boutique: await chargerBoutique() }));
         }
         return json(res, 200, post);
       } catch (e) { return json(res, 500, { error: e.message }); }
@@ -749,6 +785,7 @@ module.exports = async function handler(req, res) {
         `- [Accueil : comparatif des 15 destinations PVT](${host}/): âge limite, durée, budget et accès de chaque PVT ouvert aux Français\n` +
         `- [Trouver mon PVT](${host}/trouver-mon-pvt): questionnaire qui recommande une destination selon l'âge, le budget et les envies\n` +
         `- [Tous les guides](${host}/nos-astuces): index des guides par pays et par thème\n` +
+        `- [Boutique du départ](${host}/boutique): assurances PVT comparées, eSIM, banque, vols, équipement et prises électriques par pays\n` +
         `- [Actualités PVT](${host}/actualites): ouvertures, quotas, tirages et changements de règles\n` +
         `- [À propos](${host}/a-propos): qui écrit le site et comment les informations sont vérifiées\n`;
       for (const cat of Object.keys(parCat)) {
@@ -786,6 +823,7 @@ module.exports = async function handler(req, res) {
         const staticUrls = [
           { loc: `${host}/`, changefreq: 'weekly', priority: '1.0', lastmod: newest },
           { loc: `${host}/nos-astuces`, changefreq: 'weekly', priority: '0.8', lastmod: newest },
+          { loc: `${host}/boutique`, changefreq: 'weekly', priority: '0.8', lastmod: boutique.catalogueDeBase().maj },
           { loc: `${host}/actualites`, changefreq: 'daily', priority: '0.8', lastmod: newest },
           { loc: `${host}/trouver-mon-pvt`, changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-23' },
           { loc: `${host}/a-propos`, changefreq: 'yearly', priority: '0.4', lastmod: '2026-11-23' },
@@ -918,7 +956,7 @@ module.exports = async function handler(req, res) {
         stockage: blobToken() ? 'blob' : (LOCAL_STORE ? 'local' : 'aucun'),
         emails: !!env.RESEND_API_KEY, emailAdmin: !!env.ADMIN_EMAIL,
         newsletter: !!(env.BREVO_API_KEY && env.BREVO_LIST_ID && env.BREVO_DOI_TEMPLATE_ID && env.BREVO_REDIRECT_URL),
-        assistant: !!env.ANTHROPIC_API_KEY, amazon: !!env.AMAZON_PARTNER_TAG,
+        assistant: !!env.ANTHROPIC_API_KEY, amazon: !!(await chargerBoutique()).amazonTag,
         partenaires: { flights: !!env.PARTNER_FLIGHTS_URL, stay: !!env.PARTNER_STAYS_URL, insurance: !!env.PARTNER_INSURANCE_URL, esim: !!env.PARTNER_ESIM_URL, activities: !!env.PARTNER_ACTIVITIES_URL, car: !!env.PARTNER_CAR_URL },
         session: { user: session.user, expire: session.exp }
       });
@@ -1011,7 +1049,7 @@ module.exports = async function handler(req, res) {
       const b = await readBody(req, 2500000);
       const post = { ...(b.post || {}), slug: String((b.post || {}).slug || 'apercu') };
       const published = await postsPublies();
-      const html = renderBlogPost(post, req.headers.host || 'pvt-explorer.fr', { publishedSlugs: new Set(published.map(x => x.slug)), relatedPool: published })
+      const html = renderBlogPost(post, req.headers.host || 'pvt-explorer.fr', { publishedSlugs: new Set(published.map(x => x.slug)), relatedPool: published, boutique: await chargerBoutique() })
         .replace('<head>', '<head>\n<meta name="robots" content="noindex,nofollow">');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(html);
@@ -1090,16 +1128,17 @@ module.exports = async function handler(req, res) {
     // Sauvegarde complète en un fichier
     if (method === 'GET' && p === '/api/admin/sauvegarde') {
       if (!session) return refus();
-      const [articles, actualites, redirections, liens, abonnes, messages, corbeille] = await Promise.all([
+      const [articles, actualites, redirections, liens, abonnes, messages, corbeille, reglagesBoutique] = await Promise.all([
         lireArticles(), lireDonnees('data/actualites.json', null), lireDonnees('data/redirections.json', { redirections: [] }),
         lireDonnees('data/affiliates.json', { affiliates: [] }), lireDonnees('data/newsletter-subscribers.json', { subscribers: [] }),
-        lireDonnees('data/contact-messages.json', { messages: [] }), lireDonnees('data/corbeille.json', { articles: [] })
+        lireDonnees('data/contact-messages.json', { messages: [] }), lireDonnees('data/corbeille.json', { articles: [] }),
+        lireDonnees('data/boutique.json', null)
       ]);
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
         'Content-Disposition': `attachment; filename="pvt-explorer-sauvegarde-${new Date().toISOString().slice(0, 10)}.json"`
       });
-      return res.end(JSON.stringify({ site: 'pvt-explorer.fr', exporteLe: new Date().toISOString(), articles, actualites: actualites || { actualites: actualitesDeDepart() }, redirections, liens, abonnes, messages, corbeille }, null, 1));
+      return res.end(JSON.stringify({ site: 'pvt-explorer.fr', exporteLe: new Date().toISOString(), articles, actualites: actualites || { actualites: actualitesDeDepart() }, redirections, liens, boutique: reglagesBoutique, abonnes, messages, corbeille }, null, 1));
     }
 
     return json(res, 404, { error: 'Route introuvable.' });

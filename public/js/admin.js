@@ -112,6 +112,7 @@
     abonnes: function () { return api('GET', '/api/admin/newsletter').then(function (d) { return d.subscribers || []; }); },
     images: function () { return api('GET', '/api/admin/images').then(function (d) { return d.images || []; }); },
     redirections: function () { return api('GET', '/api/admin/redirections').then(function (d) { return d.redirections || []; }); },
+    boutique: function () { return api('GET', '/api/admin/boutique'); },
     liens: function () { return api('GET', '/api/admin/affiliates').then(function (d) { return d.affiliates || []; }); },
     etat: function () { return api('GET', '/api/admin/etat'); },
     corbeille: function () { return api('GET', '/api/admin/corbeille').then(function (d) { return d.articles || []; }); }
@@ -1203,26 +1204,102 @@
   };
 
   // ---------------------------------------------------------------------------------------------
-  // Liens partenaires
+  // Boutique : un lien affilié ou une offre collés ici s'appliquent partout sur le site
   // ---------------------------------------------------------------------------------------------
   VUES.liens = async function () {
-    entete('Liens partenaires', '', '<button class="btn" type="button" id="lien-nouveau">' + icone('plus') + 'Ajouter un lien</button>');
-    var r = await Promise.all([donnees('liens', true), donnees('etat').catch(function () { return {}; })]);
-    var liens = r[0].slice(), etat = r[1] || {};
-    var GO = [['flights', 'Vols', 'PARTNER_FLIGHTS_URL'], ['stay', 'Logement', 'PARTNER_STAYS_URL'], ['insurance', 'Assurance', 'PARTNER_INSURANCE_URL'], ['esim', 'eSIM', 'PARTNER_ESIM_URL'], ['activities', 'Activités', 'PARTNER_ACTIVITIES_URL'], ['car', 'Location de voiture', 'PARTNER_CAR_URL'], ['amazon', 'Amazon (« Dans le sac »)', 'AMAZON_PARTNER_TAG']];
-    var dessiner = function () {
-      info(pluriel(liens.length, 'lien') + ' enregistré' + (liens.length > 1 ? 's' : ''));
-      vue.innerHTML = '<section class="panneau"><div class="panneau__tete"><h2 class="panneau__titre">Boutons du site (/go/…)</h2><span class="aide">Les boutons « Services à comparer » et « Dans le sac » passent par ces adresses. Sans lien partenaire configuré, ils mènent à une recherche générique, sans commission.</span></div>' +
-        '<div class="liste-wrap"><table class="liste"><thead><tr><th>Adresse</th><th>Service</th><th>État</th><th>Variable Vercel</th></tr></thead><tbody>' + GO.map(function (g) {
-          var ok = g[0] === 'amazon' ? etat.amazon : (etat.partenaires || {})[g[0]];
-          return '<tr><td class="data">/go/' + g[0] + '</td><td>' + g[1] + '</td><td>' + (ok ? tampon('enligne', 'Partenaire actif') : '<span class="stamp stamp--red" style="--rot:-2deg">Lien de secours</span>') + '</td><td class="data">' + g[2] + '</td></tr>';
-        }).join('') + '</tbody></table></div></section>' +
-        '<section class="panneau"><div class="panneau__tete"><h2 class="panneau__titre">Carnet de liens affiliés</h2><span class="aide">Vos liens de programmes partenaires, à copier dans les articles.</span></div><div class="liste-wrap">' +
+    entete('Boutique', '', '<a class="btn btn--doux" href="/boutique" target="_blank" rel="noopener">' + icone('oeil') + 'Voir la boutique</a><button class="btn" type="button" id="produit-nouveau">' + icone('plus') + 'Ajouter un produit</button>');
+    var r = await Promise.all([donnees('boutique', true), donnees('liens', true)]);
+    var B = r[0], liens = r[1].slice(), filtre = 'tous';
+    var R = function () { var x = B.reglages || {}; return { amazonTag: x.amazonTag || '', liens: Object.assign({}, x.liens), produits: (x.produits || []).slice() }; };
+    var ajoute = function (slug) { return (B.reglages.produits || []).filter(function (p) { return p.slug === slug; })[0]; };
+    var valeur = function (id) { return $('#' + id).value.trim(); };
+
+    function ligneProduit(p) {
+      var o = p.offre;
+      var etat = p.masque ? tampon('masque', 'Masqué') : p.affilie ? tampon('enligne', 'Affilié') : '<span class="stamp stamp--ink" style="--rot:-2deg">Lien simple</span>';
+      return '<tr><td><strong>' + esc(p.nom) + '</strong><span class="liste__sous" style="font-family:var(--font);font-size:.84rem">' + esc(p.marchand) + '</span></td><td>' + etat + '</td>' +
+        '<td>' + (o ? esc(o.avantage || 'Code ' + o.code) + '<span class="liste__sous" style="font-family:var(--font);font-size:.84rem">' + (p.offreActive ? (o.fin ? 'Jusqu’au ' + dateFr(o.fin) : 'Sans date de fin') : 'Terminée : plus affichée') + '</span>' : '—') + '</td>' +
+        '<td><div class="liste__actions"><a class="icone" href="' + esc(p.cible) + '" target="_blank" rel="noopener" title="Tester le lien">' + icone('externe') + '<span class="visually-hidden">Tester le lien de ' + esc(p.nom) + '</span></a><button class="icone" type="button" data-produit="' + esc(p.slug) + '" title="Modifier">' + icone('crayon') + '<span class="visually-hidden">Modifier ' + esc(p.nom) + '</span></button></div></td></tr>';
+    }
+    function dessiner() {
+      var affilies = B.produits.filter(function (p) { return p.affilie; }).length;
+      info(affilies + ' lien' + (affilies > 1 ? 's' : '') + ' affilié' + (affilies > 1 ? 's' : '') + ' sur ' + B.produits.length + ' produits');
+      var garde = { tous: function () { return true; }, simples: function (p) { return !p.affilie && !p.masque; }, offres: function (p) { return !!p.offre; } }[filtre];
+      var rayons = B.rayons.map(function (ra) { return [ra, B.produits.filter(function (p) { return p.rayon === ra.id && garde(p); })]; }).filter(function (x) { return x[1].length; });
+      vue.innerHTML =
+        '<section class="panneau"><div class="panneau__tete"><h2 class="panneau__titre">Amazon Partenaires</h2><span class="aide">Un seul identifiant pour tous les produits Amazon de la boutique et des articles.</span></div><form class="panneau__corps" id="f-tag"><div class="field"><label class="label" for="b-tag">Identifiant de suivi</label><input id="b-tag" value="' + esc(B.reglages.amazonTag) + '" placeholder="monsite-21" autocomplete="off" spellcheck="false" style="max-width:320px"></div><div><button class="btn" type="submit">Enregistrer</button></div></form></section>' +
+        '<section class="panneau"><div class="panneau__tete"><h2 class="panneau__titre">Produits</h2><label class="aide">Afficher <select id="b-filtre">' + [['tous', 'tous les produits'], ['simples', 'ceux sans lien affilié'], ['offres', 'ceux avec une offre']].map(function (f) { return '<option value="' + f[0] + '"' + (filtre === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') + '</select></label></div>' +
+          (rayons.length ? '<div class="liste-wrap"><table class="liste"><thead><tr><th>Produit</th><th>Lien</th><th>Offre</th><th><span class="visually-hidden">Actions</span></th></tr></thead>' + rayons.map(function (x) {
+            return '<tbody><tr><th colspan="4" scope="rowgroup" style="background:var(--paper-lo)">' + esc(x[0].titre) + '</th></tr>' + x[1].map(ligneProduit).join('') + '</tbody>';
+          }).join('') + '</table></div>' : '<p class="panneau__vide">Aucun produit dans cette sélection.</p>') + '</section>' +
+        '<section class="panneau"><div class="panneau__tete"><h2 class="panneau__titre">Carnet de liens</h2><button class="btn btn--doux" type="button" id="lien-nouveau">' + icone('plus') + 'Ajouter un lien</button></div><p class="aide" style="padding:0 1.25rem">Vos autres liens partenaires, à copier dans les articles. Ils n’apparaissent pas dans la boutique.</p><div class="liste-wrap">' +
         (liens.length ? '<table class="liste"><thead><tr><th>Nom</th><th>Catégorie</th><th>Adresse</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody>' + liens.map(function (l, i) {
           return '<tr><td><strong>' + esc(l.name) + '</strong>' + (l.notes ? '<span class="liste__sous">' + esc(l.notes) + '</span>' : '') + '</td><td>' + esc(l.category || '—') + '</td><td class="data" style="max-width:280px;overflow:hidden;text-overflow:ellipsis">' + esc(l.url) + '</td>' +
             '<td><div class="liste__actions"><button class="icone" type="button" data-copier-lien="' + i + '" title="Copier">' + icone('copier') + '<span class="visually-hidden">Copier le lien ' + esc(l.name) + '</span></button><button class="icone" type="button" data-modifier-lien="' + i + '" title="Modifier">' + icone('crayon') + '<span class="visually-hidden">Modifier</span></button><button class="icone icone--danger" type="button" data-suppr-lien="' + i + '" title="Supprimer">' + icone('poubelle') + '<span class="visually-hidden">Supprimer</span></button></div></td></tr>';
         }).join('') + '</tbody></table>' : '<p class="panneau__vide">Aucun lien enregistré.</p>') + '</div></section>';
-    };
+    }
+    async function enregistrer(reglages, msg) {
+      B = await api('POST', '/api/admin/boutique', reglages);
+      S.cache.boutique = B;
+      toast(msg);
+      dessiner();
+    }
+    // La fenêtre reste ouverte si le serveur refuse : rien de ce qui a été saisi n'est perdu
+    async function envoyer(form, reglages, msg) {
+      var b = $('[type=submit]', form);
+      b.disabled = true;
+      try { await enregistrer(reglages, msg); fermerFenetre(); }
+      catch (e) { var z = $('[data-erreur]', form); if (z) { z.textContent = e.message; z.hidden = false; z.focus(); } else toast(e.message, 'alerte'); }
+      finally { b.disabled = false; }
+    }
+    function fenetreProduit(slug) {
+      var p = B.produits.filter(function (x) { return x.slug === slug; })[0], l = (B.reglages.liens || {})[slug] || {}, o = l.offre || {};
+      var corps = ouvrirFenetre(p.nom, '<form class="fenetre__corps" style="padding:0" id="f-produit" novalidate>' +
+        '<div class="avis avis--alerte" data-erreur tabindex="-1" role="alert" hidden></div>' +
+        '<div class="field"><label class="label" for="p-lien">Lien affilié</label><input id="p-lien" type="url" value="' + esc(l.lienAffilie) + '" placeholder="https://…"><span class="aide">Celui du programme de ' + esc(p.marchand) + '. Il remplace le lien actuel partout sur le site, avec la mention « Lien affilié ».</span></div>' +
+        (p.marchand === 'Amazon' ? '<div class="field"><label class="label" for="p-asin">Référence Amazon (ASIN)</label><input id="p-asin" value="' + esc(l.asin) + '" placeholder="B0XXXXXXXX" maxlength="10" autocomplete="off" spellcheck="false"><span class="aide">Dans l’adresse de la fiche Amazon, après /dp/. Le bouton ouvre alors la fiche exacte, pas une recherche.</span></div>' : '') +
+        '<div class="field"><label class="label" for="p-avantage">Avantage négocié</label><input id="p-avantage" value="' + esc(o.avantage) + '" maxlength="80" placeholder="10 % de réduction"></div>' +
+        '<div class="field"><label class="label" for="p-code">Code promo</label><input id="p-code" value="' + esc(o.code) + '" maxlength="40" autocomplete="off" spellcheck="false"></div>' +
+        '<div class="field"><label class="label" for="p-conditions">Conditions</label><input id="p-conditions" value="' + esc(o.conditions) + '" maxlength="160" placeholder="Pour un premier achat"></div>' +
+        '<div class="field"><label class="label" for="p-fin">Dernier jour de l’offre</label><input id="p-fin" type="date" value="' + esc(o.fin) + '"><span class="aide">L’offre disparaît du site le lendemain. Sans date, elle reste affichée.</span></div>' +
+        '<label><input id="p-masque" type="checkbox"' + (l.masque ? ' checked' : '') + '> Masquer ce produit</label>' +
+        '<div class="fenetre__pied">' + (ajoute(slug) ? '<button class="btn btn--danger" type="button" data-retirer>Supprimer</button>' : '') + '<button class="btn btn--doux" type="button" data-fermer>Annuler</button><button class="btn" type="submit">Enregistrer</button></div></form>');
+      $('#p-lien').focus();
+      $('#f-produit', corps).addEventListener('submit', function (e) {
+        e.preventDefault();
+        var g = R();
+        g.liens[slug] = { lienAffilie: valeur('p-lien'), asin: $('#p-asin') ? valeur('p-asin').toUpperCase() : '', masque: $('#p-masque').checked,
+          offre: { avantage: valeur('p-avantage'), code: valeur('p-code'), conditions: valeur('p-conditions'), fin: valeur('p-fin') } };
+        envoyer(this, g, 'Produit enregistré.');
+      });
+      var ret = $('[data-retirer]', corps);
+      if (ret) ret.addEventListener('click', async function () {
+        if (!(await demander('Supprimer ce produit ?', esc(p.nom) + ' sera retiré de la boutique.', 'Supprimer', true))) return;
+        var g = R();
+        g.produits = g.produits.filter(function (x) { return x.slug !== slug; });
+        delete g.liens[slug];
+        try { await enregistrer(g, 'Produit supprimé.'); } catch (e) { toast(e.message, 'alerte'); }
+      });
+    }
+    function fenetreNouveau() {
+      var corps = ouvrirFenetre('Ajouter un produit', '<form class="fenetre__corps" style="padding:0" id="f-nouveau" novalidate>' +
+        '<div class="avis avis--alerte" data-erreur tabindex="-1" role="alert" hidden></div>' +
+        '<div class="field"><label class="label" for="n-nom">Nom</label><input id="n-nom" maxlength="80" placeholder="Gourde isotherme"></div>' +
+        '<div class="field"><label class="label" for="n-rayon">Rayon</label><select id="n-rayon">' + B.rayons.filter(function (x) { return x.type !== 'comparatif'; }).map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.titre) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label class="label" for="n-modele">Marque et modèle</label><input id="n-modele" maxlength="120"></div>' +
+        '<div class="field"><label class="label" for="n-marchand">Marchand</label><input id="n-marchand" value="Amazon" maxlength="60"></div>' +
+        '<div class="field"><label class="label" for="n-url">Adresse chez le marchand</label><input id="n-url" type="url" placeholder="https://…"><span class="aide">Laissez vide pour Amazon : le bouton cherchera la marque et le modèle.</span></div>' +
+        '<div class="field"><label class="label" for="n-accroche">À quoi il sert</label><input id="n-accroche" maxlength="220"></div>' +
+        '<div class="field"><label class="label" for="n-faits">Points à retenir</label><textarea id="n-faits" placeholder="Un par ligne, quatre au plus"></textarea></div>' +
+        '<div class="fenetre__pied"><button class="btn btn--doux" type="button" data-fermer>Annuler</button><button class="btn" type="submit">Ajouter</button></div></form>');
+      $('#n-nom').focus();
+      $('#f-nouveau', corps).addEventListener('submit', function (e) {
+        e.preventDefault();
+        var g = R();
+        g.produits.push({ nom: valeur('n-nom'), rayon: $('#n-rayon').value, modele: valeur('n-modele'), marchand: valeur('n-marchand'), url: valeur('n-url'), recherche: valeur('n-modele') || valeur('n-nom'), accroche: valeur('n-accroche'), faits: $('#n-faits').value.split('\n') });
+        envoyer(this, g, 'Produit ajouté.');
+      });
+    }
     async function sauver(msg) {
       try { await api('POST', '/api/admin/affiliates', { affiliates: liens }); S.cache.liens = liens; toast(msg); dessiner(); }
       catch (e) { toast(e.message, 'alerte'); }
@@ -1245,8 +1322,19 @@
         sauver(i == null ? 'Lien ajouté.' : 'Lien modifié.');
       });
     }
-    $('#lien-nouveau').addEventListener('click', function () { formulaire(null); });
+    $('#produit-nouveau').addEventListener('click', fenetreNouveau);
+    vue.addEventListener('change', function (e) { if (e.target.id === 'b-filtre') { filtre = e.target.value; dessiner(); $('#b-filtre').focus(); } });
+    vue.addEventListener('submit', function (e) {
+      if (e.target.id !== 'f-tag') return;
+      e.preventDefault();
+      var g = R();
+      g.amazonTag = valeur('b-tag');
+      envoyer(e.target, g, g.amazonTag ? 'Identifiant Amazon actif sur toute la boutique.' : 'Identifiant Amazon retiré.');
+    });
     vue.addEventListener('click', async function (e) {
+      if (e.target.closest('#lien-nouveau')) return formulaire(null);
+      var pr = e.target.closest('[data-produit]');
+      if (pr) return fenetreProduit(pr.getAttribute('data-produit'));
       var c = e.target.closest('[data-copier-lien]');
       if (c) { try { await navigator.clipboard.writeText(liens[+c.getAttribute('data-copier-lien')].url); toast('Lien copié.'); } catch (err) { toast('Copie impossible.', 'alerte'); } }
       var m = e.target.closest('[data-modifier-lien]');
@@ -1278,7 +1366,7 @@
         ligne(etat.emails, 'Envoi d’e-mails (Resend)', 'Réponses aux messages depuis l’admin, alertes de nouveaux messages.', 'RESEND_API_KEY') +
         ligne(etat.emailAdmin, 'Votre adresse d’alerte', 'Reçoit une alerte à chaque message et nouvel abonné.', 'ADMIN_EMAIL') +
         ligne(etat.newsletter, 'Newsletter (Brevo)', 'Inscription avec double confirmation.', 'BREVO_API_KEY, BREVO_LIST_ID, BREVO_DOI_TEMPLATE_ID, BREVO_REDIRECT_URL') +
-        ligne(etat.amazon, 'Partenaire Amazon', 'Commission sur les liens « Dans le sac ».', 'AMAZON_PARTNER_TAG') +
+        ligne(etat.amazon, 'Partenaire Amazon', 'Commission sur les produits Amazon.', 'Rubrique Boutique, ou AMAZON_PARTNER_TAG') +
         ligne(etat.assistant, 'Assistant IA', 'Réponses automatiques aux questions (non affiché sur le site actuellement).', 'ANTHROPIC_API_KEY') +
       '</tbody></table></div></section>' +
       '<div class="grille-2">' +

@@ -49,6 +49,7 @@
         <li><a href="/trouver-mon-pvt" class="cover__questionnaire">Trouver mon PVT</a></li>
         <li class="cover__deroulant"><a class="cover__blog" href="/nos-astuces">Nos astuces <span aria-hidden="true">|</span> Blog</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-astuces"><span class="visually-hidden">Trier les articles par pays ou par thème</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cover__sous" id="menu-astuces"><div><p class="cover__sous-titre">Par pays</p><ul><li><a href="/nos-astuces?pays=australie">Australie</a></li><li><a href="/nos-astuces?pays=canada">Canada</a></li><li><a href="/nos-astuces?pays=nouvelle-z%C3%A9lande">Nouvelle-Zélande</a></li><li><a href="/nos-astuces?pays=japon">Japon</a></li><li><a href="/nos-astuces?pays=cor%C3%A9e-du-sud">Corée du Sud</a></li></ul></div><div><p class="cover__sous-titre">Par thème</p><ul><li><a href="/nos-astuces?categorie=visa">Visa</a></li><li><a href="/nos-astuces?categorie=budget">Budget</a></li><li><a href="/nos-astuces?categorie=assurance">Assurance</a></li><li><a href="/nos-astuces?categorie=travail">Travail</a></li><li><a href="/nos-astuces?categorie=vie-pratique">Vie pratique</a></li></ul></div><a class="cover__tous" href="/nos-astuces">Tous les articles</a></div></li>
         <li><a href="/actualites">Actualités</a></li>
+        <li class="cover__deroulant cover__boutique"><a class="cover__lien" href="/boutique"><svg class="cover__sac" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h10l.8 8.5H2.2ZM5.5 7V4.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Boutique</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-boutique"><span class="visually-hidden">Voir les rayons de la boutique</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cover__sous cover__sous--boutique" id="menu-boutique"><div><p class="cover__sous-titre">À régler avant de partir</p><ul><li><a href="/boutique#assurance">Assurance PVT</a></li><li><a href="/boutique#argent">Banque et virements</a></li><li><a href="/boutique#esim">eSIM</a></li><li><a href="/boutique#vols">Billet d'avion</a></li><li><a href="/boutique#logement">Premières nuits</a></li></ul></div><div><p class="cover__sous-titre">Dans le sac</p><ul><li><a href="/boutique#bagages">Sacs et bagages</a></li><li><a href="/boutique#electricite">Prises et batterie</a></li><li><a href="/boutique#auberge">Dormir en dortoir</a></li><li><a href="/boutique#sante-froid">Santé et grand froid</a></li></ul></div><a class="cover__tous" href="/boutique">Toute la boutique</a></div></li>
       </ul>
     </nav>
     <button class="cover__chercher" type="button" aria-expanded="false" aria-controls="recherche" data-recherche-ouvrir><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.2 15.2 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="visually-hidden">Rechercher sur le site</span></button>
@@ -63,7 +64,7 @@
       </form>
       <p class="recherche__titre" id="recherche-titre">Recherches fréquentes</p>
       <ul class="recherche__liste" id="recherche-liste" role="listbox" aria-labelledby="recherche-titre"></ul>
-      <p class="recherche__vide" hidden>Rien de trouvé. Essayez un pays (« Japon »), un thème (« budget ») ou une démarche (« assurance »).</p>
+      <p class="recherche__vide" hidden>Rien de trouvé. Essayez un pays (« Japon »), un thème (« budget ») ou une démarche (« assurance »).</p>
       <p class="recherche__statut visually-hidden" aria-live="polite"></p>
     </div>
   </div>
@@ -386,7 +387,7 @@
       <div class="rappel__tete">
         <div class="section__head">
           <h2 class="h-section" id="articles-titre">Nos articles</h2>
-          <p>45 guides publiés, du visa à l'installation sur place : en voici une sélection. Faites-les défiler du doigt ou à la souris.</p>
+          <p>45 guides publiés, du visa à l'installation sur place : en voici une sélection. Faites-les défiler du doigt ou à la souris.</p>
         </div>
         <div class="rappel__nav">
           <button class="rond" type="button" data-defiler="-1" aria-controls="carrousel-articles"><span class="visually-hidden">Articles précédents</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -487,48 +488,48 @@
           <li class="carte">
             <a class="carte__lien" href="/blog/recuperer-superannuation-australie-pvt">
               <span class="carte__pays"><span class="data">AUS</span> Australie</span>
-              <span class="carte__titre">Superannuation Australie : récupérer sa super après un PVT</span>
-              <span class="carte__texte">Taux de 12 %, Payday Super, demande DASP gratuite, taxe de 65 % : je vous explique comment récupérer votre superannuation en Australie après votre PVT.</span>
+              <span class="carte__titre">Superannuation Australie : récupérer sa super après un PVT</span>
+              <span class="carte__texte">Taux de 12 %, Payday Super, demande DASP gratuite, taxe de 65 % : je vous explique comment récupérer votre superannuation en Australie après votre PVT.</span>
               <span class="carte__image"><img src="/images/miniatures/recuperer-superannuation-australie-pvt.jpg" alt="Hall des départs internationaux de l'aéroport de Sydney" width="500" height="333" loading="lazy" decoding="async" draggable="false"><span class="carte__cta">Découvrir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </a>
           </li>
           <li class="carte">
             <a class="carte__lien" href="/blog/quel-pays-choisir-pour-son-pvt-comparatif-des-15-destinations">
               <span class="carte__pays"><span class="data">PVT</span> 15 pays</span>
-              <span class="carte__titre">Quel pays choisir pour son PVT ? Comparatif des 15 destinations</span>
-              <span class="carte__texte">Australie, Canada, Nouvelle-Zélande, Japon, Amérique latine : je compare les 15 PVT ouverts aux Français (âge, quota, travail, budget) pour choisir le vôtre.</span>
+              <span class="carte__titre">Quel pays choisir pour son PVT ? Comparatif des 15 destinations</span>
+              <span class="carte__texte">Australie, Canada, Nouvelle-Zélande, Japon, Amérique latine : je compare les 15 PVT ouverts aux Français (âge, quota, travail, budget) pour choisir le vôtre.</span>
               <span class="carte__image"><img src="/images/miniatures/quel-pays-choisir-pour-son-pvt-comparatif-des-15-destinations.jpg" alt="Vue sur les tours de Taipei depuis la tour Taipei 101, Taïwan" width="500" height="333" loading="lazy" decoding="async" draggable="false"><span class="carte__cta">Découvrir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </a>
           </li>
           <li class="carte">
             <a class="carte__lien" href="/blog/budget-pvt-canada-combien-d-argent-prevoir-en-2027">
               <span class="carte__pays"><span class="data">CAN</span> Canada</span>
-              <span class="carte__titre">Budget PVT Canada 2027 : combien d'argent prévoir ?</span>
-              <span class="carte__texte">Frais de 372,75 $ CA, 2 500 $ de fonds, loyers à Montréal, Toronto et Vancouver, salaires 2026 : je vous donne le budget réaliste de votre PVT Canada.</span>
+              <span class="carte__titre">Budget PVT Canada 2027 : combien d'argent prévoir ?</span>
+              <span class="carte__texte">Frais de 372,75 $ CA, 2 500 $ de fonds, loyers à Montréal, Toronto et Vancouver, salaires 2026 : je vous donne le budget réaliste de votre PVT Canada.</span>
               <span class="carte__image"><img src="/images/miniatures/budget-pvt-canada-combien-d-argent-prevoir-en-2027.jpg" alt="Escaliers extérieurs du Plateau-Mont-Royal à Montréal" width="500" height="333" loading="lazy" decoding="async" draggable="false"><span class="carte__cta">Découvrir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </a>
           </li>
           <li class="carte">
             <a class="carte__lien" href="/blog/activer-son-pvt-au-point-d-entree-documents-et-deroule">
               <span class="carte__pays"><span class="data">CAN</span> Canada</span>
-              <span class="carte__titre">Activer son PVT au point d'entrée : documents et déroulé</span>
-              <span class="carte__texte">Lettre d'introduction valide 1 an, assurance, preuve de fonds, questions de l'agent, permis à vérifier : je vous prépare au passage à l'immigration au Canada.</span>
+              <span class="carte__titre">Activer son PVT au point d'entrée : documents et déroulé</span>
+              <span class="carte__texte">Lettre d'introduction valide 1 an, assurance, preuve de fonds, questions de l'agent, permis à vérifier : je vous prépare au passage à l'immigration au Canada.</span>
               <span class="carte__image"><img src="/images/miniatures/activer-son-pvt-au-point-d-entree-documents-et-deroule.jpg" alt="Hall D de l'aéroport international de Vancouver" width="500" height="333" loading="lazy" decoding="async" draggable="false"><span class="carte__cta">Découvrir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </a>
           </li>
           <li class="carte">
             <a class="carte__lien" href="/blog/assurance-pvt-canada-obligatoire-ce-que-l-agent-verifie">
               <span class="carte__pays"><span class="data">CAN</span> Canada</span>
-              <span class="carte__titre">Assurance PVT Canada : obligatoire ? Ce que l'agent vérifie</span>
-              <span class="carte__texte">Soins, hospitalisation, rapatriement, durée de 24 mois, RAMQ insuffisante : je vous explique quelle assurance prendre pour ne pas raccourcir votre PVT Canada.</span>
+              <span class="carte__titre">Assurance PVT Canada : obligatoire ? Ce que l'agent vérifie</span>
+              <span class="carte__texte">Soins, hospitalisation, rapatriement, durée de 24 mois, RAMQ insuffisante : je vous explique quelle assurance prendre pour ne pas raccourcir votre PVT Canada.</span>
               <span class="carte__image"><img src="/images/miniatures/assurance-pvt-canada-obligatoire-ce-que-l-agent-verifie.jpg" alt="Aérogare de l'aéroport Montréal-Trudeau" width="500" height="333" loading="lazy" decoding="async" draggable="false"><span class="carte__cta">Découvrir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </a>
           </li>
           <li class="carte">
             <a class="carte__lien" href="/blog/pvt-canada-pas-tire-les-7-alternatives-pour-partir-quand-meme">
               <span class="carte__pays"><span class="data">CAN</span> Canada</span>
-              <span class="carte__titre">PVT Canada pas tiré ? 7 alternatives pour partir quand même</span>
-              <span class="carte__texte">Jeunes professionnels, stage coop, Mobilité francophone, VIE, études, autre PVT : je vous présente les 7 alternatives au PVT Canada, profil par profil.</span>
+              <span class="carte__titre">PVT Canada pas tiré ? 7 alternatives pour partir quand même</span>
+              <span class="carte__texte">Jeunes professionnels, stage coop, Mobilité francophone, VIE, études, autre PVT : je vous présente les 7 alternatives au PVT Canada, profil par profil.</span>
               <span class="carte__image"><img src="/images/miniatures/pvt-canada-pas-tire-les-7-alternatives-pour-partir-quand-meme.jpg" alt="Le lac Louise et ses eaux turquoise, parc national de Banff" width="500" height="333" loading="lazy" decoding="async" draggable="false"><span class="carte__cta">Découvrir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
             </a>
           </li>
@@ -552,7 +553,7 @@
         <div class="pvt-intro__texte">
           <span class="pvt-intro__rosette" data-rosette="PVT" aria-hidden="true"></span>
           <p class="label">Programme Vacances-Travail <i>· Working Holiday</i></p>
-          <h2 class="h-section" id="pvt-intro-titre">Qu'est-ce qu'un PVT ?</h2>
+          <h2 class="h-section" id="pvt-intro-titre">Qu'est-ce qu'un PVT ?</h2>
           <p class="pvt-intro__def">Un visa né d'un accord entre la France et un autre pays. Il vous permet de vivre sur place et d'y travailler légalement, pour découvrir le pays de l'intérieur en finançant votre séjour avec vos jobs.</p>
           <dl class="pvt-intro__champs">
             <div><dt class="label">Âge <i>· Age</i></dt><dd>18–35 ans<small>18–30 ans dans certains pays</small></dd></div>
@@ -656,98 +657,13 @@
 
   <section class="section wrap" id="avant-de-partir" aria-labelledby="bagage-titre">
     <div class="section__head">
-      <h2 class="h-section" id="bagage-titre">Avant de partir : services et équipement</h2>
-      <p id="affiliation-statut">Aucun de ces liens ne me rémunère aujourd'hui. Si l'un d'eux le devient, je l'indiquerai ici.</p>
+      <h2 class="h-section" id="bagage-titre">Préparez votre départ</h2>
+      <p>Assurance, eSIM, banque, sac : ce qu'il faut régler avant de partir, trié selon votre pays.</p>
     </div>
-    <div class="bagage">
-      <div class="bagage__groupe">
-        <div class="bagage__tete"><h3 class="h-sub">Services à comparer</h3><div class="rappel__nav"><button class="rond" type="button" data-defiler="-1" aria-controls="carrousel-services"><span class="visually-hidden">Précédent</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rond" type="button" data-defiler="1" aria-controls="carrousel-services"><span class="visually-hidden">Suivant</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-        <div class="carrousel carrousel--services" id="carrousel-services" tabindex="0" role="region" aria-label="Services à comparer (défilement horizontal)">
-          <ul class="carrousel__piste" role="list">
-            <li class="service">
-              <h4 class="service__titre">Assurance PVT</h4>
-              <svg class="service__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M48 12 76 22v22c0 18-12 32-28 40-16-8-28-22-28-40V22Z"/><path d="M48 34v24M36 46h24"/></svg>
-              <p class="service__texte">Soins, hospitalisation, rapatriement : comparez les plafonds et les exclusions.</p>
-              <a class="service__btn" href="/go/insurance" target="_blank" rel="nofollow noopener">Comparer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="service">
-              <h4 class="service__titre">eSIM</h4>
-              <svg class="service__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M30 14h28l12 12v56H30Z"/><rect x="38" y="42" width="24" height="26" rx="3"/><path d="M38 51h24M38 59h24M50 42v26"/><path d="M64 10c4 2 7 5 8 9M62 4c7 2 12 8 14 15"/></svg>
-              <p class="service__texte">Du réseau dès l’atterrissage, avant d’ouvrir une ligne locale.</p>
-              <a class="service__btn" href="/go/esim" target="_blank" rel="nofollow noopener">Voir les eSIM <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="service">
-              <h4 class="service__titre">Vols</h4>
-              <svg class="service__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M48 10c4 0 6 6 6 12v16l28 16v8l-28-10v18l10 8v6l-16-5-16 5v-6l10-8V52L14 62v-8l28-16V22c0-6 2-12 6-12Z"/><path d="M42 30h12"/></svg>
-              <p class="service__texte">Comparez escales, bagages et conditions de modification.</p>
-              <a class="service__btn" href="/go/flights" target="_blank" rel="nofollow noopener">Comparer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="service">
-              <h4 class="service__titre">Logement à l’arrivée</h4>
-              <svg class="service__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M14 74V34M82 74V56"/><rect class="w" x="14" y="50" width="68" height="12" rx="2"/><rect x="20" y="40" width="20" height="10" rx="5"/><path d="M14 66h68"/><path d="M60 26c0-6 5-10 10-10s10 4 10 10-5 10-10 10M64 32l-10 10M58 38l4 4"/></svg>
-              <p class="service__texte">Auberges et locations temporaires pour les premières nuits.</p>
-              <a class="service__btn" href="/go/stay" target="_blank" rel="nofollow noopener">Trouver <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-          </ul>
-        </div>
-        <div class="carrousel__jauge carrousel__jauge--sombre" data-pour="carrousel-services" aria-hidden="true"><span></span></div>
-      </div>
-      <div class="bagage__groupe">
-        <div class="bagage__tete"><h3 class="h-sub">Dans le sac</h3><div class="rappel__nav"><button class="rond" type="button" data-defiler="-1" aria-controls="carrousel-sac"><span class="visually-hidden">Précédent</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rond" type="button" data-defiler="1" aria-controls="carrousel-sac"><span class="visually-hidden">Suivant</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-        <div class="carrousel carrousel--sac" id="carrousel-sac" tabindex="0" role="region" aria-label="Équipement dans le sac (défilement horizontal)">
-          <ul class="carrousel__piste" role="list">
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M28 34c0-12 8-18 20-18s20 6 20 18v44c0 4-2 6-6 6H34c-4 0-6-2-6-6Z"/><path d="M28 42c8 6 32 6 40 0"/><rect x="36" y="56" width="24" height="18" rx="3"/><path d="M42 16c0-6 12-6 12 0M36 62h24"/></svg></span>
-              <h4 class="objet__titre">Sac à dos de voyage</h4>
-              <p class="objet__texte">Robuste et au format cabine.</p>
-              <a class="objet__btn" href="/go/amazon?q=sac%20%C3%A0%20dos%20voyage%2040L%20cabine" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="28" y="34" width="40" height="36" rx="6"/><path d="M40 34V20M56 34V20M48 70v8c0 6 8 8 12 6"/><circle cx="40" cy="52" r="3"/><circle cx="56" cy="52" r="3"/></svg></span>
-              <h4 class="objet__titre">Adaptateur universel</h4>
-              <p class="objet__texte">Les prises changent d’un pays à l’autre.</p>
-              <a class="objet__btn" href="/go/amazon?q=adaptateur%20universel%20voyage%20USB%20C" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="22" y="30" width="48" height="40" rx="7"/><path d="M48 38 38 52h10l-4 10 12-16H46l2-8Z"/><path d="M70 44v12M74 50h8c4 0 6 4 6 8v10"/></svg></span>
-              <h4 class="objet__titre">Batterie externe</h4>
-              <p class="objet__texte">Pour les longues journées de recherche.</p>
-              <a class="objet__btn" href="/go/amazon?q=batterie%20externe%2020000mAh%20USB%20C" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="16" y="48" width="64" height="30" rx="5"/><rect x="24" y="24" width="48" height="24" rx="5"/><path d="M16 57h64M72 57v6M24 32h48M64 32v5"/></svg></span>
-              <h4 class="objet__titre">Pochettes de rangement</h4>
-              <p class="objet__texte">Un sac en ordre, même en dortoir.</p>
-              <a class="objet__btn" href="/go/amazon?q=organisateur%20rangement%20valise%20packing%20cubes" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M34 46V34c0-10 6-16 14-16s14 6 14 16v12"/><rect class="w" x="26" y="46" width="44" height="34" rx="5"/><circle cx="48" cy="60" r="4"/><path d="M48 64v7"/></svg></span>
-              <h4 class="objet__titre">Cadenas TSA</h4>
-              <p class="objet__texte">Pour les casiers d’auberge.</p>
-              <a class="objet__btn" href="/go/amazon?q=cadenas%20TSA%20voyage" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M16 34h48c9 0 14 8 14 16s-5 16-14 16H16Z"/><circle cx="64" cy="50" r="7"/><path d="M28 34v32M36 34v32M16 74h40"/></svg></span>
-              <h4 class="objet__titre">Serviette microfibre</h4>
-              <p class="objet__texte">Légère, elle sèche vite.</p>
-              <a class="objet__btn" href="/go/amazon?q=serviette%20microfibre%20voyage%20compacte" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="30" y="16" width="36" height="28" rx="9"/><rect x="38" y="24" width="20" height="9" rx="2"/><path d="M48 44v10c0 5 7 5 7 0"/><path d="M36 62h24l4 20H32Z"/><path d="M42 62v-4h12v4"/></svg></span>
-              <h4 class="objet__titre">Pèse-bagage</h4>
-              <p class="objet__texte">Pas de surprise au comptoir.</p>
-              <a class="objet__btn" href="/go/amazon?q=p%C3%A8se%20bagage%20num%C3%A9rique%20valise" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-            <li class="objet">
-              <span class="objet__planche"><svg class="objet__dessin" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="16" y="34" width="64" height="44" rx="6"/><path d="M38 34v-6c0-4 20-4 20 0v6M48 44v24M36 56h24"/></svg></span>
-              <h4 class="objet__titre">Trousse de secours</h4>
-              <p class="objet__texte">À compléter selon votre destination.</p>
-              <a class="objet__btn" href="/go/amazon?q=trousse%20premiers%20secours%20voyage%20compacte" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
-            </li>
-          </ul>
-        </div>
-        <div class="carrousel__jauge" data-pour="carrousel-sac" aria-hidden="true"><span></span></div>
-      </div>
+    <div class="vitrine">
+      <ul class="vitrine__services" role="list"><li><a href="/boutique#assurance"><svg class="trait trait--or" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M48 12 76 22v22c0 18-12 32-28 40-16-8-28-22-28-40V22Z"/><path d="M48 34v24M36 46h24"/></svg><strong>Assurance PVT</strong><span>Quatre contrats comparés : prix, plafonds, durée.</span><em>Comparer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li><li><a href="/boutique#esim"><svg class="trait trait--or" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M30 14h28l12 12v56H30Z"/><rect x="38" y="42" width="24" height="26" rx="3"/><path d="M38 51h24M38 59h24M50 42v26"/></svg><strong>eSIM</strong><span>Du réseau dès l'atterrissage.</span><em>Choisir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li><li><a href="/boutique#argent"><svg class="trait trait--or" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="14" y="28" width="68" height="44" rx="6"/><path d="M14 42h68M24 58h16"/><path d="M62 54h10M62 60h10"/></svg><strong>Banque</strong><span>Payer et virer sans mauvais taux de change.</span><em>Choisir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li><li><a href="/boutique#vols"><svg class="trait trait--or" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M48 10c4 0 6 6 6 12v16l28 16v8l-28-10v18l10 8v6l-16-5-16 5v-6l10-8V52L14 62v-8l28-16V22c0-6 2-12 6-12Z"/></svg><strong>Vols</strong><span>Escales, bagages et prix comparés.</span><em>Comparer <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li><li><a href="/boutique#logement"><svg class="trait trait--or" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M14 74V34M82 74V56"/><rect class="w" x="14" y="50" width="68" height="12" rx="2"/><rect x="20" y="40" width="20" height="10" rx="5"/><path d="M14 66h68"/></svg><strong>Premières nuits</strong><span>Auberges et locations à l'arrivée.</span><em>Trouver <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a></li></ul>
+      <ul class="vitrine__objets" role="list"><li><a href="/boutique#sac-cabine-40l"><span class="medaillon"><svg class="trait" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="w" d="M28 34c0-12 8-18 20-18s20 6 20 18v44c0 4-2 6-6 6H34c-4 0-6-2-6-6Z"/><path d="M28 42c8 6 32 6 40 0"/><rect x="36" y="56" width="24" height="18" rx="3"/><path d="M42 16c0-6 12-6 12 0M36 62h24"/></svg></span><span><strong>Sac à dos cabine 40 L</strong><em>Voir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></li><li><a href="/boutique#pochettes-rangement"><span class="medaillon"><svg class="trait" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="16" y="48" width="64" height="30" rx="5"/><rect x="24" y="24" width="48" height="24" rx="5"/><path d="M16 57h64M72 57v6M24 32h48M64 32v5"/></svg></span><span><strong>Pochettes de rangement</strong><em>Voir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></li><li><a href="/boutique#adaptateur-universel"><span class="medaillon"><svg class="trait" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="28" y="34" width="40" height="36" rx="6"/><path d="M40 34V20M56 34V20M48 70v8c0 6 8 8 12 6"/><circle cx="40" cy="52" r="3"/><circle cx="56" cy="52" r="3"/></svg></span><span><strong>Adaptateur universel</strong><em>Voir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></li><li><a href="/boutique#batterie-externe"><span class="medaillon"><svg class="trait" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="w" x="22" y="30" width="48" height="40" rx="7"/><path d="M48 38 38 52h10l-4 10 12-16H46l2-8Z"/><path d="M70 44v12M74 50h8c4 0 6 4 6 8v10"/></svg></span><span><strong>Batterie externe</strong><em>Voir <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></a></li></ul>
+      <div class="vitrine__fin"><a class="btn" href="/boutique">Voir toute la boutique</a><p>Je ne vends rien : chaque produit s'achète chez le marchand.</p></div>
     </div>
   </section>
 
@@ -1192,6 +1108,7 @@
       <nav aria-labelledby="pied-site">
         <p id="pied-site">Le site</p>
         <ul>
+          <li><a href="/boutique">Boutique</a></li>
           <li><a href="/actualites">Actualités</a></li>
           <li><a href="/a-propos">À propos</a></li>
           <li><a href="/#ecrire">Écrire à l'auteur</a></li>

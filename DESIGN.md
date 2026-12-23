@@ -641,9 +641,12 @@ Couverture verte guillochée comme l'accueil (titre en 800 étiré à 116 %, cr�
 - Lignes de guide : miniature photo de 132 × 88px (96 × 66px sous 560px), angles de 6px, filet de 1px, attente en papier ombré ; titre en lien 650 et sous-ligne 0.9rem en encre tierce. Toute la ligne est cliquable ; au survol, la miniature se soulève et le soulignement du titre se fonce.
 - Les miniatures (public/images/miniatures/<slug>.jpg) servent aussi l'en-tête des entrées de « Nos astuces » (16/9, 2.6/1 pour le pilier sur deux colonnes, angles supérieurs de 10px, filet doux dessous) et des cartes « À lire ensuite » (16/9).
 
-### Cartes « Dans le sac » (« Avant de partir »)
-- La variante claire des cartes de services, en carrousel : papier clair tramé de guilloché violet à 7 %, angles de 20px, bordure de 1.5px (vert à 30 % mêlé au filet), sans ombre, 400px de haut au moins, contenu centré. De haut en bas : médaillon de 150px à double cerne vert portant le dessin vert à hachure verte, titre d'objet en capitales verte, texte court en encre seconde (24ch), puis la pilule au trait. Au survol, la carte monte de 4px et sa bordure passe au vert plein.
-- Sous le carrousel, la jauge claire.
+### Boutique (vitrine d'accueil, page `/boutique`, encart d'article)
+- Remplace depuis décembre 2026 les deux carrousels « Services à comparer » et « Dans le sac » : tout ce qui est écrit ailleurs sur ces cartes à 20px et leurs pilules est caduc. Grille fixe, tout visible d'un coup d'œil.
+- **Vitrine d'accueil** : une bande verte tramée de cinq services (dessin or, nom, une ligne, lien or), puis quatre objets sur papier clair à médaillon vert, puis un seul bouton plein.
+- **Page** : choix du pays, barre de rayons collante, comparatif d'assurances sur vert avec boutons or, services en panneaux à tête verte, objets en cartes à médaillon.
+- **Offre** : aplat or à bord pointillé (un coupon), avantage, code à copier, date de fin. L'or plein est réservé à une offre réelle ou à l'action.
+- **Bouton « Boutique »** : seule rubrique du bandeau en aplat or.
 
 ### Backcover (pied de page)
 - Vert profond, filet guilloché or de 10px au sommet, intertitres en capitales or, liens crème, ligne MRZ en or ; grille 1.4fr + trois colonnes, deux colonnes sous 860px, une sous 480px.
@@ -654,7 +657,7 @@ Couverture verte guillochée comme l'accueil (titre en 800 étiré à 116 %, cr�
 - **Do** dire chaque état avec un tampon et la bonne encre : vert ouvert/fait, violet accès limité, rouge alerte/hors limite, encre grise à vérifier, vert de couverture conseil.
 - **Do** garder la couverture verte et or en tête et en pied de chaque page, et le papier de sécurité entre les deux ; une surface verte en pleine page (frontispice, bande du comparateur) se borde d'un filet guilloché or.
 - **Do** prendre la taille d'un rôle de la rampe (meta 0.78, caption 0.84, body xs 0.9, body sm 0.95, body 1.0625rem…) plutôt qu'un pas intermédiaire.
-- **Do** illustrer une carte de service par un dessin or à hachure or sur le vert, et une carte « Dans le sac » par un dessin vert à hachure verte sur un médaillon de papier ; conclure chacune par une vraie pilule (or ou au trait).
+- **Do** illustrer une carte de service par un dessin or à hachure or sur le vert, et un objet de la boutique par un dessin vert à hachure verte sur un médaillon ; conclure chacun par un bouton ou un lien qui nomme le marchand.
 - **Do** emplir les formes marquées d'un dessin avec les hachures partagées (`#hachure`, `#hachure-or`) plutôt qu'avec un aplat ou un dégradé.
 - **Do** doubler en anglais, en italique après un point médian, les étiquettes des champs d'un visa (vignette, fiche, formulaire).
 - **Do** tenir toute surface de lecture dans une colonne de 62ch, sans ornement dans le texte.
@@ -672,7 +675,7 @@ Couverture verte guillochée comme l'accueil (titre en 800 étiré à 116 %, cr�
 - **Don't** emprunter les symboles de l'État : ni Marianne, ni tricolore, ni « République française ».
 - **Don't** utiliser l'or sur le papier, ni le violet ou les encres d'état en fond plein.
 - **Don't** poser de dégradé pastel ou de fond de visa teinté en haut de page : le haut de l'accueil est la couverture verte.
-- **Don't** reprendre l'angle de 20px ou la pilule hors des cartes de « Avant de partir » (services et « Dans le sac »), des puces de filtre et des pilules des cartes d'articles.
+- **Don't** afficher un prix Amazon, une fausse urgence ou une réduction non négociée dans la boutique.
 - **Don't** changer le sens d'une encre (un vert qui signifierait « à vérifier », un rouge décoratif).
 - **Don't** charger de polices depuis un service externe.
 - **Don't** écrire « notre équipe » ni passer au tutoiement.

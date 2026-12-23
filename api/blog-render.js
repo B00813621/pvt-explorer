@@ -3,6 +3,8 @@
 // nettoyage du HTML de l'éditeur (Quill 2), encadrés tamponnés, sommaire, checklist, liens internes,
 // articles liés et données structurées (BlogPosting, BreadcrumbList, FAQPage, CollectionPage).
 
+const { encartArticle } = require('./boutique.js');
+
 const SITE = 'https://pvt-explorer.fr';
 
 const CAT_LABELS = { vols: 'Vols', hébergement: 'Hébergement', assurance: 'Assurance', budget: 'Budget', visa: 'Visa', travail: 'Travail', 'vie-pratique': 'Vie pratique', activités: 'Activités', actualites: 'Actualités' };
@@ -87,6 +89,7 @@ const REGIONS = [
   ['Amériques', ['canada', 'argentine', 'brésil', 'chili', 'colombie', 'équateur', 'mexique', 'pérou', 'uruguay']]
 ];
 const CHEVRON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SAC = '<svg class="cover__sac" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h10l.8 8.5H2.2ZM5.5 7V4.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.2 15.2 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const CROIX = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 
@@ -110,6 +113,7 @@ function siteHeader(active = '', opts = {}) {
         <li><a href="/trouver-mon-pvt" class="cover__questionnaire"${cur('questionnaire')}>Trouver mon PVT</a></li>
         <li class="cover__deroulant"><a class="cover__blog" href="/nos-astuces"${cur('guides')}>Nos astuces <span aria-hidden="true">|</span> Blog</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-astuces"><span class="visually-hidden">Trier les articles par pays ou par thème</span>${CHEVRON}</button><div class="cover__sous" id="menu-astuces"><div><p class="cover__sous-titre">Par pays</p><ul><li><a href="/nos-astuces?pays=australie">Australie</a></li><li><a href="/nos-astuces?pays=canada">Canada</a></li><li><a href="/nos-astuces?pays=nouvelle-z%C3%A9lande">Nouvelle-Zélande</a></li><li><a href="/nos-astuces?pays=japon">Japon</a></li><li><a href="/nos-astuces?pays=cor%C3%A9e-du-sud">Corée du Sud</a></li></ul></div><div><p class="cover__sous-titre">Par thème</p><ul><li><a href="/nos-astuces?categorie=visa">Visa</a></li><li><a href="/nos-astuces?categorie=budget">Budget</a></li><li><a href="/nos-astuces?categorie=assurance">Assurance</a></li><li><a href="/nos-astuces?categorie=travail">Travail</a></li><li><a href="/nos-astuces?categorie=vie-pratique">Vie pratique</a></li></ul></div><a class="cover__tous" href="/nos-astuces">Tous les articles</a></div></li>
         <li><a href="/actualites"${cur('actualites')}>Actualités</a></li>
+        <li class="cover__deroulant cover__boutique"><a class="cover__lien" href="/boutique"${cur('boutique')}>${SAC}Boutique</a><button class="cover__ouvrir" type="button" aria-expanded="false" aria-controls="menu-boutique"><span class="visually-hidden">Voir les rayons de la boutique</span>${CHEVRON}</button><div class="cover__sous cover__sous--boutique" id="menu-boutique"><div><p class="cover__sous-titre">À régler avant de partir</p><ul><li><a href="/boutique#assurance">Assurance PVT</a></li><li><a href="/boutique#argent">Banque et virements</a></li><li><a href="/boutique#esim">eSIM</a></li><li><a href="/boutique#vols">Billet d'avion</a></li><li><a href="/boutique#logement">Premières nuits</a></li></ul></div><div><p class="cover__sous-titre">Dans le sac</p><ul><li><a href="/boutique#bagages">Sacs et bagages</a></li><li><a href="/boutique#electricite">Prises et batterie</a></li><li><a href="/boutique#auberge">Dormir en dortoir</a></li><li><a href="/boutique#sante-froid">Santé et grand froid</a></li></ul></div><a class="cover__tous" href="/boutique">Toute la boutique</a></div></li>
       </ul>
     </nav>
     <button class="cover__chercher" type="button" aria-expanded="false" aria-controls="recherche" data-recherche-ouvrir>${LOUPE}<span class="visually-hidden">Rechercher sur le site</span></button>
@@ -164,6 +168,7 @@ function siteFooter() {
       <nav aria-labelledby="pied-site">
         <p id="pied-site">Le site</p>
         <ul>
+          <li><a href="/boutique">Boutique</a></li>
           <li><a href="/actualites">Actualités</a></li>
           <li><a href="/a-propos">À propos</a></li>
           <li><a href="/#ecrire">Écrire à l'auteur</a></li>
@@ -358,7 +363,11 @@ function renderBlogPost(post, host = 'pvt-explorer.fr', opts = {}) {
   const catLabel = CAT_LABELS[post.category] || post.category || '';
   const catUrl = `/nos-astuces?categorie=${encodeURIComponent(post.category || '')}`;
   const country = countryOf(post);
-  const { html: body, toc, faq, words } = normalizeContent(post.content || '<p>Contenu à venir.</p>', opts);
+  const { html: texte, toc, faq, words } = normalizeContent(post.content || '<p>Contenu à venir.</p>', opts);
+  // Encart de la boutique : juste avant la FAQ, quand le lecteur a eu sa réponse ; sinon en fin d'article
+  const encart = typoFr(encartArticle(post, opts.boutique));
+  const iFaq = texte.search(/<h2[^>]*>[^<]*FAQ/i);
+  const body = !encart ? texte : iFaq > 0 ? texte.slice(0, iFaq) + encart + texte.slice(iFaq) : texte + encart;
   const readTime = post.readingTime || Math.max(1, Math.round(words / 220));
 
   const img = abs(post.image);
@@ -691,4 +700,4 @@ ${pageScripts()}
 </html>`;
 }
 
-module.exports = { renderBlogPost, renderBlogIndex, renderActualitesIndex, renderNotFound, normalizeContent, extractFaq, siteHeader, siteFooter, headCommon, pageScripts, typoFr };
+module.exports = { renderBlogPost, renderBlogIndex, renderActualitesIndex, renderNotFound, normalizeContent, extractFaq, siteHeader, siteFooter, headCommon, pageScripts, typoFr, ldJson, COUNTRIES, COUNTRY_ORDER };

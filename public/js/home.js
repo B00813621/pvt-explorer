@@ -191,7 +191,7 @@
     if (next) next.addEventListener('click', function () { destinationTrack.scrollBy({ left: destinationStep() * 1.5, behavior: reduce ? 'auto' : 'smooth' }); });
   }
 
-  // Newsletter et liens partenaires : l'état réel vient du serveur
+  // Newsletter : l'état réel vient du serveur
   fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) {
     if (!c.newsletterConfigured) {
       var news = document.getElementById('newsletter');
@@ -200,10 +200,6 @@
         var st = news.querySelector('.form-status');
         if (st) st.textContent = 'La newsletter ouvre bientôt. En attendant, écrivez-moi avec le formulaire.';
       }
-    }
-    if (c.amazonConfigured) {
-      var p = document.getElementById('affiliation-statut');
-      if (p) p.textContent = 'Les liens « Dans le sac » mènent vers Amazon avec mon identifiant Partenaires : un achat peut me rapporter une petite commission, sans surcoût pour vous. Les services à comparer ne me rémunèrent pas.';
     }
   }).catch(function () {});
 })();

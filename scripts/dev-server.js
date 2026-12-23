@@ -31,6 +31,10 @@ function localPosts() {
   }));
 }
 
+function reglagesBoutique() {
+  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'stockage', 'data', 'boutique.json'), 'utf8')); } catch { return null; }
+}
+
 function sendFile(res, file) {
   fs.readFile(file, (err, buf) => {
     if (err) {
@@ -49,10 +53,10 @@ const server = http.createServer(async (req, res) => {
   const useBlob = !!process.env.BLOB_READ_WRITE_TOKEN;
 
   try {
-    if (p.startsWith('/go/')) {
-      req.query = { slug: decodeURIComponent(p.slice(4)), q: url.searchParams.get('q') || '' };
-      return fresh('../api/go.js')(req, res);
-    }
+    // Le moteur de la boutique est rechargé avec le gabarit, sinon ses modifications resteraient invisibles
+    const boutique = fresh('../api/boutique.js');
+    fresh('../api/blog-render.js');
+    const catalogue = boutique.fusionner(boutique.catalogueDeBase(), reglagesBoutique());
 
     if (!useBlob && req.method === 'GET' && p === '/api/blog') {
       const posts = localPosts().map(x => ({
@@ -83,7 +87,7 @@ const server = http.createServer(async (req, res) => {
       if (post) {
         const { renderBlogPost } = fresh('../api/blog-render.js');
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-        return res.end(renderBlogPost(post, req.headers.host, { publishedSlugs: new Set(posts.map(x => x.slug)), relatedPool: posts }));
+        return res.end(renderBlogPost(post, req.headers.host, { publishedSlugs: new Set(posts.map(x => x.slug)), relatedPool: posts, boutique: catalogue }));
       }
     }
 
@@ -92,6 +96,8 @@ const server = http.createServer(async (req, res) => {
       : p === '/llms.txt' ? 'llms.txt'
       : /^\/nos-astuces\/?$/.test(p) ? 'nos-astuces'
       : /^\/actualites\/?$/.test(p) ? 'actualites'
+      : /^\/boutique\/?$/.test(p) ? 'boutique'
+      : p.startsWith('/go/') ? 'go/' + p.slice(4)
       : p.startsWith('/api/') ? p.slice(5) : null;
     if (apiPath !== null) {
       const qs = new URLSearchParams(url.search);

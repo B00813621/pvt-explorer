@@ -141,6 +141,14 @@
   });
 
   // Menu « Nos astuces | Blog » : tri par pays et par thème
+  function fermerAutres(sauf) {
+    document.querySelectorAll('.cover__deroulant[data-open]').forEach(function (x) {
+      if (x === sauf) return;
+      x.removeAttribute('data-open');
+      var b = x.querySelector('.cover__ouvrir');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
   document.querySelectorAll('.cover__deroulant').forEach(function (li) {
     var btn = li.querySelector('.cover__ouvrir');
     if (!btn) return;
@@ -148,11 +156,17 @@
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       var open = !li.hasAttribute('data-open');
+      if (open) fermerAutres(li);
       li.toggleAttribute('data-open', open);
       btn.setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', function (e) { if (!li.contains(e.target)) fermer(); });
-    li.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); btn.focus(); } });
+    // Un lien du sous-menu qui reste sur la page (#ancre) doit aussi refermer le panneau
+    li.querySelectorAll('.cover__sous a').forEach(function (a) { a.addEventListener('click', fermer); });
+    // Au survol d'une rubrique, le panneau ouvert d'une autre se referme : jamais deux à la fois
+    li.addEventListener('mouseenter', function () { if (matchMedia('(min-width:861px) and (hover:hover)').matches) fermerAutres(li); });
+    li.addEventListener('focusout', function (e) { if (e.relatedTarget && !li.contains(e.relatedTarget)) fermer(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && li.hasAttribute('data-open')) { fermer(); btn.focus(); } });
   });
 
   // Fiches pays : une fiche par destination, ouverte depuis sa vignette (ou par un lien #pvt-XX)
@@ -311,6 +325,16 @@
     jaugeEl.addEventListener('pointerup', relacher);
     jaugeEl.addEventListener('pointercancel', relacher);
     jaugeEl.addEventListener('lostpointercapture', relacher);
+  });
+
+  // Codes promo (boutique et articles) : un clic copie le code
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-copier]');
+    if (!c) return;
+    var code = c.getAttribute('data-copier');
+    var fait = function () { toast('Code ' + code + ' copié.'); if (window.pvtEvent) window.pvtEvent('code_copie', { code: code }); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(fait, function () { toast('Votre code : ' + code); });
+    else toast('Votre code : ' + code);
   });
 
   window.PVT = { press: press, toast: toast, rosettePath: rosettePath, ouvrirFiche: ouvrirFiche };

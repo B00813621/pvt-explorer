@@ -73,8 +73,13 @@
   function evt(nom, params) { if (loaded && window.gtag) window.gtag('event', nom, params || {}); }
   window.pvtEvent = evt;
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href^="/go/"]');
+    var a = e.target && e.target.closest && e.target.closest('a[data-produit],a[href^="/go/"]');
     if (!a) return;
+    // Boutique : quel produit, chez qui, et depuis quel endroit du site (accueil, boutique, article, offres)
+    if (a.hasAttribute('data-produit')) {
+      evt('affiliate_click', { produit: a.getAttribute('data-produit'), rayon: a.getAttribute('data-rayon'), partenaire: a.getAttribute('data-marchand'), emplacement: a.getAttribute('data-emplacement'), affilie: a.getAttribute('data-affilie') === '1' ? 'oui' : 'non', page_path: location.pathname });
+      return;
+    }
     var cible = (a.getAttribute('href').split('/go/')[1] || '').split(/[?#]/)[0];
     evt('affiliate_click', { partenaire: cible, link_url: a.href, page_path: location.pathname });
   }, true);
