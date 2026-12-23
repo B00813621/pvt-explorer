@@ -1105,6 +1105,8 @@ dialog.fiche{width:100%;max-width:min(700px,calc(100vw - 24px));max-height:calc(
   .cover__links .cover__sous a[data-destination]{padding:.5rem .55rem}
   .cover__sous--boutique{right:0;grid-template-columns:auto auto;min-width:440px}
   .cover__sous--boutique .cover__sous-titre{white-space:nowrap}
+  .cover__links{align-items:center}
+  .cover__links > li{display:flex;align-items:center}
   .cover__links > li > a{white-space:nowrap}
 }
 
