@@ -18,7 +18,7 @@ for VERCEL_OUT in "/vercel/output" "$PWD/.vercel/output"; do
   cp "api/actualites.json" "$VERCEL_OUT/functions/api/catchall.func/actualites.json"
   cp "api/blog-render.js" "$VERCEL_OUT/functions/api/catchall.func/blog-render.js"
   cp "api/boutique.js" "$VERCEL_OUT/functions/api/catchall.func/boutique.js"
-  cp "api/boutique.json" "$VERCEL_OUT/functions/api/catchall.func/boutique.json"
+  cp "api/boutique-catalogue.json" "$VERCEL_OUT/functions/api/catchall.func/boutique-catalogue.json"
   npm --prefix "$VERCEL_OUT/functions/api/catchall.func" install --production --silent
 
   echo '{"runtime":"nodejs22.x","handler":"index.js","launcherType":"Nodejs"}' > "$VERCEL_OUT/functions/api/catchall.func/.vc-config.json"

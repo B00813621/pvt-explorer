@@ -1,6 +1,6 @@
 'use strict';
 // Accueil : recopie l'en-tête commun et la vitrine de la boutique dans public/index.html.
-// À relancer après un changement du menu (api/blog-render.js) ou des produits « vedette » (api/boutique.json).
+// À relancer après un changement du menu (api/blog-render.js) ou des produits « vedette » (api/boutique-catalogue.json).
 const fs = require('node:fs');
 const path = require('node:path');
 const { siteHeader, typoFr } = require('../api/blog-render.js');

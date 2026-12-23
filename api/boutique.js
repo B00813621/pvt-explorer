@@ -1,6 +1,6 @@
 'use strict';
 // Boutique : catalogue de produits et de services partenaires.
-// - api/boutique.json : la base, versionnée avec le code ;
+// - api/boutique-catalogue.json : la base, versionnée avec le code ;
 // - data/boutique.json (stockage de l'admin) : liens affiliés, offres et produits ajoutés, prioritaires.
 // Tout le site passe par lienDe() : coller un lien affilié à un seul endroit le met en place partout,
 // avec la mention « lien affilié » et rel="sponsored".
@@ -55,7 +55,7 @@ function tagSur(t) { return /^[a-z0-9-]{3,40}$/i.test(String(t || '')) ? String(
 function slugSur(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60); }
 
 function catalogueDeBase() {
-  return JSON.parse(fs.readFileSync(path.join(__dirname, 'boutique.json'), 'utf8'));
+  return JSON.parse(fs.readFileSync(path.join(__dirname, 'boutique-catalogue.json'), 'utf8'));
 }
 
 // Une offre expirée disparaît seule : elle vaut jusqu'à la fin du jour indiqué, heure de Paris
